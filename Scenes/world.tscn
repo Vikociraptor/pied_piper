@@ -442,3 +442,9 @@ tile_set = SubResource("TileSet_be312")
 
 [node name="Sheep" parent="." unique_id=1995970214 instance=ExtResource("8_k7acu")]
 position = Vector2(229, -116)
+
+[node name="Deer" type="ColorRect" parent="." unique_id=1163849735]
+offset_left = 193.0
+offset_top = 48.0
+offset_right = 273.0
+offset_bottom = 88.0
