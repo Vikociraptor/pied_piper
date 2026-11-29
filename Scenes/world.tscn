@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://b5ydtoksfgi1k" path="res://Scenes/sheep.tscn" id="8_k7acu"]
 [ext_resource type="PackedScene" uid="uid://chgrkuwpkhkbf" path="res://Scenes/hud.tscn" id="9_hud"]
 [ext_resource type="PackedScene" uid="uid://wf17m8ytb8sp" path="res://Scenes/journal.tscn" id="10_journal"]
+[ext_resource type="PackedScene" uid="uid://b0maxaa7c78kq" path="res://Scenes/deer.tscn" id="9_5v1tr"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_jsssl"]
 radius = 50.0
@@ -449,3 +450,6 @@ position = Vector2(229, -116)
 player = NodePath("../Player")
 
 [node name="JournalUI" parent="." instance=ExtResource("10_journal")]
+[node name="Deer" parent="." unique_id=161881354 instance=ExtResource("9_5v1tr")]
+position = Vector2(198, 106)
+forward_direction = 3
