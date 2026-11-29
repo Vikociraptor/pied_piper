@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://b7lmc2im0axu"]
+
+[ext_resource type="PackedScene" uid="uid://ch82d288nbd4j" path="res://Scenes/sheep_3d.tscn" id="1_skmq4"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_be312"]
+size = Vector2(50, 50)
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_we7e7"]
+
+[node name="TestWorld" type="Node3D" unique_id=1323734041]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=957522489]
+transform = Transform3D(1, 0, 0, 0, 0.6156615, 0.7880107, 0, -0.7880107, 0.6156615, 0, 0.76438546, 0)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=622189112]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8925593, 0)
+
+[node name="Ground" type="StaticBody3D" parent="." unique_id=271982180]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground" unique_id=1360066869]
+mesh = SubResource("PlaneMesh_be312")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=434890644]
+shape = SubResource("WorldBoundaryShape3D_we7e7")
+
+[node name="AnimatedSprite3D" parent="." unique_id=1352386654 instance=ExtResource("1_skmq4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
