@@ -25,11 +25,23 @@ animations = [{
 "speed": 3.0
 }]
 
-[node name="AnimatedSprite3D" type="AnimatedSprite3D" unique_id=1352386654]
-billboard = 2
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_sheep"]
+radius = 0.2
+height = 0.4
+
+[node name="Sheep" type="CharacterBody3D" unique_id=1352386654]
+script = ExtResource("2_v2iud")
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=748201936]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.32, 0)
+pixel_size = 0.02
+billboard = 1
 shaded = true
+alpha_cut = 1
 texture_filter = 0
 sprite_frames = SubResource("SpriteFrames_be312")
 animation = &"idle"
-frame_progress = 0.35160163
-script = ExtResource("2_v2iud")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1930457712]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+shape = SubResource("CapsuleShape3D_sheep")
