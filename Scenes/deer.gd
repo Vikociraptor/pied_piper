@@ -14,7 +14,7 @@ enum direction {
 func _play_frequency_action(freq: float) -> void:
 	match freq:
 		0.0:
-			global_position = direction_new_position(direction)
+			global_position = direction_new_position(forward_direction)
 		1.0:
 			match forward_direction:
 				direction.NORTH:
@@ -31,9 +31,9 @@ func _play_frequency_action(freq: float) -> void:
 func direction_new_position(dir: direction) -> Vector2:
 	match dir:
 		direction.NORTH:
-			return global_position + Vector2(0, move_amount)
-		direction.SOUTH:
 			return global_position + Vector2(0, -move_amount)
+		direction.SOUTH:
+			return global_position + Vector2(0, move_amount)
 		direction.EAST:
 			return global_position + Vector2(move_amount, 0)
 		direction.WEST:
