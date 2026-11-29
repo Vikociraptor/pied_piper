@@ -33,7 +33,7 @@ height = 0.4
 script = ExtResource("2_v2iud")
 
 [node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=748201936]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.32, 0)
+offset = Vector2(0, 6)
 pixel_size = 0.02
 billboard = 1
 shaded = true

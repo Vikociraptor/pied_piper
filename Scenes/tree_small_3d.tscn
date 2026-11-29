@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://v3dvh6jgtqph"]
+
+[ext_resource type="Texture2D" uid="uid://dll11dc8mt2ir" path="res://assets/temp/Outdoor decoration/Oak_Tree_Small.png" id="1_pxaj4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mq1bj"]
+atlas = ExtResource("1_pxaj4")
+region = Rect2(32.596306, 0, 30.6857, 32.966057)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_trunk"]
+height = 1.0
+radius = 0.0703125
+
+[node name="Tree" type="StaticBody3D" unique_id=1640223817]
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=520917364]
+transform = Transform3D(1, 0, 0, 0, 0.95105654, 0.30901697, 0, -0.30901697, 0.95105654, 0, 0, 0)
+offset = Vector2(0, 16)
+pixel_size = 0.02
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = SubResource("AtlasTexture_mq1bj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1288405560]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("CylinderShape3D_trunk")
