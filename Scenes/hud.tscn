@@ -37,7 +37,7 @@ size_flags_horizontal = 3
 [node name="Input" type="Label" parent="MarginContainer/PanelContainer/HBoxContainer/RadioSlot" unique_id=1029804951]
 layout_mode = 2
 theme_override_font_sizes/font_size = 12
-text = "1"
+text = "Q"
 
 [node name="TextureRect" type="TextureRect" parent="MarginContainer/PanelContainer/HBoxContainer/RadioSlot" unique_id=22367638]
 texture_filter = 1
@@ -60,7 +60,7 @@ size_flags_horizontal = 3
 [node name="Input" type="Label" parent="MarginContainer/PanelContainer/HBoxContainer/GlassSlot" unique_id=1455154751]
 layout_mode = 2
 theme_override_font_sizes/font_size = 12
-text = "2"
+text = "E"
 
 [node name="TextureRect" type="TextureRect" parent="MarginContainer/PanelContainer/HBoxContainer/GlassSlot" unique_id=291407387]
 texture_filter = 1
