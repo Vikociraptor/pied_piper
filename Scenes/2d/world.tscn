@@ -1,22 +1,22 @@
 [gd_scene format=4 uid="uid://dyo5ra8y24kpp"]
 
-[ext_resource type="PackedScene" uid="uid://clhhjxg67bvfh" path="res://Scenes/player.tscn" id="1_a02cp"]
-[ext_resource type="Texture2D" uid="uid://dk0xxgqnabdig" path="res://assets/temp/Tiles/Cliff_Tile.png" id="2_o06y3"]
-[ext_resource type="Texture2D" uid="uid://ed0npjbcxs3l" path="res://assets/temp/Tiles/Path_Tile.png" id="3_k7acu"]
-[ext_resource type="Texture2D" uid="uid://ofqpm2njjecd" path="res://assets/temp/Tiles/Water_Tile.png" id="4_5v1tr"]
-[ext_resource type="Texture2D" uid="uid://kgb1x4swidh" path="res://assets/temp/Tiles/Grass_Middle.png" id="5_0fj1v"]
-[ext_resource type="Texture2D" uid="uid://cnvmadaeft172" path="res://assets/temp/Tiles/Path_Middle.png" id="6_ikia7"]
-[ext_resource type="Texture2D" uid="uid://w0jvpctpnfj6" path="res://assets/temp/Tiles/Water_Middle.png" id="7_7yui6"]
-[ext_resource type="PackedScene" uid="uid://b5ydtoksfgi1k" path="res://Scenes/sheep.tscn" id="8_k7acu"]
-[ext_resource type="PackedScene" uid="uid://chgrkuwpkhkbf" path="res://Scenes/hud.tscn" id="9_hud"]
-[ext_resource type="PackedScene" uid="uid://wf17m8ytb8sp" path="res://Scenes/journal.tscn" id="10_journal"]
-[ext_resource type="PackedScene" uid="uid://b0maxaa7c78kq" path="res://Scenes/deer.tscn" id="9_5v1tr"]
+[ext_resource type="PackedScene" uid="uid://clhhjxg67bvfh" path="res://Scenes/2d/player.tscn" id="1_rir85"]
+[ext_resource type="Texture2D" uid="uid://dk0xxgqnabdig" path="res://assets/temp/Tiles/Cliff_Tile.png" id="2_ididc"]
+[ext_resource type="Texture2D" uid="uid://ed0npjbcxs3l" path="res://assets/temp/Tiles/Path_Tile.png" id="3_4dsox"]
+[ext_resource type="Texture2D" uid="uid://ofqpm2njjecd" path="res://assets/temp/Tiles/Water_Tile.png" id="4_ffd42"]
+[ext_resource type="Texture2D" uid="uid://kgb1x4swidh" path="res://assets/temp/Tiles/Grass_Middle.png" id="5_1a1fu"]
+[ext_resource type="Texture2D" uid="uid://cnvmadaeft172" path="res://assets/temp/Tiles/Path_Middle.png" id="6_ar41y"]
+[ext_resource type="Texture2D" uid="uid://w0jvpctpnfj6" path="res://assets/temp/Tiles/Water_Middle.png" id="7_2ytbf"]
+[ext_resource type="PackedScene" uid="uid://b5ydtoksfgi1k" path="res://Scenes/2d/sheep.tscn" id="8_2y2ci"]
+[ext_resource type="PackedScene" uid="uid://chgrkuwpkhkbf" path="res://Scenes/hud.tscn" id="9_qb5xe"]
+[ext_resource type="PackedScene" uid="uid://wf17m8ytb8sp" path="res://Scenes/journal.tscn" id="10_yxonb"]
+[ext_resource type="PackedScene" uid="uid://b0maxaa7c78kq" path="res://Scenes/2d/deer.tscn" id="11_rgwgr"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_jsssl"]
 radius = 50.0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_c5t2i"]
-texture = ExtResource("2_o06y3")
+texture = ExtResource("2_ididc")
 0:0/0 = 0
 0:0/0/terrain_set = 0
 0:0/0/terrain = 0
@@ -195,7 +195,7 @@ texture = ExtResource("2_o06y3")
 2:5/0/terrains_peering_bit/top_right_corner = 0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_e0ngr"]
-texture = ExtResource("3_k7acu")
+texture = ExtResource("3_4dsox")
 0:0/0 = 0
 0:0/0/terrain_set = 0
 0:0/0/terrain = 0
@@ -298,7 +298,7 @@ texture = ExtResource("3_k7acu")
 2:5/0 = 0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_kn0ld"]
-texture = ExtResource("4_5v1tr")
+texture = ExtResource("4_ffd42")
 0:0/0 = 0
 0:0/0/terrain_set = 0
 0:0/0/terrain = 0
@@ -385,7 +385,7 @@ texture = ExtResource("4_5v1tr")
 2:5/0 = 0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_hgpy0"]
-texture = ExtResource("5_0fj1v")
+texture = ExtResource("5_1a1fu")
 0:0/0 = 0
 0:0/0/terrain_set = 0
 0:0/0/terrain = 0
@@ -399,11 +399,11 @@ texture = ExtResource("5_0fj1v")
 0:0/0/terrains_peering_bit/top_right_corner = 0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_t2t4p"]
-texture = ExtResource("6_ikia7")
+texture = ExtResource("6_ar41y")
 0:0/0 = 0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0pcbe"]
-texture = ExtResource("7_7yui6")
+texture = ExtResource("7_2ytbf")
 0:0/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_be312"]
@@ -420,7 +420,7 @@ sources/5 = SubResource("TileSetAtlasSource_0pcbe")
 
 [node name="world" type="Node2D" unique_id=995762088]
 
-[node name="Player" parent="." unique_id=944597921 instance=ExtResource("1_a02cp")]
+[node name="Player" parent="." unique_id=944597921 instance=ExtResource("1_rir85")]
 max_speed = 150
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1038056916]
@@ -443,13 +443,14 @@ z_index = -4
 use_parent_material = true
 tile_set = SubResource("TileSet_be312")
 
-[node name="Sheep" parent="." unique_id=1995970214 instance=ExtResource("8_k7acu")]
+[node name="Sheep" parent="." unique_id=1995970214 instance=ExtResource("8_2y2ci")]
 position = Vector2(229, -116)
 
-[node name="HUD" parent="." node_paths=PackedStringArray("player") instance=ExtResource("9_hud")]
+[node name="HUD" parent="." unique_id=960821490 node_paths=PackedStringArray("player") instance=ExtResource("9_qb5xe")]
 player = NodePath("../Player")
 
-[node name="JournalUI" parent="." instance=ExtResource("10_journal")]
-[node name="Deer" parent="." unique_id=161881354 instance=ExtResource("9_5v1tr")]
+[node name="JournalUI" parent="." unique_id=1342005512 instance=ExtResource("10_yxonb")]
+
+[node name="Deer" parent="." unique_id=161881354 instance=ExtResource("11_rgwgr")]
 position = Vector2(198, 106)
 forward_direction = 3

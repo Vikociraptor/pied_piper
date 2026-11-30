@@ -2,9 +2,11 @@
 
 [ext_resource type="PackedScene" uid="uid://b4gqawrpmgwf5" path="res://Scenes/player_3d.tscn" id="1_au00k"]
 [ext_resource type="PackedScene" uid="uid://ch82d288nbd4j" path="res://Scenes/sheep_3d.tscn" id="1_skmq4"]
+[ext_resource type="PackedScene" uid="uid://chgrkuwpkhkbf" path="res://Scenes/hud.tscn" id="2_0fcji"]
 [ext_resource type="Texture2D" uid="uid://kgb1x4swidh" path="res://assets/temp/Tiles/Grass_Middle.png" id="2_grass"]
 [ext_resource type="PackedScene" uid="uid://v3dvh6jgtqph" path="res://Scenes/tree_small_3d.tscn" id="3_iwv7r"]
-[ext_resource type="PackedScene" path="res://Scenes/tree_3d.tscn" id="3_tree"]
+[ext_resource type="PackedScene" uid="uid://cy4kh8acjq4v0" path="res://Scenes/tree_3d.tscn" id="3_tree"]
+[ext_resource type="PackedScene" uid="uid://wf17m8ytb8sp" path="res://Scenes/journal.tscn" id="4_journal"]
 
 [sub_resource type="Environment" id="Environment_test"]
 background_mode = 1
@@ -31,9 +33,15 @@ environment = SubResource("Environment_test")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=622189112]
 transform = Transform3D(1, 0, 0, 0, 0.6427876, 0.7660444, 0, -0.7660444, 0.6427876, 0, 5, 0)
+light_energy = 0.344
 shadow_enabled = true
 shadow_bias = 0.04
 shadow_normal_bias = 1.0
+
+[node name="HUD" parent="." unique_id=1429439751 node_paths=PackedStringArray("player") instance=ExtResource("2_0fcji")]
+player = NodePath("../Player")
+
+[node name="JournalUI" parent="." unique_id=1730492016 instance=ExtResource("4_journal")]
 
 [node name="Ground" type="StaticBody3D" parent="." unique_id=271982180]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
