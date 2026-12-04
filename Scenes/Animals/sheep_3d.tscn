@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ch82d288nbd4j"]
 
 [ext_resource type="Texture2D" uid="uid://cmiqlkwgpm6jp" path="res://assets/temp/Animals/Sheep/Sheep.png" id="1_oah61"]
-[ext_resource type="Script" uid="uid://bdp6a14b3uwww" path="res://Scenes/sheep_3d.gd" id="2_v2iud"]
+[ext_resource type="Script" uid="uid://bdp6a14b3uwww" path="res://Scripts/sheep_3d.gd" id="2_v2iud"]
 [ext_resource type="Resource" uid="uid://tvac3fer7am5" path="res://journal/entries/sheep.tres" id="3_entry"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_v2iud"]

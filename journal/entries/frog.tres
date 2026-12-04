@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="JournalEntry" format=3 uid="uid://dtsl686yjdkjp"]
+
+[ext_resource type="Texture2D" uid="uid://ck5i06derbbpd" path="res://assets/temp/Animals/Chicken/Chicken.png" id="1_pbcdk"]
+[ext_resource type="Script" uid="uid://qbxvaqpko5b5" path="res://journal/journal_entry.gd" id="2_7r1sm"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_icon"]
+atlas = ExtResource("1_pbcdk")
+region = Rect2(0, 0, 32, 32)
+
+[resource]
+script = ExtResource("2_7r1sm")
+id = &"frog"
+title = "Frog"
+icon = SubResource("AtlasTexture_icon")
+description = "A jumpy little pal.
+I wonder what happens when you play a frequency on him..."
+metadata/_custom_type_script = "uid://qbxvaqpko5b5"
