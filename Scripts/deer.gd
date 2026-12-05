@@ -1,6 +1,4 @@
 extends Animal3D
-## Steps one unit when the radio reaches it: forwards on frequency 0,
-## backwards on frequency 1. Ported from the 2D deer (Scenes/2d/deer.gd).
 
 enum Direction { NORTH, EAST, SOUTH, WEST }
 
