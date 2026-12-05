@@ -53,6 +53,10 @@ layout_mode = 2
 toggle_mode = true
 text = "Map"
 
+[node name="TypeFilter" type="HBoxContainer" parent="Window/PanelContainer/Margin/VBoxContainer" unique_id=1733201846]
+unique_name_in_owner = true
+layout_mode = 2
+
 [node name="Body" type="HBoxContainer" parent="Window/PanelContainer/Margin/VBoxContainer" unique_id=868183221]
 layout_mode = 2
 size_flags_vertical = 3
@@ -76,12 +80,19 @@ visible = false
 layout_mode = 2
 text = "Nothing recorded here yet."
 
-[node name="Detail" type="VBoxContainer" parent="Window/PanelContainer/Margin/VBoxContainer/Body" unique_id=612637714]
+[node name="DetailScroll" type="ScrollContainer" parent="Window/PanelContainer/Margin/VBoxContainer/Body" unique_id=1733201850]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="Detail" type="VBoxContainer" parent="Window/PanelContainer/Margin/VBoxContainer/Body/DetailScroll" unique_id=612637714]
 custom_minimum_size = Vector2(220, 0)
 layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
 theme_override_constants/separation = 8
 
-[node name="DetailIcon" type="TextureRect" parent="Window/PanelContainer/Margin/VBoxContainer/Body/Detail" unique_id=834443962]
+[node name="DetailIcon" type="TextureRect" parent="Window/PanelContainer/Margin/VBoxContainer/Body/DetailScroll/Detail" unique_id=834443962]
 unique_name_in_owner = true
 texture_filter = 1
 custom_minimum_size = Vector2(96, 96)
@@ -89,25 +100,48 @@ layout_mode = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="DetailTitle" type="Label" parent="Window/PanelContainer/Margin/VBoxContainer/Body/Detail" unique_id=2037402024]
+[node name="DetailTitle" type="Label" parent="Window/PanelContainer/Margin/VBoxContainer/Body/DetailScroll/Detail" unique_id=2037402024]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="DetailScientific" type="Label" parent="Window/PanelContainer/Margin/VBoxContainer/Body/DetailScroll/Detail" unique_id=1733201849]
+unique_name_in_owner = true
+visible = false
+modulate = Color(1, 1, 1, 0.75)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="DetailType" type="Label" parent="Window/PanelContainer/Margin/VBoxContainer/Body/DetailScroll/Detail" unique_id=1733201847]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.6)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
 horizontal_alignment = 1
 
-[node name="DetailText" type="Label" parent="Window/PanelContainer/Margin/VBoxContainer/Body/Detail" unique_id=304011875]
+[node name="DetailText" type="Label" parent="Window/PanelContainer/Margin/VBoxContainer/Body/DetailScroll/Detail" unique_id=304011875]
 unique_name_in_owner = true
 layout_mode = 2
 autowrap_mode = 3
 
-[node name="NotesHeading" type="Label" parent="Window/PanelContainer/Margin/VBoxContainer/Body/Detail" unique_id=1056116858]
+[node name="DetailMetal" type="Label" parent="Window/PanelContainer/Margin/VBoxContainer/Body/DetailScroll/Detail" unique_id=1733201848]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+
+[node name="NotesHeading" type="Label" parent="Window/PanelContainer/Margin/VBoxContainer/Body/DetailScroll/Detail" unique_id=1056116858]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 theme_override_font_sizes/font_size = 14
 text = "My notes"
 
-[node name="Notes" type="TextEdit" parent="Window/PanelContainer/Margin/VBoxContainer/Body/Detail" unique_id=2086110369]
+[node name="Notes" type="TextEdit" parent="Window/PanelContainer/Margin/VBoxContainer/Body/DetailScroll/Detail" unique_id=2086110369]
 unique_name_in_owner = true
 visible = false
 custom_minimum_size = Vector2(0, 100)

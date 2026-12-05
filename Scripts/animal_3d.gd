@@ -31,6 +31,12 @@ func set_highlighted(on: bool) -> void:
 func _play_frequency_action(_freq: float) -> void:
 	pass
 
+## Call when this animal leaves its metal behind. The journal then shows
+## which metal this species makes (it stays "???" until then).
+func reveal_metal() -> void:
+	if journal_entry:
+		Journal.learn_metal(journal_entry.id)
+
 # The sprite sheet behind the frames.
 func _sheet_texture() -> Texture2D:
 	var tex := sprite.sprite_frames.get_frame_texture(sprite.animation, 0)

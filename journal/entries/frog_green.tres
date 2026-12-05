@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="JournalEntry" format=3 uid="uid://0bojbeglpt73"]
+
+[ext_resource type="Texture2D" uid="uid://ck5i06derbbpd" path="res://assets/temp/Animals/Chicken/Chicken.png" id="1_icon"]
+[ext_resource type="Script" uid="uid://qbxvaqpko5b5" path="res://journal/journal_entry.gd" id="2_script"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_icon"]
+atlas = ExtResource("1_icon")
+region = Rect2(0, 0, 32, 32)
+
+[resource]
+script = ExtResource("2_script")
+id = &"frog_green"
+common_title = "Common Green Froglet"
+scientific_title = "Coppohyla coppis"
+icon = SubResource("AtlasTexture_icon")
+animal_type = "Frog"
+description = "A common large species of frog reaching up to 6.5 cm in body length. It has a bright green back. 
+
+Eggs are laid as small clusters that are attached to vegetation at or near the surface of temporary pools, stream pools, and permanent ponds."
+metal = 1
+metadata/_custom_type_script = "uid://qbxvaqpko5b5"

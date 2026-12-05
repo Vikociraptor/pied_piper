@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="JournalEntry" format=3 uid="uid://bll8i2be8sq4f"]
+
+[ext_resource type="Texture2D" uid="uid://ck5i06derbbpd" path="res://assets/temp/Animals/Chicken/Chicken.png" id="1_icon"]
+[ext_resource type="Script" uid="uid://qbxvaqpko5b5" path="res://journal/journal_entry.gd" id="2_script"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_icon"]
+atlas = ExtResource("1_icon")
+region = Rect2(0, 0, 32, 32)
+
+[resource]
+script = ExtResource("2_script")
+id = &"frog_blue"
+common_title = "Blotched Blue Boulder Frog"
+scientific_title = "Crinia subinselenifera"
+icon = SubResource("AtlasTexture_icon")
+animal_type = "Frog"
+description = "A small species of frog reaching up to 2.5 cm in body length. It has a blue-grey back, with or without darker patches or longitudinal stripes. 
+
+Eggs are unknown, but are likely to be similar to those of other species of Crinia, and are laid in swamps and flooded ditches."
+metal = 4
+metadata/_custom_type_script = "uid://qbxvaqpko5b5"

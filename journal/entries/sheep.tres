@@ -10,8 +10,10 @@ region = Rect2(0, 0, 32, 32)
 [resource]
 script = ExtResource("1_8h8aa")
 id = &"sheep"
-title = "Sheep"
+common_title = "Sheep"
+scientific_title = "Ovis aries"
 icon = SubResource("AtlasTexture_icon")
+animal_type = "Sheep"
 description = "A woolly grazer that wanders the fields in small flocks.
 
 Freezes in place when it hears frequency 0.0 on the radio."

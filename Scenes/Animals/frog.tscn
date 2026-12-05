@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://1lbaq2tt1bpn"]
+
+[ext_resource type="Script" uid="uid://c0s6e43lvlgwx" path="res://Scripts/frog.gd" id="1_c3muq"]
+[ext_resource type="Resource" uid="uid://0bojbeglpt73" path="res://journal/entries/frog_green.tres" id="2_c3muq"]
+[ext_resource type="Texture2D" uid="uid://ck5i06derbbpd" path="res://assets/temp/Animals/Chicken/Chicken.png" id="3_c3muq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xvrdk"]
+atlas = ExtResource("3_c3muq")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_anyvr"]
+atlas = ExtResource("3_c3muq")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_we7e7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xvrdk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_anyvr")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_kbuj8"]
+radius = 0.082548805
+
+[node name="Frog" type="CharacterBody3D" unique_id=549333791]
+script = ExtResource("1_c3muq")
+journal_entry = ExtResource("2_c3muq")
+metadata/_custom_type_script = "uid://cwmujnojinqhf"
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=1220978465]
+billboard = 1
+shaded = true
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_we7e7")
+animation = &"idle"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1326894575]
+shape = SubResource("SphereShape3D_kbuj8")

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="JournalEntry" format=3 uid="uid://c85wlqtykyxs3"]
+
+[ext_resource type="Texture2D" uid="uid://ck5i06derbbpd" path="res://assets/temp/Animals/Chicken/Chicken.png" id="1_icon"]
+[ext_resource type="Script" uid="uid://qbxvaqpko5b5" path="res://journal/journal_entry.gd" id="2_script"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_icon"]
+atlas = ExtResource("1_icon")
+region = Rect2(0, 0, 32, 32)
+
+[resource]
+script = ExtResource("2_script")
+id = &"frog_red"
+common_title = "Red Belly Tree Frog"
+scientific_title = "Collithiumia rubella"
+icon = SubResource("AtlasTexture_icon")
+animal_type = "Frog"
+description = "A medium-sized species of frog reaching up to 4.5 cm in body length. It has a red-brown, brown, cream, or pale grey back, with or without darker patches or mottling.
+
+Eggs are laid as small clusters that are attached to vegetation near the surface of the water in ponds, dams, flooded ditches, and most other available still fresh water bodies."
+metal = 2
+metadata/_custom_type_script = "uid://qbxvaqpko5b5"

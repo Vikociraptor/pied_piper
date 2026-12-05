@@ -1,12 +1,14 @@
 [gd_scene format=3 uid="uid://b7lmc2im0axu"]
 
 [ext_resource type="PackedScene" uid="uid://b4gqawrpmgwf5" path="res://Scenes/player_3d.tscn" id="1_au00k"]
-[ext_resource type="PackedScene" uid="uid://ch82d288nbd4j" path="res://Scenes/sheep_3d.tscn" id="1_skmq4"]
+[ext_resource type="PackedScene" uid="uid://ch82d288nbd4j" path="res://Scenes/Animals/sheep_3d.tscn" id="1_skmq4"]
 [ext_resource type="PackedScene" uid="uid://chgrkuwpkhkbf" path="res://Scenes/hud.tscn" id="2_0fcji"]
 [ext_resource type="Texture2D" uid="uid://kgb1x4swidh" path="res://assets/temp/Tiles/Grass_Middle.png" id="2_grass"]
-[ext_resource type="PackedScene" uid="uid://v3dvh6jgtqph" path="res://Scenes/tree_small_3d.tscn" id="3_iwv7r"]
-[ext_resource type="PackedScene" uid="uid://cy4kh8acjq4v0" path="res://Scenes/tree_3d.tscn" id="3_tree"]
+[ext_resource type="PackedScene" uid="uid://v3dvh6jgtqph" path="res://Scenes/Environment/tree_small_3d.tscn" id="3_iwv7r"]
+[ext_resource type="PackedScene" uid="uid://cy4kh8acjq4v0" path="res://Scenes/Environment/tree_3d.tscn" id="3_tree"]
 [ext_resource type="PackedScene" uid="uid://wf17m8ytb8sp" path="res://Scenes/journal.tscn" id="4_journal"]
+[ext_resource type="PackedScene" uid="uid://1lbaq2tt1bpn" path="res://Scenes/Animals/frog.tscn" id="8_0fcji"]
+[ext_resource type="Resource" uid="uid://0bojbeglpt73" path="res://journal/entries/frog_green.tres" id="8_dqfvb"]
 
 [sub_resource type="Environment" id="Environment_test"]
 background_mode = 1
@@ -108,6 +110,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.44899, 0, -0.38699102)
 
 [node name="Sheep" parent="." unique_id=1352386654 instance=ExtResource("1_skmq4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9, -1, -5.2)
+
+[node name="Frog" parent="." unique_id=549333791 instance=ExtResource("8_0fcji")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0019197464, -0.67904633, -3.100192)
+journal_entry = ExtResource("8_dqfvb")
 
 [node name="Player" parent="." unique_id=1789865643 instance=ExtResource("1_au00k")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9300134, -1, -4.3399067)
