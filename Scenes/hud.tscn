@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://chgrkuwpkhkbf"]
 
-[ext_resource type="Script" uid="uid://xm6jh8gg8v04" path="res://Scenes/hud.gd" id="1_hud"]
+[ext_resource type="Script" uid="uid://xm6jh8gg8v04" path="res://Scripts/hud.gd" id="1_hud"]
 [ext_resource type="Texture2D" uid="uid://b2hc386wyam50" path="res://assets/temp/Items/hand_radio.png" id="2_radio"]
 [ext_resource type="Texture2D" uid="uid://d37606dmus5al" path="res://assets/temp/Items/magnifying_glass.png" id="3_glass"]
 

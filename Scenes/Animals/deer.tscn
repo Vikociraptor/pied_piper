@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" uid="uid://cmiqlkwgpm6jp" path="res://assets/temp/Animals/Sheep/Sheep.png" id="1_sheep"]
+[ext_resource type="Script" uid="uid://diu0m1p3oqcag" path="res://Scripts/deer.gd" id="2_deer"]
+[ext_resource type="Resource" uid="uid://5nl7prugo8s1" path="res://journal/entries/deer.tres" id="3_entry"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_idle0"]
+atlas = ExtResource("1_sheep")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_idle1"]
+atlas = ExtResource("1_sheep")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_deer"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_idle0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_idle1")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 3.0
+}]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_deer"]
+radius = 0.2
+height = 0.4
+
+[node name="Deer" type="CharacterBody3D"]
+script = ExtResource("2_deer")
+journal_entry = ExtResource("3_entry")
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="."]
+modulate = Color(0.78, 0.55, 0.35, 1)
+offset = Vector2(0, 6)
+pixel_size = 0.02
+billboard = 1
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_deer")
+animation = &"idle"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+shape = SubResource("CapsuleShape3D_deer")
