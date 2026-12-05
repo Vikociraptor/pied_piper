@@ -1,23 +1,24 @@
 class_name GridManager
 
-extends Node2D
+extends Node3D
 
 const gridSize = 80
 const padding = 5
-const blockSceneSize = 40.0 # width and height of block.tscn before scaling
 
-@export var obstacleBlock: PackedScene
+@export var deer: PackedScene
+
+@export var tree: PackedScene
 
 @export var camera: Camera2D
 
-# "." is an empty cell. Any other valid character is one straight block.
-# "*" is the goal block.
+# "." is an empty cell. A capital letter is a deer's head and the same lowercase letter its body.
+# "*" is a tree.
 @export var layout: PackedStringArray = [
-	"kkaab",
-	"c..vb",
-	"c**v.",
-	"...v.",
-	"eeev.",
+	"Aa..B",
+	"*...b",
+	"C**..",
+	"c..dD",
+	"..*..",
 ]
 
 var grid = [] # characters, read as grid[y][x]
@@ -33,35 +34,37 @@ func _ready() -> void:
 		for x in layout[y].length():
 			var c = layout[y][x]
 			row.append(c)
-			if c != ".":
-				if not blocks.has(c):
-					blocks[c] = []
-				blocks[c].append(Vector2i(x, y))
+			if c == "*":
+				var treeNode = tree.instantiate()
+				treeNode.position = Vector2(x, y) * (gridSize + padding)
+				add_child(treeNode)
+			elif c != ".":
+				if not blocks.has(c.to_lower()):
+					blocks[c.to_lower()] = []
+				if c == c.to_upper():
+					blocks[c.to_lower()].push_front(Vector2i(x, y))
+				else:
+					blocks[c.to_lower()].append(Vector2i(x, y))
 		grid.append(row)
 
 	for c in blocks:
-		if not is_valid_character(c) or blocks[c].size() < 2 or not is_straight_line(blocks[c]):
-			push_error("Invalid block '%s' in layout" % c)
+		var head = blocks[c][0]
+		var body = blocks[c][-1]
+		if not is_valid_character(c) or blocks[c].size() != 2 or grid[head.y][head.x] != c.to_upper() or grid[body.y][body.x] != c or not is_straight_line(blocks[c]):
+			push_error("Invalid deer '%s' in layout" % c)
 			grid = []
 			return
 
 	var step = gridSize + padding
 	for c in blocks:
-		var first = blocks[c][0]
-		var last = blocks[c][-1]
-		var cellCount = last - first + Vector2i.ONE
-		var pixelSize = Vector2(cellCount) * gridSize + Vector2(cellCount - Vector2i.ONE) * padding
+		var head = blocks[c][0]
+		var body = blocks[c][-1]
 
-		var block: RigidBody2D = obstacleBlock.instantiate()
-		block.freeze = true
-		block.width = cellCount.x
-		block.height = cellCount.y
-		block.scale = pixelSize / blockSceneSize
-		block.position = Vector2(first + last) / 2.0 * step
-		if c == "*":
-			block.get_node("ColorRect").color = Color.RED
-		add_child(block)
-		blockNodes[c] = block
+		var deerNode = deer.instantiate()
+		deerNode.forward_direction = [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT].find(head - body)
+		deerNode.position = Vector2(head + body) / 2.0 * step
+		add_child(deerNode)
+		blockNodes[c] = deerNode
 
 	# Inside a minigame window there's no camera, the window positions the grid instead.
 	if camera:
@@ -74,7 +77,7 @@ func get_bounds() -> Rect2:
 	return Rect2(Vector2.ONE * (-gridSize / 2.0), cells * step - Vector2.ONE * padding)
 
 func is_valid_character(c: String) -> bool:
-	return c == "*" or c.is_valid_int() or c.to_lower() != c.to_upper()
+	return c.to_lower() != c.to_upper()
 
 # True when the cells form one unbroken line, 1 wide or 1 long.
 func is_straight_line(cells: Array) -> bool:
@@ -101,6 +104,7 @@ func move(c: String, targetCell: Vector2i) -> void:
 		cells[i] += offset
 	for cell in cells:
 		set_grid_cell(cell, c)
+	set_grid_cell(cells[0], c.to_upper())
 
 	blockNodes[c].position = Vector2(cells[0] + cells[-1]) / 2.0 * (gridSize + padding)
 
