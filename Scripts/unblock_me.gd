@@ -13,11 +13,11 @@ const gridSize = 0.5
 # "." is an empty cell. A capital letter is a deer's head and the same lowercase letter its body.
 # "*" is a tree.
 @export var layout: PackedStringArray = [
-	"Aa..B",
-	"*...b",
-	"C**..",
-	"c..dD",
-	"..*..",
+	"Aa..b",
+	"*...B",
+	".**..",
+	"C..Dd",
+	"c.*..",
 ]
 
 var grid = [] # characters, read as grid[y][x]
@@ -63,6 +63,16 @@ func _ready() -> void:
 		deerNode.forward_direction = [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT].find(head - body)
 		deerNode.move_amount = gridSize
 		deerNode.position = Vector3(center.x, 0, center.y)
+		deerNode.get_node("AnimatedSprite3D").visible = false
+
+		var footprint = Vector2((head - body).abs() + Vector2i.ONE) * gridSize * 0.9
+		var rect = MeshInstance3D.new()
+		rect.mesh = BoxMesh.new()
+		rect.mesh.size = Vector3(footprint.x, 0.2, footprint.y)
+		rect.mesh.material = StandardMaterial3D.new()
+		rect.mesh.material.albedo_color = Color(0.78, 0.55, 0.35)
+		rect.position.y = 0.1
+		deerNode.add_child(rect)
 		add_child(deerNode)
 		deerNode.set_physics_process(false)
 		blockNodes[c] = deerNode
