@@ -2,14 +2,13 @@ class_name GridManager
 
 extends Node3D
 
-const gridSize = 80
-const padding = 5
+const gridSize = 0.5
 
 @export var deer: PackedScene
 
 @export var tree: PackedScene
 
-@export var camera: Camera2D
+@export var camera: Camera3D
 
 # "." is an empty cell. A capital letter is a deer's head and the same lowercase letter its body.
 # "*" is a tree.
@@ -36,7 +35,7 @@ func _ready() -> void:
 			row.append(c)
 			if c == "*":
 				var treeNode = tree.instantiate()
-				treeNode.position = Vector2(x, y) * (gridSize + padding)
+				treeNode.position = Vector3(x, 0, y) * gridSize
 				add_child(treeNode)
 			elif c != ".":
 				if not blocks.has(c.to_lower()):
@@ -55,26 +54,28 @@ func _ready() -> void:
 			grid = []
 			return
 
-	var step = gridSize + padding
 	for c in blocks:
 		var head = blocks[c][0]
 		var body = blocks[c][-1]
+		var center = Vector2(head + body) / 2.0 * gridSize
 
 		var deerNode = deer.instantiate()
 		deerNode.forward_direction = [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT].find(head - body)
-		deerNode.position = Vector2(head + body) / 2.0 * step
+		deerNode.move_amount = gridSize
+		deerNode.position = Vector3(center.x, 0, center.y)
 		add_child(deerNode)
+		deerNode.set_physics_process(false)
 		blockNodes[c] = deerNode
 
 	# Inside a minigame window there's no camera, the window positions the grid instead.
 	if camera:
-		camera.position = get_bounds().get_center()
+		camera.position.x = get_bounds().get_center().x
+		camera.position.z = get_bounds().get_center().y
 
-# The area the grid's cells cover in local pixels.
+# The area the grid's cells cover in local metres, on the X and Z axes.
 func get_bounds() -> Rect2:
-	var step = gridSize + padding
 	var cells = Vector2(layout[0].length(), layout.size())
-	return Rect2(Vector2.ONE * (-gridSize / 2.0), cells * step - Vector2.ONE * padding)
+	return Rect2(Vector2.ONE * (-gridSize / 2.0), cells * gridSize)
 
 func is_valid_character(c: String) -> bool:
 	return c.to_lower() != c.to_upper()
@@ -106,7 +107,8 @@ func move(c: String, targetCell: Vector2i) -> void:
 		set_grid_cell(cell, c)
 	set_grid_cell(cells[0], c.to_upper())
 
-	blockNodes[c].position = Vector2(cells[0] + cells[-1]) / 2.0 * (gridSize + padding)
+	var center = Vector2(cells[0] + cells[-1]) / 2.0 * gridSize
+	blockNodes[c].position = Vector3(center.x, 0, center.y)
 
 func set_grid_cell(cell: Vector2i, value: String) -> void:
 	grid[cell.y][cell.x] = value
