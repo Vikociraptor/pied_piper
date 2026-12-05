@@ -20,45 +20,13 @@ const blockSceneSize = 40.0 # width and height of block.tscn before scaling
 	"eeev.",
 ]
 
-var layouts = [
-	[
-		"kkaab",
-		"c..vb",
-		"c**v.",
-		"...v.",
-		"eeev.",
-	],
-	[
-		"daaab",
-		"d...b",
-		"c**.b",
-		"c...b",
-		"eeee."
-	]
-]
-
 var grid = [] # characters, read as grid[y][x]
-
-var exit = [-1, 2] # We define the exit here, where one of the values should be outside the grid.
 
 var blocks = {} # each block's cells, keyed by its character
 
 var blockNodes = {} # each block's node, keyed by its character
 
-var highlightedCells = [] # the cells the selected block can move to
-
-var selectedBlock = "" # the selected block's character, empty when nothing is selected
-
-var levelWon = false
-var levelLost = false
-
-# Turned off while this grid sits in a minigame window that isn't the active one.
-var interactive = true
-
 func _ready() -> void:
-
-	layout = layouts[randi_range(0, layouts.size() - 1)]
-
 	# Read the strings into the grid, collecting the cells of each block.
 	for y in layout.size():
 		var row = []
@@ -99,79 +67,11 @@ func _ready() -> void:
 	if camera:
 		camera.position = get_bounds().get_center()
 
-# The area the grid draws over in local pixels, including the border ring.
+# The area the grid's cells cover in local pixels.
 func get_bounds() -> Rect2:
 	var step = gridSize + padding
-	var cells = Vector2(layout[0].length() + 2, layout.size() + 2)
-	return Rect2(Vector2.ONE * (-step - gridSize / 2.0), cells * step - Vector2.ONE * padding)
-
-func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed and !levelWon and !levelLost and interactive:
-		var cell = Vector2i((make_input_local(event).position / (gridSize + padding)).round())
-		if is_clickable_cell(cell):
-			print("Clicked cell ", cell)
-			if highlightedCells.has(cell):
-				move(selectedBlock, cell)
-				selectedBlock = ""
-			else:
-				update_highlights(cell)
-
-# Selects the clicked block and highlights where it can move. Any other click clears them.
-func update_highlights(cell: Vector2i) -> void:
-	highlightedCells = []
-	selectedBlock = ""
-	if not grid.is_empty() and [cell.x, cell.y] != exit:
-		var c = grid[cell.y][cell.x]
-		if blocks.has(c):
-			selectedBlock = c
-			highlightedCells = find_moves(blocks[c][0], blocks[c][-1], c)
-	queue_redraw()
-
-# Scans outward from both ends of a block, stopping at the first cell that isn't free.
-func find_moves(first: Vector2i, last: Vector2i, c: String) -> Array:
-	var direction = (last - first).sign()
-	var moves = []
-
-	var cell = last + direction
-	while is_free(cell, c):
-		moves.append(cell)
-		cell += direction
-
-	cell = first - direction
-	while is_free(cell, c):
-		moves.append(cell)
-		cell -= direction
-
-	return moves
-
-# Checks the exit first, because a negative index would read from the end of a row.
-func is_free(cell: Vector2i, c: String) -> bool:
-	if [cell.x, cell.y] == exit:
-		return c == "*"
-	return is_clickable_cell(cell) and grid[cell.y][cell.x] == "."
-
-# True for every cell inside the grid, plus the exit.
-func is_clickable_cell(cell: Vector2i) -> bool:
-	var insideGrid = cell.x >= 0 and cell.y >= 0 and cell.x < layout[0].length() and cell.y < layout.size()
-	return insideGrid or [cell.x, cell.y] == exit
-
-# Draws a ring of cells around the grid, leaving a gap at the exit.
-func _draw() -> void:
-	var step = gridSize + padding
-	var width = layout[0].length()
-	var height = layout.size()
-	var cellVector = Vector2.ONE * gridSize
-
-	for y in range(-1, height + 1):
-		for x in range(-1, width + 1):
-			var onBorder = x == -1 or y == -1 or x == width or y == height
-			if onBorder and [x, y] != exit:
-				var center = Vector2(x, y) * step
-				draw_rect(Rect2(center - cellVector / 2.0, cellVector), Color.DIM_GRAY)
-
-	for cell in highlightedCells:
-		var center = Vector2(cell) * step
-		draw_rect(Rect2(center - cellVector / 2.0, cellVector), Color(1, 1, 0, 0.4))
+	var cells = Vector2(layout[0].length(), layout.size())
+	return Rect2(Vector2.ONE * (-gridSize / 2.0), cells * step - Vector2.ONE * padding)
 
 func is_valid_character(c: String) -> bool:
 	return c == "*" or c.is_valid_int() or c.to_lower() != c.to_upper()
@@ -204,14 +104,5 @@ func move(c: String, targetCell: Vector2i) -> void:
 
 	blockNodes[c].position = Vector2(cells[0] + cells[-1]) / 2.0 * (gridSize + padding)
 
-	highlightedCells = []
-	queue_redraw()
-
-	if c == "*" and [targetCell.x, targetCell.y] == exit:
-		print("Winner winner chicken dinner")
-		levelWon = !levelWon
-
-# The exit isn't in the grid, so it's skipped. A negative index would write to the end of a row.
 func set_grid_cell(cell: Vector2i, value: String) -> void:
-	if [cell.x, cell.y] != exit:
-		grid[cell.y][cell.x] = value
+	grid[cell.y][cell.x] = value
