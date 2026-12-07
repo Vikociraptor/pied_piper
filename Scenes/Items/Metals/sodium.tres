@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="MetalType" format=3 uid="uid://d23y3xp4ht0hu"]
+
+[ext_resource type="Script" uid="uid://cnpu60sbcag4t" path="res://Scenes/Items/metal_type.gd" id="1_d1xxq"]
+
+[resource]
+script = ExtResource("1_d1xxq")
+id = &"sodium"
+display_name = "Sodium"
+color = Color(0.9764706, 0.69411767, 0.11372549, 1)
+metadata/_custom_type_script = "uid://cnpu60sbcag4t"

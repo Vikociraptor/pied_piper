@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="MetalType" format=3 uid="uid://27a0xmusfqhq"]
+
+[ext_resource type="Script" uid="uid://cnpu60sbcag4t" path="res://Scenes/Items/metal_type.gd" id="1_62pmk"]
+
+[resource]
+script = ExtResource("1_62pmk")
+id = &"selenium"
+display_name = "Selenium"
+color = Color(0.3647059, 0.58431375, 0.8156863, 1)
+metadata/_custom_type_script = "uid://cnpu60sbcag4t"

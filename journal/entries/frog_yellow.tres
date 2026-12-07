@@ -1,14 +1,15 @@
 [gd_resource type="Resource" script_class="JournalEntry" format=3 uid="uid://bo07cwsp7gsb3"]
 
-[ext_resource type="Texture2D" uid="uid://ck5i06derbbpd" path="res://assets/temp/Animals/Chicken/Chicken.png" id="1_icon"]
-[ext_resource type="Script" uid="uid://qbxvaqpko5b5" path="res://journal/journal_entry.gd" id="2_script"]
+[ext_resource type="Texture2D" uid="uid://ck5i06derbbpd" path="res://assets/temp/Animals/Chicken/Chicken.png" id="1_wigpo"]
+[ext_resource type="Resource" uid="uid://d23y3xp4ht0hu" path="res://Scenes/Items/Metals/sodium.tres" id="2_ihh1d"]
+[ext_resource type="Script" uid="uid://qbxvaqpko5b5" path="res://journal/journal_entry.gd" id="3_6w8wv"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_icon"]
-atlas = ExtResource("1_icon")
+atlas = ExtResource("1_wigpo")
 region = Rect2(0, 0, 32, 32)
 
 [resource]
-script = ExtResource("2_script")
+script = ExtResource("3_6w8wv")
 id = &"frog_yellow"
 common_title = "Wide-mouth Sun Frog"
 scientific_title = "Cophixalus sodiutilis"
@@ -17,5 +18,5 @@ animal_type = "Frog"
 description = "A medium-sized species of frog reaching up to nearly 5 cm in body length. It has a grey or pale yellow back, with dark brown mottling.
 
 Eggs are laid on land as a small cluster connected by a thin jelly string under rocks. The nest is guarded by the male, as it is with other Cophixalus species."
-metal = 3
+metal = ExtResource("2_ihh1d")
 metadata/_custom_type_script = "uid://qbxvaqpko5b5"

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="MetalType" format=3 uid="uid://b0xnt6fk48si8"]
+
+[ext_resource type="Script" uid="uid://cnpu60sbcag4t" path="res://Scenes/Items/metal_type.gd" id="1_taxx3"]
+
+[resource]
+script = ExtResource("1_taxx3")
+id = &"lithium"
+display_name = "Lithium"
+color = Color(0.8980392, 0.19215687, 0.32941177, 1)
+metadata/_custom_type_script = "uid://cnpu60sbcag4t"
