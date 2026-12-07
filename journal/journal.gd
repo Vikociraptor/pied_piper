@@ -6,10 +6,10 @@ signal metal_learned(entry: JournalEntry)
 const ENTRY_DIR := "res://journal/entries/"
 const SAVE_PATH := "user://journal.save"
 
-var entries: Dictionary = {}    # id -> JournalEntry
-var unlocked: Dictionary = {}   # id -> true
-var notes: Dictionary = {}      # id -> String typed by the player
-var metals_known: Dictionary = {}  # id -> true once the player has seen what metal it makes
+var entries: Dictionary = {}    
+var unlocked: Dictionary = {}  
+var notes: Dictionary = {}     
+var metals_known: Dictionary = {} 
 
 func _ready() -> void:
 	for file in ResourceLoader.list_directory(ENTRY_DIR):
@@ -53,7 +53,6 @@ func get_note(id: StringName) -> String:
 	return notes.get(id, "")
 
 ## Updates the note in memory. Call save() to write it to disk
-## (the journal screen does this when it closes).
 func set_note(id: StringName, text: String) -> void:
 	if text.strip_edges().is_empty():
 		notes.erase(id)
@@ -77,7 +76,6 @@ func _load() -> void:
 		return
 	var data = FileAccess.open(SAVE_PATH, FileAccess.READ).get_var()
 	if data is Array:
-		# Older saves were just the list of unlocked ids.
 		data = {"unlocked": data}
 	for id in data.get("unlocked", []):
 		unlocked[id] = true

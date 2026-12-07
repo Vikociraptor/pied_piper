@@ -31,6 +31,7 @@ var _hand_x: float
 var _cone_mesh := ImmediateMesh.new()
 
 func _ready() -> void:
+	add_to_group("player")  # how pickups recognise the player
 	(circle.shape as CylinderShape3D).radius = frequencyDistance
 	_hand_x = onhand_sprite.position.x
 	_setup_cone()

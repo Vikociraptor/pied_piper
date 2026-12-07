@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="MetalType" format=3 uid="uid://bq2fx6tfrqd2a"]
+
+[ext_resource type="Script" uid="uid://cnpu60sbcag4t" path="res://Scenes/Items/metal_type.gd" id="1_wrhgc"]
+
+[resource]
+script = ExtResource("1_wrhgc")
+id = &"copper"
+display_name = "Copper"
+color = Color(0.23529412, 0.70980394, 0.627451, 1)
+metadata/_custom_type_script = "uid://cnpu60sbcag4t"

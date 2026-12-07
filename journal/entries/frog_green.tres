@@ -1,14 +1,15 @@
 [gd_resource type="Resource" script_class="JournalEntry" format=3 uid="uid://0bojbeglpt73"]
 
-[ext_resource type="Texture2D" uid="uid://ck5i06derbbpd" path="res://assets/temp/Animals/Chicken/Chicken.png" id="1_icon"]
-[ext_resource type="Script" uid="uid://qbxvaqpko5b5" path="res://journal/journal_entry.gd" id="2_script"]
+[ext_resource type="Texture2D" uid="uid://ck5i06derbbpd" path="res://assets/temp/Animals/Chicken/Chicken.png" id="1_fbdsk"]
+[ext_resource type="Resource" uid="uid://bq2fx6tfrqd2a" path="res://Scenes/Items/Metals/copper.tres" id="2_75xh1"]
+[ext_resource type="Script" uid="uid://qbxvaqpko5b5" path="res://journal/journal_entry.gd" id="3_p7qh6"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_icon"]
-atlas = ExtResource("1_icon")
+atlas = ExtResource("1_fbdsk")
 region = Rect2(0, 0, 32, 32)
 
 [resource]
-script = ExtResource("2_script")
+script = ExtResource("3_p7qh6")
 id = &"frog_green"
 common_title = "Common Green Froglet"
 scientific_title = "Coppohyla coppis"
@@ -17,5 +18,5 @@ animal_type = "Frog"
 description = "A common large species of frog reaching up to 6.5 cm in body length. It has a bright green back. 
 
 Eggs are laid as small clusters that are attached to vegetation at or near the surface of temporary pools, stream pools, and permanent ponds."
-metal = 1
+metal = ExtResource("2_75xh1")
 metadata/_custom_type_script = "uid://qbxvaqpko5b5"

@@ -42,8 +42,6 @@ func _ready() -> void:
 	notes.text_changed.connect(_on_notes_changed)
 	_show_category(category)
 
-# _input rather than _unhandled_input: while the journal is open its buttons
-# have focus, and the GUI would otherwise eat Tab for focus navigation.
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("toggle_journal"):
 		_set_open(not window.visible)
@@ -73,7 +71,6 @@ func _show_category(new_category: String) -> void:
 	_fill_grid()
 
 ## One toggle button per animal type in this tab, plus "All".
-## Hidden when the tab has fewer than two types to choose between.
 func _build_type_filter() -> void:
 	for child in type_filter.get_children():
 		child.queue_free()
@@ -121,8 +118,8 @@ func _make_card(entry: JournalEntry) -> Button:
 	card.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	card.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
 	card.text = entry.common_title if unlocked else LOCKED_TITLE
-	if unlocked and Journal.knows_metal(entry.id):
-		card.tooltip_text = JournalEntry.metal_name(entry.metal)
+	if unlocked and entry.metal and Journal.knows_metal(entry.id):
+		card.tooltip_text = entry.metal.display_name
 	if not unlocked:
 		for state in ["normal", "hover", "pressed", "focus", "hover_pressed"]:
 			card.add_theme_color_override("icon_%s_color" % state, SILHOUETTE)
@@ -177,15 +174,13 @@ func _clear_detail() -> void:
 	notes_heading.hide()
 	notes.hide()
 
-## A small line under the description: "Leaves behind: ???" until the player
-## has seen this species make its metal, then the metal's name in its colour.
 func _show_metal(entry: JournalEntry) -> void:
-	detail_metal.visible = Journal.is_unlocked(entry.id) and entry.metal != JournalEntry.Metal.NONE
+	detail_metal.visible = Journal.is_unlocked(entry.id) and entry.metal != null
 	if not detail_metal.visible:
 		return
 	if Journal.knows_metal(entry.id):
-		detail_metal.text = "Leaves behind: %s" % JournalEntry.metal_name(entry.metal)
-		detail_metal.add_theme_color_override("font_color", JournalEntry.METAL_COLORS[entry.metal])
+		detail_metal.text = "Leaves behind: %s" % entry.metal.display_name
+		detail_metal.add_theme_color_override("font_color", entry.metal.color)
 	else:
 		detail_metal.text = "Leaves behind: ???"
 		detail_metal.add_theme_color_override("font_color", Color(1, 1, 1, 0.4))
@@ -195,7 +190,7 @@ func _on_metal_learned(entry: JournalEntry) -> void:
 		_show_metal(entry)
 	for card in grid.get_children():
 		if not card.is_queued_for_deletion() and card.get_meta("entry_id") == entry.id:
-			card.tooltip_text = JournalEntry.metal_name(entry.metal)
+			card.tooltip_text = entry.metal.display_name
 
 func _on_notes_changed() -> void:
 	if _notes_id != &"":
