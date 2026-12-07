@@ -1,6 +1,5 @@
 class_name Animal3D
 extends CharacterBody3D
-## Base for every animal: idle animation, gravity, journal entry,the magnifying-glass outline and the radio frequency hook.
 
 @export var journal_entry: JournalEntry
 
@@ -31,13 +30,18 @@ func set_highlighted(on: bool) -> void:
 func _play_frequency_action(_freq: float) -> void:
 	pass
 
-## Call when this animal leaves its metal behind. The journal then shows
-## which metal this species makes (it stays "???" until then).
-func reveal_metal() -> void:
-	if journal_entry:
-		Journal.learn_metal(journal_entry.id)
+const METAL_PICKUP := preload("res://Scenes/Items/metal_pickup.tscn")
 
-# The sprite sheet behind the frames.
+func drop_metal() -> MetalPickup:
+	if journal_entry == null or journal_entry.metal == null:
+		return null
+	var pickup: MetalPickup = METAL_PICKUP.instantiate()
+	pickup.metal = journal_entry.metal
+	pickup.source = journal_entry
+	get_parent().add_child(pickup)
+	pickup.global_position = global_position + Vector3(randf_range(-0.3, 0.3), 0, randf_range(-0.3, 0.3))
+	return pickup
+
 func _sheet_texture() -> Texture2D:
 	var tex := sprite.sprite_frames.get_frame_texture(sprite.animation, 0)
 	return tex.atlas if tex is AtlasTexture else tex

@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://b48iutvjqsygl"]
+
+[ext_resource type="Texture2D" uid="uid://cpxnq0j40s0jj" path="res://assets/temp/Items/Iron bar.png" id="1_oem7b"]
+[ext_resource type="Script" uid="uid://bx3tw2qp6i6ma" path="res://Scenes/Items/metal_pickup.gd" id="2_script"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_8spvo"]
+radius = 0.21870865
+
+[node name="MetalPickup" type="Area3D" unique_id=681263094]
+script = ExtResource("2_script")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1592280802]
+offset = Vector2(0, 256)
+pixel_size = 0.0008
+billboard = 1
+alpha_cut = 1
+texture = ExtResource("1_oem7b")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1319685631]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15911916, 0)
+shape = SubResource("SphereShape3D_8spvo")
