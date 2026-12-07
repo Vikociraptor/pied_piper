@@ -8,6 +8,8 @@
 [ext_resource type="PackedScene" uid="uid://cy4kh8acjq4v0" path="res://Scenes/Environment/tree_3d.tscn" id="3_tree"]
 [ext_resource type="PackedScene" uid="uid://wf17m8ytb8sp" path="res://Scenes/journal.tscn" id="4_journal"]
 [ext_resource type="PackedScene" uid="uid://1lbaq2tt1bpn" path="res://Scenes/Animals/frog.tscn" id="8_0fcji"]
+[ext_resource type="Script" uid="uid://wck4o0apkxj5" path="res://Scripts/unblock_me.gd" id="9_dqfvb"]
+[ext_resource type="PackedScene" path="res://Scenes/Animals/deer_3d.tscn" id="10_yrarp"]
 
 [sub_resource type="Environment" id="Environment_test"]
 background_mode = 1
@@ -119,3 +121,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9300134, -1, -4.3399067)
 [node name="Camera3D" type="Camera3D" parent="Player" unique_id=957522489]
 transform = Transform3D(1, 0, 0, 0, 0.6156615, 0.7880108, 0, -0.7880108, 0.6156615, 0, 3.94, 3.08)
 fov = 40.0
+
+[node name="Puzzle" type="Node3D" parent="." unique_id=679254524]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+script = ExtResource("9_dqfvb")
+deer = ExtResource("10_yrarp")
+tree = ExtResource("3_iwv7r")
