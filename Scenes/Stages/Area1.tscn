@@ -13,7 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://duqk0288cdcra" path="res://Scenes/Backdrop/rock2_backdrop.tscn" id="9_a5nbn"]
 [ext_resource type="Texture2D" uid="uid://dnabmoyqxa53o" path="res://assets/environment/rock2/rock2_2.png" id="10_ia3vg"]
 [ext_resource type="Texture2D" uid="uid://otcjyq670nm4" path="res://assets/environment/rock1/rock1_2.png" id="11_ia3vg"]
-[ext_resource type="Script" uid="uid://po8e11euy8gr" path="res://Scenes/Stages/minimap_cam.gd" id="13_a5nbn"]
+[ext_resource type="Script" uid="uid://po8e11euy8gr" path="res://Scripts/minimap_cam.gd" id="13_a5nbn"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_bvlth"]
 viewport_path = NodePath("Ground/GroundViewport")
@@ -178,7 +178,7 @@ keep_on_ground = true
 [node name="Tree1Backdrop3" parent="Frontdrop" unique_id=682071845 instance=ExtResource("1_hgihh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.842247, 0, 7.8153076)
 pixel_size = 0.002195946
-height = 1.9500000000000002
+height = 1.95
 keep_on_ground = true
 
 [node name="Tree2Backdrop" parent="Frontdrop" unique_id=831882666 instance=ExtResource("4_q5cuw")]

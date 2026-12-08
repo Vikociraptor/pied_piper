@@ -35,11 +35,14 @@ journal_entry = ExtResource("2_c3muq")
 metadata/_custom_type_script = "uid://cwmujnojinqhf"
 
 [node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=1220978465]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06581267, 0)
 billboard = 1
 shaded = true
+alpha_cut = 1
 texture_filter = 0
 sprite_frames = SubResource("SpriteFrames_we7e7")
 animation = &"idle"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1326894575]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06581267, 0)
 shape = SubResource("SphereShape3D_kbuj8")
