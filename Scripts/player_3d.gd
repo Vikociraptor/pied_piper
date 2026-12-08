@@ -1,5 +1,7 @@
 extends CharacterBody3D
 
+class_name Player
+
 @export var max_speed: float = 3.0 # meters per second
 @export var acceleration: float = 10.0
 const friction: float = 8.0

@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://q65ng7npos8e" path="res://Scripts/player_3d.gd" id="1_85mps"]
 [ext_resource type="Texture2D" uid="uid://bc2vdigv00oxi" path="res://assets/temp/Player/Player.png" id="1_ryx18"]
 [ext_resource type="Texture2D" uid="uid://b2hc386wyam50" path="res://assets/temp/Items/hand_radio.png" id="3_pll4t"]
+[ext_resource type="Script" uid="uid://bcsg30fpdb0bg" path="res://Scenes/player_gui.gd" id="4_hsehg"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cvnsp"]
 atlas = ExtResource("1_ryx18")
@@ -297,7 +298,9 @@ height = 0.4
 height = 1.0
 radius = 2.0
 
-[node name="Player" type="CharacterBody3D" unique_id=1789865643]
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_be312"]
+
+[node name="Player" type="CharacterBody3D" unique_id=1789865643 groups=["player"]]
 script = ExtResource("1_85mps")
 
 [node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=1355854014]
@@ -332,3 +335,32 @@ texture = ExtResource("3_pll4t")
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1372075397]
 transform = Transform3D(1, 0, 0, 0, 0.6156615, 0.7880108, 0, -0.7880108, 0.6156615, 0, 3.94, 3.08)
 fov = 40.0
+
+[node name="PlayerGUI" type="Control" parent="." unique_id=867255773 node_paths=PackedStringArray("minimap_rect")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("4_hsehg")
+minimap_rect = NodePath("MarginContainer/MinimapRect")
+
+[node name="MarginContainer" type="MarginContainer" parent="PlayerGUI" unique_id=139353158]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="MinimapRect" type="TextureRect" parent="PlayerGUI/MarginContainer" unique_id=945806039]
+custom_minimum_size = Vector2(256, 256)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+texture = SubResource("PlaceholderTexture2D_be312")

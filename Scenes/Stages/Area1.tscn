@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://cnsp0a860hovn" path="res://Scenes/Backdrop/rock1_backdrop.tscn" id="8_c8r8e"]
 [ext_resource type="PackedScene" uid="uid://duqk0288cdcra" path="res://Scenes/Backdrop/rock2_backdrop.tscn" id="9_a5nbn"]
 [ext_resource type="Texture2D" uid="uid://dnabmoyqxa53o" path="res://assets/environment/rock2/rock2_2.png" id="10_ia3vg"]
+[ext_resource type="Script" uid="uid://po8e11euy8gr" path="res://Scenes/Stages/minimap_cam.gd" id="13_a5nbn"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_bvlth"]
 viewport_path = NodePath("Ground/GroundViewport")
@@ -148,6 +149,16 @@ mesh = SubResource("PlaneMesh_lower")
 shape = SubResource("WorldBoundaryShape3D_tgkn6")
 
 [node name="Player" parent="." unique_id=1789865643 instance=ExtResource("2_tgkn6")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6898909, 0.45999998, -2.5320196)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6898909, 0.11081785, -2.5320196)
+
+[node name="MinimapViewport" type="SubViewport" parent="." unique_id=102035662]
+size = Vector2i(256, 245)
+
+[node name="MinimapCam" type="Camera3D" parent="MinimapViewport" unique_id=607116172]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 50, 0)
+projection = 1
+current = true
+size = 6.0
+script = ExtResource("13_a5nbn")
 
 [editable path="Ground/GroundViewport/Area1Ground"]
