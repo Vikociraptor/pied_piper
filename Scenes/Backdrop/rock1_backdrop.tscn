@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://cnsp0a860hovn"]
+
+[ext_resource type="Texture2D" uid="uid://beadn02pr0342" path="res://assets/environment/rock1/rock1_1.png" id="1_e3svo"]
+[ext_resource type="Script" uid="uid://cb5jw14tyb7b7" path="res://Scenes/Backdrop/backdrop_prop.gd" id="2_qpp8v"]
+[ext_resource type="Texture2D" uid="uid://otcjyq670nm4" path="res://assets/environment/rock1/rock1_2.png" id="3_j1fyy"]
+
+[node name="Rock1Backdrop" type="Sprite3D" unique_id=123420468]
+cast_shadow = 0
+offset = Vector2(-4.5, 180)
+pixel_size = 0.0027777778
+billboard = 1
+shaded = true
+alpha_cut = 1
+texture = ExtResource("1_e3svo")
+script = ExtResource("2_qpp8v")
+variants = Array[Texture2D]([ExtResource("1_e3svo"), ExtResource("3_j1fyy")])
+height = 1.0
+base_x = 360.0

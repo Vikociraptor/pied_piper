@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://c0xjd7p561tg0"]
+
+[ext_resource type="Texture2D" uid="uid://b6orrdbk82q4s" path="res://assets/environment/tree_exit/tree_exit_1.png" id="1_r0mkp"]
+[ext_resource type="Script" uid="uid://cb5jw14tyb7b7" path="res://Scenes/Backdrop/backdrop_prop.gd" id="2_year2"]
+[ext_resource type="Texture2D" uid="uid://ddkl52r2u15cr" path="res://assets/environment/tree_exit/tree_exit_2.png" id="3_year2"]
+
+[node name="Tree4Backdrop" type="Sprite3D" unique_id=123420468]
+cast_shadow = 0
+offset = Vector2(-63.5, 444)
+pixel_size = 0.0022522523
+billboard = 1
+shaded = true
+alpha_cut = 1
+texture = ExtResource("1_r0mkp")
+script = ExtResource("2_year2")
+variants = Array[Texture2D]([ExtResource("1_r0mkp"), ExtResource("3_year2")])
+base_x = 650.0

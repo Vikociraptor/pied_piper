@@ -1,13 +1,24 @@
 [gd_scene format=3 uid="uid://bk7p6n3r1e0rf"]
 
+[ext_resource type="PackedScene" uid="uid://cv2jx02wpgj84" path="res://Scenes/Backdrop/tree1_backdrop.tscn" id="1_hgihh"]
 [ext_resource type="PackedScene" uid="uid://dbfc31jshsdu4" path="res://Scenes/Ground/Area1Ground.tscn" id="1_x58uj"]
+[ext_resource type="Texture2D" uid="uid://2o0dy31gbedp" path="res://assets/environment/tree1/tree1_4.png" id="2_7mary"]
 [ext_resource type="PackedScene" uid="uid://b4gqawrpmgwf5" path="res://Scenes/player_3d.tscn" id="2_tgkn6"]
+[ext_resource type="Texture2D" uid="uid://cujvdada6ao43" path="res://assets/environment/tree2/tree2_3.png" id="4_3rmxd"]
+[ext_resource type="PackedScene" uid="uid://ciliceu8dlr74" path="res://Scenes/Backdrop/tree2_backdrop.tscn" id="4_q5cuw"]
+[ext_resource type="Texture2D" uid="uid://csmp7cdol8mfc" path="res://assets/environment/tree2/tree2_2.png" id="5_uldtj"]
+[ext_resource type="PackedScene" uid="uid://goidfr6yc78w" path="res://Scenes/Backdrop/tree3_backdrop.tscn" id="6_dnkpv"]
+[ext_resource type="Texture2D" uid="uid://51y8y1qcvs3e" path="res://assets/environment/tree3/tree3_2.png" id="7_7mary"]
+[ext_resource type="PackedScene" uid="uid://cnsp0a860hovn" path="res://Scenes/Backdrop/rock1_backdrop.tscn" id="8_c8r8e"]
+[ext_resource type="PackedScene" uid="uid://duqk0288cdcra" path="res://Scenes/Backdrop/rock2_backdrop.tscn" id="9_a5nbn"]
+[ext_resource type="Texture2D" uid="uid://dnabmoyqxa53o" path="res://assets/environment/rock2/rock2_2.png" id="10_ia3vg"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_bvlth"]
-viewport_path = NodePath("GroundViewport")
+viewport_path = NodePath("Ground/GroundViewport")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_we7e7"]
 resource_local_to_scene = true
+transparency = 4
 albedo_texture = SubResource("ViewportTexture_bvlth")
 texture_filter = 1
 
@@ -15,6 +26,13 @@ texture_filter = 1
 resource_local_to_scene = true
 material = SubResource("StandardMaterial3D_we7e7")
 size = Vector2(48.5, 30.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lower"]
+albedo_color = Color(0.10980392, 0.11372549, 0.12156863, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_lower"]
+material = SubResource("StandardMaterial3D_lower")
+size = Vector2(80, 60)
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_tgkn6"]
 
@@ -24,22 +42,112 @@ size = Vector2(48.5, 30.5)
 transform = Transform3D(1, 0, 0, 0, 0.70132214, 0.7128445, 0, -0.7128445, 0.70132214, 2.984829, 11.053999, 14.704748)
 light_color = Color(0.94509804, 0.93333334, 0.7529412, 1)
 
-[node name="GroundViewport" type="SubViewport" parent="." unique_id=1024667461]
+[node name="Backdrop" type="Node3D" parent="." unique_id=1988691582]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, -0.59818643)
+
+[node name="Tree1Backdrop" parent="Backdrop" unique_id=123420468 instance=ExtResource("1_hgihh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08548975, 0, -2.961305)
+offset = Vector2(-63, 444)
+flip_h = true
+pixel_size = 0.0022522523
+texture = ExtResource("2_7mary")
+variant = 3
+mirrored = true
+keep_on_ground = true
+
+[node name="Tree1Backdrop2" parent="Backdrop" unique_id=1517180324 instance=ExtResource("1_hgihh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.939322, 0, -3.272146)
+offset = Vector2(-63, 444)
+flip_h = true
+pixel_size = 0.0015202702
+texture = ExtResource("2_7mary")
+variant = 3
+height = 1.35
+mirrored = true
+keep_on_ground = true
+
+[node name="Tree2Backdrop" parent="Backdrop" unique_id=287439376 instance=ExtResource("4_q5cuw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1870005, 0, -3.27726)
+offset = Vector2(10, 444)
+flip_h = true
+pixel_size = 0.0018581081
+texture = ExtResource("5_uldtj")
+variant = 1
+height = 1.65
+mirrored = true
+
+[node name="Tree2Backdrop2" parent="Backdrop" unique_id=1478967528 instance=ExtResource("4_q5cuw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9079965, 0, -3.3190575)
+pixel_size = 0.0015202702
+texture = ExtResource("4_3rmxd")
+variant = 2
+height = 1.35
+
+[node name="Tree2Backdrop3" parent="Backdrop" unique_id=593229931 instance=ExtResource("4_q5cuw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.492462, 0, -3.3617554)
+height = 1.5
+
+[node name="Tree3Backdrop" parent="Backdrop" unique_id=632032583 instance=ExtResource("6_dnkpv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.801143, 0, -3.6217651)
+offset = Vector2(-7, 444)
+flip_h = true
+pixel_size = 0.0018018018
+texture = ExtResource("7_7mary")
+variant = 1
+height = 1.6
+mirrored = true
+
+[node name="Tree3Backdrop2" parent="Backdrop" unique_id=792585871 instance=ExtResource("6_dnkpv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4300654, 0, -3.6794434)
+pixel_size = 0.0017454955
+height = 1.55
+
+[node name="Rock1Backdrop" parent="Backdrop" unique_id=555311442 instance=ExtResource("8_c8r8e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1235533, 0, -3.167389)
+
+[node name="Rock1Backdrop2" parent="Backdrop" unique_id=1194073865 instance=ExtResource("8_c8r8e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3756013, 0, -3.2662659)
+pixel_size = 0.0026388888
+height = 0.95
+
+[node name="Rock2Backdrop" parent="Backdrop" unique_id=1145339912 instance=ExtResource("9_a5nbn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3208332, 0, -3.3032227)
+offset = Vector2(-21, 296)
+flip_h = true
+pixel_size = 0.0016047297
+texture = ExtResource("10_ia3vg")
+variant = 1
+height = 0.95
+mirrored = true
+
+[node name="Ground" type="Node3D" parent="." unique_id=501671451]
+
+[node name="GroundViewport" type="SubViewport" parent="Ground" unique_id=1024667461]
 disable_3d = true
+transparent_bg = true
 size = Vector2i(3638, 2288)
 render_target_update_mode = 4
 
-[node name="Area1Ground" parent="GroundViewport" unique_id=1293699018 instance=ExtResource("1_x58uj")]
+[node name="Area1Ground" parent="Ground/GroundViewport" unique_id=1293699018 instance=ExtResource("1_x58uj")]
 position = Vector2(1537.5, 1012.5)
 scale = Vector2(0.5, 0.5)
 
-[node name="GroundPlane" type="MeshInstance3D" parent="." unique_id=1345826790]
+[node name="Base" parent="Ground/GroundViewport/Area1Ground" index="0" unique_id=803417255]
+visible = false
+
+[node name="GroundPlane" type="MeshInstance3D" parent="Ground" unique_id=1345826790]
 mesh = SubResource("PlaneMesh_be312")
 
-[node name="GroundCollision" type="StaticBody3D" parent="." unique_id=258987729]
+[node name="LowerFloor" type="MeshInstance3D" parent="Ground" unique_id=1462093115]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, 0)
+mesh = SubResource("PlaneMesh_lower")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="GroundCollision" unique_id=305994933]
+[node name="GroundCollision" type="StaticBody3D" parent="Ground" unique_id=258987729]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground/GroundCollision" unique_id=305994933]
 shape = SubResource("WorldBoundaryShape3D_tgkn6")
 
 [node name="Player" parent="." unique_id=1789865643 instance=ExtResource("2_tgkn6")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1717768, 0.45999998, -0.016571045)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6898909, 0.45999998, -2.5320196)
+
+[editable path="Ground/GroundViewport/Area1Ground"]
