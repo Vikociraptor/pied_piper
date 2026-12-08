@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://bk7p6n3r1e0rf"]
+
+[ext_resource type="PackedScene" uid="uid://dbfc31jshsdu4" path="res://Scenes/Ground/Area1Ground.tscn" id="1_x58uj"]
+[ext_resource type="PackedScene" uid="uid://b4gqawrpmgwf5" path="res://Scenes/player_3d.tscn" id="2_tgkn6"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_bvlth"]
+viewport_path = NodePath("GroundViewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_we7e7"]
+resource_local_to_scene = true
+albedo_texture = SubResource("ViewportTexture_bvlth")
+texture_filter = 1
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_be312"]
+resource_local_to_scene = true
+material = SubResource("StandardMaterial3D_we7e7")
+size = Vector2(48.5, 30.5)
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_tgkn6"]
+
+[node name="Area1" type="Node3D" unique_id=806282560]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2099573496]
+transform = Transform3D(1, 0, 0, 0, 0.70132214, 0.7128445, 0, -0.7128445, 0.70132214, 2.984829, 11.053999, 14.704748)
+light_color = Color(0.94509804, 0.93333334, 0.7529412, 1)
+
+[node name="GroundViewport" type="SubViewport" parent="." unique_id=1024667461]
+disable_3d = true
+size = Vector2i(3638, 2288)
+render_target_update_mode = 4
+
+[node name="Area1Ground" parent="GroundViewport" unique_id=1293699018 instance=ExtResource("1_x58uj")]
+position = Vector2(1537.5, 1012.5)
+scale = Vector2(0.5, 0.5)
+
+[node name="GroundPlane" type="MeshInstance3D" parent="." unique_id=1345826790]
+mesh = SubResource("PlaneMesh_be312")
+
+[node name="GroundCollision" type="StaticBody3D" parent="." unique_id=258987729]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GroundCollision" unique_id=305994933]
+shape = SubResource("WorldBoundaryShape3D_tgkn6")
+
+[node name="Player" parent="." unique_id=1789865643 instance=ExtResource("2_tgkn6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1717768, 0.45999998, -0.016571045)
