@@ -9,12 +9,26 @@ enum Axis { Vertical, Horizontal }
 
 @export var speed := 1.5
 
+@export var freq_move_speed := 1.0
+
+var _freq_direction := 0.0
+
 func _ready() -> void:
 	super()
 	sprite.flip_h = forward_direction == Direction.EAST
 
+func _play_frequency_action(freq: float) -> void:
+	match freq:
+		0.0:
+			_freq_direction = 1.0
+		1.0:
+			_freq_direction = -1.0
+
 func _physics_process(delta: float) -> void:
 	var forward = [Vector3.FORWARD, Vector3.RIGHT, Vector3.BACK, Vector3.LEFT][forward_direction]
-	velocity.x = forward.x * speed
-	velocity.z = forward.z * speed
+	var axis = Vector3.RIGHT if control_axis == Axis.Horizontal else Vector3.FORWARD
+	var move = forward * speed + axis * _freq_direction * freq_move_speed
+	velocity.x = move.x
+	velocity.z = move.z
+	_freq_direction = 0.0
 	super(delta)
