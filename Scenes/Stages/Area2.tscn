@@ -17,6 +17,8 @@
 [ext_resource type="Script" uid="uid://po8e11euy8gr" path="res://Scripts/minimap_cam.gd" id="14_6h01f"]
 [ext_resource type="PackedScene" uid="uid://1lbaq2tt1bpn" path="res://Scenes/Animals/frog.tscn" id="14_625nr"]
 [ext_resource type="PackedScene" path="res://Scenes/Animals/deer_3d.tscn" id="17_k6t4u"]
+[ext_resource type="PackedScene" uid="uid://chgrkuwpkhkbf" path="res://Scenes/hud.tscn" id="19_ogwgt"]
+[ext_resource type="PackedScene" uid="uid://wf17m8ytb8sp" path="res://Scenes/journal.tscn" id="20_08jre"]
 [ext_resource type="Script" uid="uid://qy8y41ne4heh" path="res://Scripts/follow_camera.gd" id="20_followcam"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_7ypiu"]
@@ -43,16 +45,16 @@ size = Vector2(80, 60)
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_tgkn6"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_be312"]
-size = Vector3(11.372208, 1.1639404, 0.63616943)
+size = Vector3(11.372208, 1.1639404, 0.19747925)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_we7e7"]
-size = Vector3(11.509338, 0.5805664, 0.47216797)
+size = Vector3(11.509338, 0.5805664, 0.39831543)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_0v6pm"]
-size = Vector3(0.44213867, 0.6196289, 6.2525024)
+size = Vector3(0.44213867, 0.6196289, 5.546524)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_bvlth"]
-size = Vector3(0.26416016, 0.6738281, 5.7403564)
+size = Vector3(0.26416016, 0.6738281, 5.6123657)
 
 [node name="Area2" type="Node3D" unique_id=806282560]
 
@@ -178,22 +180,22 @@ shape = SubResource("WorldBoundaryShape3D_tgkn6")
 [node name="GrassBounds" type="StaticBody3D" parent="Ground" unique_id=628116202]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Ground/GrassBounds" unique_id=1225655705]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.03450775, 0.3925171, -3.5533204)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.03450775, 0.3925171, -3.3339753)
 shape = SubResource("BoxShape3D_be312")
 debug_color = Color(1, 0.039215688, 0.11764706, 1)
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="Ground/GrassBounds" unique_id=1294052939]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.10220337, 0.2097168, 1.9358423)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.10220337, 0.2097168, 1.898916)
 shape = SubResource("BoxShape3D_we7e7")
 debug_color = Color(1, 0.039215688, 0.11764706, 1)
 
 [node name="CollisionShape3D3" type="CollisionShape3D" parent="Ground/GrassBounds" unique_id=1118843866]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.708874, 0.19018555, -0.57841396)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.708874, 0.19018555, -0.6749182)
 shape = SubResource("BoxShape3D_0v6pm")
 debug_color = Color(1, 0.039215688, 0.11764706, 1)
 
 [node name="CollisionShape3D4" type="CollisionShape3D" parent="Ground/GrassBounds" unique_id=1282147473]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.574251, 0.16308594, -0.74505615)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.574251, 0.16308594, -0.6810608)
 shape = SubResource("BoxShape3D_bvlth")
 debug_color = Color(1, 0.039215688, 0.11764706, 1)
 
@@ -232,5 +234,10 @@ script = ExtResource("14_6h01f")
 
 [node name="Player2" parent="." unique_id=2038553337 instance=ExtResource("13_ngj4n")]
 transform = Transform3D(1, 0, 0, 0, -0.8769471, 0.48058692, 0, -0.48058692, -0.8769471, 20.6682, -15.729401, -0.56225634)
+
+[node name="HUD" parent="." unique_id=1429439751 node_paths=PackedStringArray("player") instance=ExtResource("19_ogwgt")]
+player = NodePath("")
+
+[node name="JournalUI" parent="." unique_id=539618528 instance=ExtResource("20_08jre")]
 
 [editable path="Ground/GroundViewport/Area2Ground"]
