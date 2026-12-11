@@ -42,6 +42,18 @@ size = Vector2(80, 60)
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_tgkn6"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_be312"]
+size = Vector3(11.372208, 1.1639404, 0.63616943)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_we7e7"]
+size = Vector3(11.509338, 0.5805664, 0.47216797)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0v6pm"]
+size = Vector3(0.44213867, 0.6196289, 6.2525024)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bvlth"]
+size = Vector3(0.26416016, 0.6738281, 5.7403564)
+
 [node name="Area2" type="Node3D" unique_id=806282560]
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2099573496]
@@ -163,6 +175,28 @@ mesh = SubResource("PlaneMesh_lower")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Ground/GroundCollision" unique_id=305994933]
 shape = SubResource("WorldBoundaryShape3D_tgkn6")
 
+[node name="GrassBounds" type="StaticBody3D" parent="Ground" unique_id=628116202]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground/GrassBounds" unique_id=1225655705]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.03450775, 0.3925171, -3.5533204)
+shape = SubResource("BoxShape3D_be312")
+debug_color = Color(1, 0.039215688, 0.11764706, 1)
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Ground/GrassBounds" unique_id=1294052939]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.10220337, 0.2097168, 1.9358423)
+shape = SubResource("BoxShape3D_we7e7")
+debug_color = Color(1, 0.039215688, 0.11764706, 1)
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="Ground/GrassBounds" unique_id=1118843866]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.708874, 0.19018555, -0.57841396)
+shape = SubResource("BoxShape3D_0v6pm")
+debug_color = Color(1, 0.039215688, 0.11764706, 1)
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="Ground/GrassBounds" unique_id=1282147473]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.574251, 0.16308594, -0.74505615)
+shape = SubResource("BoxShape3D_bvlth")
+debug_color = Color(1, 0.039215688, 0.11764706, 1)
+
 [node name="Player" parent="." unique_id=1789865643 instance=ExtResource("13_ngj4n")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.213, 0, -0.822)
 
@@ -173,7 +207,7 @@ script = ExtResource("20_followcam")
 limit_left = -3.53
 limit_right = 3.53
 limit_top = 0.94
-limit_bottom = 5.0
+limit_bottom = 3.6
 
 [node name="Animals" type="Node3D" parent="." unique_id=464631641]
 
