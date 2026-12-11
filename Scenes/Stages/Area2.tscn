@@ -17,6 +17,7 @@
 [ext_resource type="Script" uid="uid://po8e11euy8gr" path="res://Scripts/minimap_cam.gd" id="14_6h01f"]
 [ext_resource type="PackedScene" uid="uid://1lbaq2tt1bpn" path="res://Scenes/Animals/frog.tscn" id="14_625nr"]
 [ext_resource type="PackedScene" path="res://Scenes/Animals/deer_3d.tscn" id="17_k6t4u"]
+[ext_resource type="Script" uid="uid://qy8y41ne4heh" path="res://Scripts/follow_camera.gd" id="20_followcam"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_7ypiu"]
 viewport_path = NodePath("Ground/GroundViewport")
@@ -165,6 +166,15 @@ shape = SubResource("WorldBoundaryShape3D_tgkn6")
 [node name="Player" parent="." unique_id=1789865643 instance=ExtResource("13_ngj4n")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.213, 0, -0.822)
 
+[node name="Camera3D" type="Camera3D" parent="Player" unique_id=1833111513]
+transform = Transform3D(1, 0, 0, 0, 0.6156615, 0.7880108, 0, -0.7880108, 0.6156615, 0, 3.94, 3.08)
+fov = 40.0
+script = ExtResource("20_followcam")
+limit_left = -3.53
+limit_right = 3.53
+limit_top = 0.94
+limit_bottom = 5.0
+
 [node name="Animals" type="Node3D" parent="." unique_id=464631641]
 
 [node name="Deer" parent="Animals" unique_id=324971907 instance=ExtResource("17_k6t4u")]
@@ -185,5 +195,8 @@ projection = 1
 current = true
 size = 6.0
 script = ExtResource("14_6h01f")
+
+[node name="Player2" parent="." unique_id=2038553337 instance=ExtResource("13_ngj4n")]
+transform = Transform3D(1, 0, 0, 0, -0.8769471, 0.48058692, 0, -0.48058692, -0.8769471, 20.6682, -15.729401, -0.56225634)
 
 [editable path="Ground/GroundViewport/Area2Ground"]
