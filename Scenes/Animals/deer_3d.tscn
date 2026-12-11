@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://0vo84uhc2veq"]
 
 [ext_resource type="Texture2D" uid="uid://cmiqlkwgpm6jp" path="res://assets/temp/Animals/Sheep/Sheep.png" id="1_sheep"]
 [ext_resource type="Script" uid="uid://diu0m1p3oqcag" path="res://Scripts/deer.gd" id="2_deer"]
@@ -26,17 +26,16 @@ animations = [{
 "speed": 3.0
 }]
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_deer"]
-radius = 0.2
-height = 0.4
+[sub_resource type="BoxShape3D" id="BoxShape3D_0d1bw"]
+size = Vector3(0.46722412, 0.36450195, 0.4492798)
 
-[node name="Deer" type="CharacterBody3D"]
+[node name="Deer" type="CharacterBody3D" unique_id=2131251483]
 script = ExtResource("2_deer")
 journal_entry = ExtResource("3_entry")
 
-[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="."]
-modulate = Color(0.78, 0.55, 0.35, 1)
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=1218818731]
 offset = Vector2(0, 6)
+modulate = Color(0.78, 0.55, 0.35, 1)
 pixel_size = 0.02
 billboard = 1
 shaded = true
@@ -45,6 +44,6 @@ texture_filter = 0
 sprite_frames = SubResource("SpriteFrames_deer")
 animation = &"idle"
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
-shape = SubResource("CapsuleShape3D_deer")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1328607270]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.027679443, 0.144458, 0.024505615)
+shape = SubResource("BoxShape3D_0d1bw")
