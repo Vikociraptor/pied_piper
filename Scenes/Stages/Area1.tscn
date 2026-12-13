@@ -14,6 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://dnabmoyqxa53o" path="res://assets/environment/rock2/rock2_2.png" id="10_ia3vg"]
 [ext_resource type="Texture2D" uid="uid://otcjyq670nm4" path="res://assets/environment/rock1/rock1_2.png" id="11_ia3vg"]
 [ext_resource type="Script" uid="uid://po8e11euy8gr" path="res://Scripts/minimap_cam.gd" id="13_a5nbn"]
+[ext_resource type="Script" path="res://Scripts/follow_camera.gd" id="20_followcam"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_bvlth"]
 viewport_path = NodePath("Ground/GroundViewport")
@@ -299,6 +300,15 @@ shape = SubResource("WorldBoundaryShape3D_tgkn6")
 
 [node name="Player" parent="." unique_id=1789865643 instance=ExtResource("2_tgkn6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6898909, 0.11081785, -2.5320196)
+
+[node name="Camera3D" type="Camera3D" parent="Player" unique_id=1833111513]
+transform = Transform3D(1, 0, 0, 0, 0.6156615, 0.7880108, 0, -0.7880108, 0.6156615, 0, 3.94, 3.08)
+fov = 40.0
+script = ExtResource("20_followcam")
+limit_left = -4.75
+limit_right = 9.25
+limit_top = 2.48
+limit_bottom = 9.58
 
 [node name="MinimapViewport" type="SubViewport" parent="." unique_id=102035662]
 size = Vector2i(256, 245)
