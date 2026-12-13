@@ -28,9 +28,9 @@ func _play_frequency_action(freq: float) -> void:
 
 	var step := Vector3.ZERO
 	match freq:
-		2.0:
+		1.0:
 			step = _step(forward_direction)
-		3.0:
+		2.0:
 			step = -_step(forward_direction)
 	if step != Vector3.ZERO and not _is_blocked(step):
 		global_position += step
