@@ -22,8 +22,14 @@ Inventory="*res://Scripts/inventory.gd"
 
 [display]
 
-window/stretch/mode="canvas_items"
+window/size/viewport_width=1280
+window/size/viewport_height=800
+window/stretch/mode="viewport"
 window/stretch/aspect="expand"
+
+[global_group]
+
+player=""
 
 [input]
 
