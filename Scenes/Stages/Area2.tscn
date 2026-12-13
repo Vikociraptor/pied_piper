@@ -19,7 +19,7 @@
 [ext_resource type="Script" uid="uid://po8e11euy8gr" path="res://Scripts/minimap_cam.gd" id="14_6h01f"]
 [ext_resource type="PackedScene" uid="uid://1lbaq2tt1bpn" path="res://Scenes/Animals/frog.tscn" id="14_625nr"]
 [ext_resource type="Texture2D" uid="uid://d2wq4a26u54j2" path="res://assets/environment/tree1/tree1_3.png" id="15_5vujy"]
-[ext_resource type="PackedScene" uid="uid://0vo84uhc2veq" path="res://Scenes/Animals/deer_3d.tscn" id="17_k6t4u"]
+[ext_resource type="PackedScene" path="res://Scenes/Animals/deer_3d.tscn" id="17_k6t4u"]
 [ext_resource type="PackedScene" uid="uid://chgrkuwpkhkbf" path="res://Scenes/hud.tscn" id="19_ogwgt"]
 [ext_resource type="PackedScene" uid="uid://wf17m8ytb8sp" path="res://Scenes/journal.tscn" id="20_08jre"]
 [ext_resource type="Script" uid="uid://qy8y41ne4heh" path="res://Scripts/follow_camera.gd" id="20_followcam"]
@@ -202,7 +202,7 @@ flip_h = true
 pixel_size = 0.0026388888
 texture = ExtResource("2_iqt1o")
 variant = 1
-height = 0.9500000000000001
+height = 0.95
 mirrored = true
 
 [node name="Tree4Backdrop" parent="Foreground" unique_id=1983206834 instance=ExtResource("13_0d1bw")]
@@ -287,7 +287,7 @@ flip_h = true
 pixel_size = 0.0021396396
 texture = ExtResource("15_5vujy")
 variant = 2
-height = 1.9000000000000001
+height = 1.9
 mirrored = true
 keep_on_ground = true
 
@@ -342,7 +342,7 @@ flip_h = true
 pixel_size = 0.002195946
 texture = ExtResource("15_5vujy")
 variant = 2
-height = 1.9500000000000002
+height = 1.95
 mirrored = true
 keep_on_ground = true
 

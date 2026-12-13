@@ -15,6 +15,7 @@
 [ext_resource type="Texture2D" uid="uid://otcjyq670nm4" path="res://assets/environment/rock1/rock1_2.png" id="11_ia3vg"]
 [ext_resource type="Script" uid="uid://po8e11euy8gr" path="res://Scripts/minimap_cam.gd" id="13_a5nbn"]
 [ext_resource type="PackedScene" path="res://Scenes/Animals/deer_3d.tscn" id="16_lu45k"]
+[ext_resource type="PackedScene" uid="uid://twh2a7txtbdw" path="res://Scenes/Animals/otter_3d.tscn" id="17_juyyi"]
 [ext_resource type="Script" uid="uid://qy8y41ne4heh" path="res://Scripts/follow_camera.gd" id="20_followcam"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_bvlth"]
@@ -322,6 +323,9 @@ size = 6.0
 script = ExtResource("13_a5nbn")
 
 [node name="Deer" parent="." unique_id=2131251483 instance=ExtResource("16_lu45k")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.36, 0, -2.251)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5547482, 0, -2.251)
+
+[node name="Otter" parent="." unique_id=2037086157 instance=ExtResource("17_juyyi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.358, 0, -0.273)
 
 [editable path="Ground/GroundViewport/Area1Ground"]
