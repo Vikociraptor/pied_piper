@@ -1,7 +1,7 @@
-[gd_scene format=3 uid="uid://bok1h3sfmmpep"]
+[gd_scene format=3 uid="uid://dj5pp57sbm6h4"]
 
 [ext_resource type="PackedScene" uid="uid://cnsp0a860hovn" path="res://Scenes/Backdrop/rock1_backdrop.tscn" id="1_0fxj2"]
-[ext_resource type="PackedScene" uid="uid://dlby0rcy7shiq" path="res://Scenes/Ground/Area2Ground.tscn" id="1_0m50w"]
+[ext_resource type="PackedScene" uid="uid://dlby0rcy7shiq" path="res://Scenes/Ground/Area1Ground.tscn" id="1_0m50w"]
 [ext_resource type="Texture2D" uid="uid://otcjyq670nm4" path="res://assets/environment/rock1/rock1_2.png" id="2_iqt1o"]
 [ext_resource type="PackedScene" uid="uid://duqk0288cdcra" path="res://Scenes/Backdrop/rock2_backdrop.tscn" id="3_h1l7h"]
 [ext_resource type="Texture2D" uid="uid://dnabmoyqxa53o" path="res://assets/environment/rock2/rock2_2.png" id="4_4uqpu"]
@@ -19,10 +19,10 @@
 [ext_resource type="Script" uid="uid://po8e11euy8gr" path="res://Scripts/minimap_cam.gd" id="14_6h01f"]
 [ext_resource type="PackedScene" uid="uid://1lbaq2tt1bpn" path="res://Scenes/Animals/frog.tscn" id="14_625nr"]
 [ext_resource type="Texture2D" uid="uid://d2wq4a26u54j2" path="res://assets/environment/tree1/tree1_3.png" id="15_5vujy"]
-[ext_resource type="PackedScene" uid="uid://0vo84uhc2veq" path="res://Scenes/Animals/deer_3d.tscn" id="17_k6t4u"]
 [ext_resource type="PackedScene" uid="uid://chgrkuwpkhkbf" path="res://Scenes/hud.tscn" id="19_ogwgt"]
 [ext_resource type="PackedScene" uid="uid://wf17m8ytb8sp" path="res://Scenes/journal.tscn" id="20_08jre"]
 [ext_resource type="Script" uid="uid://qy8y41ne4heh" path="res://Scripts/follow_camera.gd" id="20_followcam"]
+[ext_resource type="PackedScene" uid="uid://c5tldn8yqlfj7" path="res://Scenes/fade.tscn" id="24_2seov"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_7ypiu"]
 viewport_path = NodePath("Ground/GroundViewport")
@@ -202,7 +202,7 @@ flip_h = true
 pixel_size = 0.0026388888
 texture = ExtResource("2_iqt1o")
 variant = 1
-height = 0.9500000000000001
+height = 0.95
 mirrored = true
 
 [node name="Tree4Backdrop" parent="Foreground" unique_id=1983206834 instance=ExtResource("13_0d1bw")]
@@ -287,7 +287,7 @@ flip_h = true
 pixel_size = 0.0021396396
 texture = ExtResource("15_5vujy")
 variant = 2
-height = 1.9000000000000001
+height = 1.9
 mirrored = true
 keep_on_ground = true
 
@@ -342,7 +342,7 @@ flip_h = true
 pixel_size = 0.002195946
 texture = ExtResource("15_5vujy")
 variant = 2
-height = 1.9500000000000002
+height = 1.95
 mirrored = true
 keep_on_ground = true
 
@@ -375,10 +375,10 @@ transparent_bg = true
 size = Vector2i(2650, 1350)
 render_target_update_mode = 4
 
-[node name="Area2Ground" parent="Ground/GroundViewport" unique_id=1293699018 instance=ExtResource("1_0m50w")]
+[node name="Area1Ground" parent="Ground/GroundViewport" unique_id=1293699018 instance=ExtResource("1_0m50w")]
 position = Vector2(600, 300)
 
-[node name="Base" parent="Ground/GroundViewport/Area2Ground" index="0" unique_id=803417255]
+[node name="Base" parent="Ground/GroundViewport/Area1Ground" index="0" unique_id=803417255]
 visible = false
 
 [node name="GroundPlane" type="MeshInstance3D" parent="Ground" unique_id=1345826790]
@@ -443,12 +443,6 @@ limit_bottom = 3.6
 [node name="Frog" parent="Animals" unique_id=549333791 instance=ExtResource("14_625nr")]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 1.316, 0, -2.608)
 
-[node name="Deer" parent="Animals" unique_id=2131251483 instance=ExtResource("17_k6t4u")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.1535325, 0, -0.64849854)
-
-[node name="Deer2" parent="Animals" unique_id=1535802075 instance=ExtResource("17_k6t4u")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.866, 0, -0.6435449)
-
 [node name="MinimapViewport" type="SubViewport" parent="." unique_id=102035662]
 size = Vector2i(256, 245)
 
@@ -459,11 +453,10 @@ current = true
 size = 6.0
 script = ExtResource("14_6h01f")
 
-[node name="Player2" parent="." unique_id=2038553337 instance=ExtResource("13_ngj4n")]
-transform = Transform3D(1, 0, 0, 0, -0.8769471, 0.48058692, 0, -0.48058692, -0.8769471, 20.6682, -15.729401, -0.56225634)
-
 [node name="HUD" parent="." unique_id=1429439751 instance=ExtResource("19_ogwgt")]
 
 [node name="JournalUI" parent="." unique_id=539618528 instance=ExtResource("20_08jre")]
 
-[editable path="Ground/GroundViewport/Area2Ground"]
+[node name="Fade" parent="." unique_id=831896339 instance=ExtResource("24_2seov")]
+
+[editable path="Ground/GroundViewport/Area1Ground"]
