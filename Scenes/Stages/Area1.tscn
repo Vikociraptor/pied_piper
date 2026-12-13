@@ -476,7 +476,7 @@ destination_door_tag = "L"
 spawn_drection = "side"
 
 [node name="Spawn" parent="Doors/Door_R" index="1" unique_id=1211171277]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.41656494, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.74967384, 0, 0)
 
 [node name="Deer" parent="." unique_id=2131251483 instance=ExtResource("16_lu45k")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5547482, 0, -2.251)

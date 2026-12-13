@@ -1,6 +1,7 @@
 extends Node3D
 
 func _ready() -> void:
+	MusicManager.play_music()
 	if NavigationManager.spawn_door_tag != null:
 		_on_area_spawn(NavigationManager.spawn_door_tag)
 
