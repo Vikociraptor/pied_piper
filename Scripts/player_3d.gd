@@ -2,8 +2,8 @@ extends CharacterBody3D
 
 class_name Player
 
-@export var max_speed: float = 3.0 # meters per second
-@export var acceleration: float = 10.0
+@export var max_speed: float = 2.0 # meters per second
+@export var acceleration: float = 5.0
 const friction: float = 8.0
 var direction: String = "front"
 
@@ -32,10 +32,15 @@ var _highlighted: Array[Animal3D] = []
 var _hand_x: float
 
 func _ready() -> void:
+	NavigationManager.on_trigger_player_spawn.connect(_on_spawn)
 	add_to_group("player")  # how pickups recognise the player
 	(circle.shape as CylinderShape3D).radius = frequencyDistance
 	_hand_x = onhand_sprite.position.x
 	equip(equipped)
+
+func _on_spawn(position: Vector3, direction: String):
+	global_position = position
+	sprite.play("walk_" + direction)
 
 func _physics_process(delta: float) -> void:
 	var input := Input.get_vector("left", "right", "up", "down")

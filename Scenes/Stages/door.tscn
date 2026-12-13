@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://skmcqo6tr6rc"]
+
+[ext_resource type="Script" uid="uid://dc7nj5hjgq352" path="res://Scenes/Stages/door.gd" id="1_rbf1d"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_exit"]
+size = Vector3(0.5, 1, 1)
+
+[node name="Door" type="Area3D" unique_id=55030686]
+script = ExtResource("1_rbf1d")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1539964627]
+shape = SubResource("BoxShape3D_exit")
+
+[node name="Spawn" type="Marker3D" parent="." unique_id=1211171277]
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

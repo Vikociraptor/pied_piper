@@ -1,7 +1,8 @@
-[gd_scene format=3 uid="uid://bok1h3sfmmpep"]
+[gd_scene format=3 uid="uid://dj5pp57sbm6h4"]
 
 [ext_resource type="PackedScene" uid="uid://cnsp0a860hovn" path="res://Scenes/Backdrop/rock1_backdrop.tscn" id="1_0fxj2"]
-[ext_resource type="PackedScene" uid="uid://dlby0rcy7shiq" path="res://Scenes/Ground/Area2Ground.tscn" id="1_0m50w"]
+[ext_resource type="PackedScene" uid="uid://dlby0rcy7shiq" path="res://Scenes/Ground/Area1Ground.tscn" id="1_0m50w"]
+[ext_resource type="Script" uid="uid://bwonakqrl0sdg" path="res://Scenes/Stages/areas.gd" id="1_5vujy"]
 [ext_resource type="Texture2D" uid="uid://otcjyq670nm4" path="res://assets/environment/rock1/rock1_2.png" id="2_iqt1o"]
 [ext_resource type="PackedScene" uid="uid://duqk0288cdcra" path="res://Scenes/Backdrop/rock2_backdrop.tscn" id="3_h1l7h"]
 [ext_resource type="Texture2D" uid="uid://dnabmoyqxa53o" path="res://assets/environment/rock2/rock2_2.png" id="4_4uqpu"]
@@ -23,6 +24,8 @@
 [ext_resource type="PackedScene" uid="uid://chgrkuwpkhkbf" path="res://Scenes/hud.tscn" id="19_ogwgt"]
 [ext_resource type="PackedScene" uid="uid://wf17m8ytb8sp" path="res://Scenes/journal.tscn" id="20_08jre"]
 [ext_resource type="Script" uid="uid://qy8y41ne4heh" path="res://Scripts/follow_camera.gd" id="20_followcam"]
+[ext_resource type="PackedScene" uid="uid://c5tldn8yqlfj7" path="res://Scenes/fade.tscn" id="24_2seov"]
+[ext_resource type="PackedScene" uid="uid://skmcqo6tr6rc" path="res://Scenes/Stages/door.tscn" id="25_5vujy"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_7ypiu"]
 viewport_path = NodePath("Ground/GroundViewport")
@@ -66,6 +69,7 @@ size = Vector3(1.2762451, 1, 2.3588867)
 size = Vector3(0.83203125, 1, 2.2148438)
 
 [node name="Area2" type="Node3D" unique_id=806282560]
+script = ExtResource("1_5vujy")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2099573496]
 transform = Transform3D(1, 0, 0, 0, 0.70132214, 0.7128445, 0, -0.7128445, 0.70132214, 2.984829, 11.053999, 14.704748)
@@ -375,10 +379,10 @@ transparent_bg = true
 size = Vector2i(2650, 1350)
 render_target_update_mode = 4
 
-[node name="Area2Ground" parent="Ground/GroundViewport" unique_id=1293699018 instance=ExtResource("1_0m50w")]
+[node name="Area1Ground" parent="Ground/GroundViewport" unique_id=1293699018 instance=ExtResource("1_0m50w")]
 position = Vector2(600, 300)
 
-[node name="Base" parent="Ground/GroundViewport/Area2Ground" index="0" unique_id=803417255]
+[node name="Base" parent="Ground/GroundViewport/Area1Ground" index="0" unique_id=803417255]
 visible = false
 
 [node name="GroundPlane" type="MeshInstance3D" parent="Ground" unique_id=1345826790]
@@ -443,12 +447,6 @@ limit_bottom = 3.6
 [node name="Frog" parent="Animals" unique_id=549333791 instance=ExtResource("14_625nr")]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 1.316, 0, -2.608)
 
-[node name="Deer" parent="Animals" unique_id=2131251483 instance=ExtResource("17_k6t4u")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.1535325, 0, -0.64849854)
-
-[node name="Deer2" parent="Animals" unique_id=1535802075 instance=ExtResource("17_k6t4u")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.866, 0, -0.6435449)
-
 [node name="MinimapViewport" type="SubViewport" parent="." unique_id=102035662]
 size = Vector2i(256, 245)
 
@@ -459,11 +457,22 @@ current = true
 size = 6.0
 script = ExtResource("14_6h01f")
 
-[node name="Player2" parent="." unique_id=2038553337 instance=ExtResource("13_ngj4n")]
-transform = Transform3D(1, 0, 0, 0, -0.8769471, 0.48058692, 0, -0.48058692, -0.8769471, 20.6682, -15.729401, -0.56225634)
-
 [node name="HUD" parent="." unique_id=1429439751 instance=ExtResource("19_ogwgt")]
 
 [node name="JournalUI" parent="." unique_id=539618528 instance=ExtResource("20_08jre")]
 
-[editable path="Ground/GroundViewport/Area2Ground"]
+[node name="Fade" parent="." unique_id=831896339 instance=ExtResource("24_2seov")]
+
+[node name="Doors" type="Node" parent="." unique_id=1429250569]
+
+[node name="Door_L" parent="Doors" unique_id=55030686 instance=ExtResource("25_5vujy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.036664, 0, -0.8096924)
+destination_area_tag = "area_1"
+destination_door_tag = "R"
+spawn_drection = "side"
+
+[node name="Spawn" parent="Doors/Door_L" index="1" unique_id=1211171277]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.46844482, 0, 0)
+
+[editable path="Ground/GroundViewport/Area1Ground"]
+[editable path="Doors/Door_L"]
