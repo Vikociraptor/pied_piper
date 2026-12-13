@@ -158,7 +158,7 @@ func _play_frequency() -> void:
 	if Input.is_action_just_pressed("frequency_4"):
 		selectedFrequency = 4
 
-	print(selectedFrequency)
+	# print(selectedFrequency)
 
 	for body in _check_cone():
 		if body is Animal3D:
