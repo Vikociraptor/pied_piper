@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://bok1h3sfmmpep"]
 
+[ext_resource type="Script" uid="uid://bwonakqrl0sdg" path="res://Scenes/Stages/areas.gd" id="1_21e4e"]
 [ext_resource type="PackedScene" uid="uid://cv2jx02wpgj84" path="res://Scenes/Backdrop/tree1_backdrop.tscn" id="1_hgihh"]
 [ext_resource type="PackedScene" uid="uid://dlby0rcy7shiq" path="res://Scenes/Ground/Area1Ground.tscn" id="1_x58uj"]
 [ext_resource type="Texture2D" uid="uid://2o0dy31gbedp" path="res://assets/environment/tree1/tree1_4.png" id="2_7mary"]
@@ -68,6 +69,7 @@ size = Vector3(1.2762451, 1, 2.3588867)
 size = Vector3(0.83203125, 1, 2.2148438)
 
 [node name="Area1" type="Node3D" unique_id=806282560]
+script = ExtResource("1_21e4e")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2099573496]
 transform = Transform3D(1, 0, 0, 0, 0.70132214, 0.7128445, 0, -0.7128445, 0.70132214, 2.984829, 11.053999, 14.704748)
@@ -467,10 +469,10 @@ script = ExtResource("13_a5nbn")
 [node name="Doors" type="Node" parent="." unique_id=900645168]
 
 [node name="Door_R" parent="Doors" unique_id=55030686 instance=ExtResource("25_lanmr")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.797953, 0.5, -0.725)
-destination_area_tag = "area_1"
-destination_door_tag = "area_2"
-spawn_drection = "right"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.798, 0, -0.725)
+destination_area_tag = "area_2"
+destination_door_tag = "L"
+spawn_drection = "side"
 
 [node name="Spawn" parent="Doors/Door_R" index="1" unique_id=1211171277]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.41656494, 0, 0)

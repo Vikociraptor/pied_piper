@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 Journal="*uid://c30wsxo7oagmm"
 Inventory="*res://Scripts/inventory.gd"
+NavigationManager="*uid://dask87u65sghh"
 
 [display]
 

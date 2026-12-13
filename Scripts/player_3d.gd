@@ -33,11 +33,16 @@ var _hand_x: float
 var _cone_mesh := ImmediateMesh.new()
 
 func _ready() -> void:
+	NavigationManager.on_trigger_player_spawn.connect(_on_spawn)
 	add_to_group("player")  # how pickups recognise the player
 	(circle.shape as CylinderShape3D).radius = frequencyDistance
 	_hand_x = onhand_sprite.position.x
 	_setup_cone()
 	equip(equipped)
+
+func _on_spawn(position: Vector3, direction: String):
+	global_position = position
+	sprite.play("walk_" + direction)
 
 func _physics_process(delta: float) -> void:
 	var input := Input.get_vector("left", "right", "up", "down")
