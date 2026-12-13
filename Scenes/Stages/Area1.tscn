@@ -14,7 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://dnabmoyqxa53o" path="res://assets/environment/rock2/rock2_2.png" id="10_ia3vg"]
 [ext_resource type="Texture2D" uid="uid://otcjyq670nm4" path="res://assets/environment/rock1/rock1_2.png" id="11_ia3vg"]
 [ext_resource type="Script" uid="uid://po8e11euy8gr" path="res://Scripts/minimap_cam.gd" id="13_a5nbn"]
-[ext_resource type="Script" path="res://Scripts/follow_camera.gd" id="20_followcam"]
+[ext_resource type="Script" uid="uid://qy8y41ne4heh" path="res://Scripts/follow_camera.gd" id="20_followcam"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_bvlth"]
 viewport_path = NodePath("Ground/GroundViewport")

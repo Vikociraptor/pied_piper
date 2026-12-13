@@ -83,7 +83,7 @@ func equip(item: Item) -> void:
 
 ## True while the radio is in hand and the shoot button is held.
 func _is_using_radio() -> bool:
-	return equipped == Item.RADIO and Input.is_action_pressed("shoot")
+	return equipped == Item.RADIO and (Input.is_action_pressed("frequency_1") or Input.is_action_pressed("frequency_2") or Input.is_action_pressed("frequency_3") or Input.is_action_pressed("frequency_4"))
 
 ## True while the magnifying glass is in hand and the shoot button is held.
 func _is_using_mag_glass() -> bool:
@@ -149,6 +149,17 @@ func _check_cone() -> Array[Node3D]:
 # --- Radio ----------------------------------------------------------------
 
 func _play_frequency() -> void:
+	if Input.is_action_just_pressed("frequency_1"):
+		selectedFrequency = 1
+	if Input.is_action_just_pressed("frequency_2"):
+		selectedFrequency = 2
+	if Input.is_action_just_pressed("frequency_3"):
+		selectedFrequency = 3
+	if Input.is_action_just_pressed("frequency_4"):
+		selectedFrequency = 4
+
+	print(selectedFrequency)
+
 	for body in _check_cone():
 		if body is Animal3D:
 			body._play_frequency_action(selectedFrequency)
