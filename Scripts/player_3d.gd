@@ -21,7 +21,7 @@ signal equipped_changed(item: Item)
 signal mag_equipped(bool)
 
 @export var selectedFrequency := 0.0
-## How far the radio and glass reach, in metres.
+## How far the magnifying glass reaches, in metres. The radio reaches every animal on screen.
 @export var frequencyDistance := 2.0
 @export var cone_angle_deg := 60.0
 
@@ -30,13 +30,11 @@ signal mag_equipped(bool)
 
 var _highlighted: Array[Animal3D] = []
 var _hand_x: float
-var _cone_mesh := ImmediateMesh.new()
 
 func _ready() -> void:
 	add_to_group("player")  # how pickups recognise the player
 	(circle.shape as CylinderShape3D).radius = frequencyDistance
 	_hand_x = onhand_sprite.position.x
-	_setup_cone()
 	equip(equipped)
 
 func _physics_process(delta: float) -> void:
@@ -65,7 +63,6 @@ func _physics_process(delta: float) -> void:
 				Journal.unlock(body.journal_entry.id)
 
 	_update_highlights()
-	_draw_cone()
 	_update_animation(input)
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -160,39 +157,19 @@ func _play_frequency() -> void:
 
 	# print(selectedFrequency)
 
-	for body in _check_cone():
-		if body is Animal3D:
-			body._play_frequency_action(selectedFrequency)
+	for animal in _animals_on_screen():
+		animal._play_frequency_action(selectedFrequency)
 
-func _setup_cone() -> void:
-	var mat := StandardMaterial3D.new()
-	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	mat.albedo_color = Color.YELLOW
-	var cone := MeshInstance3D.new()
-	cone.name = "RadioCone"
-	cone.mesh = _cone_mesh
-	cone.material_override = mat
-	cone.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	add_child(cone)
-
-## Draws the radio's reach as a flat outline on the ground (the 3D version of the 2D _draw()).
-func _draw_cone() -> void:
-	_cone_mesh.clear_surfaces()
-	if not _is_using_radio():
-		return
-
-	var aim_angle := _aim().angle()
-	var half := deg_to_rad(cone_angle_deg) / 2.0
-	var lift := Vector3(0, 0.02, 0)  # just above the grass so it doesn't flicker
-	var segments := 16
-
-	_cone_mesh.surface_begin(Mesh.PRIMITIVE_LINE_STRIP)
-	_cone_mesh.surface_add_vertex(lift)
-	for i in segments + 1:
-		var a := aim_angle - half + (2.0 * half) * i / segments
-		_cone_mesh.surface_add_vertex(Vector3(cos(a), 0, sin(a)) * frequencyDistance + lift)
-	_cone_mesh.surface_add_vertex(lift)
-	_cone_mesh.surface_end()
+## Every animal whose position is inside the camera's view.
+func _animals_on_screen() -> Array[Animal3D]:
+	var cam := get_viewport().get_camera_3d()
+	var hits: Array[Animal3D] = []
+	if cam == null:
+		return hits
+	for node in get_tree().get_nodes_in_group("animals"):
+		if node is Animal3D and cam.is_position_in_frustum(node.global_position):
+			hits.append(node)
+	return hits
 
 # --- Magnifying glass -----------------------------------------------------
 
