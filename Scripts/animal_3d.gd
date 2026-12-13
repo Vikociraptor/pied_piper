@@ -9,6 +9,9 @@ const OUTLINE_SHADER := preload("res://shaders/outline_3d.gdshader")
 
 var _outline: ShaderMaterial
 
+func _enter_tree() -> void:
+	add_to_group("animals")  # how the radio finds every animal
+
 func _ready() -> void:
 	sprite.play("idle")
 	sprite.frame = randi() % sprite.sprite_frames.get_frame_count("idle")

@@ -5,13 +5,19 @@ enum Direction { NORTH, EAST, SOUTH, WEST }
 @export var forward_direction := Direction.NORTH
 ## How far one step moves, in metres.
 @export var move_amount := 1.0
+## How quickly the deer slides to its target. Higher is snappier.
+@export var lerp_speed := 10.0
 
 # The radio calls _play_frequency_action every physics frame while it's held,
 # so only the first frame of each hit counts as a step.
 var _last_hit_frame := -2
 
+## Where the deer is heading on the ground. Only x and z are used.
+var _target_position: Vector3
+
 func _ready() -> void:
 	super()
+	_target_position = global_position
 	var box := BoxShape3D.new()
 	box.size = Vector3(move_amount * 0.9, 0.4, move_amount * 1.8)
 	$CollisionShape3D.shape = box
@@ -28,15 +34,23 @@ func _play_frequency_action(freq: float) -> void:
 
 	var step := Vector3.ZERO
 	match freq:
-		0.0:
-			step = _step(forward_direction)
 		1.0:
+			step = _step(forward_direction)
+		2.0:
 			step = -_step(forward_direction)
 	if step != Vector3.ZERO and not _is_blocked(step):
-		global_position += step
+		_target_position += step
+
+func _physics_process(delta: float) -> void:
+	# Frame-rate independent ease towards the target; y is left to gravity.
+	var weight := 1.0 - exp(-lerp_speed * delta)
+	global_position.x = lerpf(global_position.x, _target_position.x, weight)
+	global_position.z = lerpf(global_position.z, _target_position.z, weight)
+	super(delta)
 
 func _is_blocked(step: Vector3) -> bool:
-	var origin := global_position + Vector3.UP * 0.2
+	# Check from where the deer is heading, so steps taken mid-slide chain correctly.
+	var origin := Vector3(_target_position.x, global_position.y, _target_position.z) + Vector3.UP * 0.2
 	var query := PhysicsRayQueryParameters3D.create(origin, origin + step * 1.5, collision_mask, [get_rid()])
 	return not get_world_3d().direct_space_state.intersect_ray(query).is_empty()
 

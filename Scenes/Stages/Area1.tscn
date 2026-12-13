@@ -26,6 +26,9 @@
 [ext_resource type="PackedScene" uid="uid://wf17m8ytb8sp" path="res://Scenes/journal.tscn" id="23_tceb1"]
 [ext_resource type="PackedScene" uid="uid://c5tldn8yqlfj7" path="res://Scenes/fade.tscn" id="24_lwfpl"]
 [ext_resource type="PackedScene" uid="uid://skmcqo6tr6rc" path="res://Scenes/Stages/door.tscn" id="25_lanmr"]
+[ext_resource type="PackedScene" path="res://Scenes/Animals/deer_3d.tscn" id="16_lu45k"]
+[ext_resource type="PackedScene" uid="uid://twh2a7txtbdw" path="res://Scenes/Animals/otter_3d.tscn" id="17_juyyi"]
+[ext_resource type="Script" uid="uid://qy8y41ne4heh" path="res://Scripts/follow_camera.gd" id="20_followcam"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_7ypiu"]
 viewport_path = NodePath("Ground/GroundViewport")
@@ -476,6 +479,11 @@ spawn_drection = "side"
 
 [node name="Spawn" parent="Doors/Door_R" index="1" unique_id=1211171277]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.41656494, 0, 0)
+[node name="Deer" parent="." unique_id=2131251483 instance=ExtResource("16_lu45k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5547482, 0, -2.251)
+
+[node name="Otter" parent="." unique_id=2037086157 instance=ExtResource("17_juyyi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.358, 0, -0.273)
 
 [editable path="Ground/GroundViewport/Area1Ground"]
 [editable path="Doors/Door_R"]
