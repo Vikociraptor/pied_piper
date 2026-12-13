@@ -5,7 +5,6 @@
 [ext_resource type="Texture2D" uid="uid://ceywdxon1fhdw" path="res://assets/player/MC_Idle_Up/MC_Idle_Up_0001.png" id="3_jjsxj"]
 [ext_resource type="Texture2D" uid="uid://b2hc386wyam50" path="res://assets/temp/Items/hand_radio.png" id="3_pll4t"]
 [ext_resource type="Texture2D" uid="uid://dnekvf3si5ge2" path="res://assets/player/MC_Idle_Down/MC_Idle_Down_0000.png" id="4_15t83"]
-[ext_resource type="Script" uid="uid://bcsg30fpdb0bg" path="res://Scenes/player_gui.gd" id="4_hsehg"]
 [ext_resource type="Texture2D" uid="uid://becov4kd4kwev" path="res://assets/player/MC_Idle_Down/MC_Idle_Down_0001.png" id="5_fyylr"]
 [ext_resource type="Texture2D" uid="uid://djcughd48polr" path="res://assets/player/MC_Idle_Right/MC_Idle_Right_0000.png" id="6_8ryn5"]
 [ext_resource type="Texture2D" uid="uid://x0dx05gp5tf6" path="res://assets/player/MC_Idle_Right/MC_Idle_Right_0001.png" id="7_h4xfq"]
@@ -114,32 +113,30 @@ animations = [{
 }]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_we7e7"]
-radius = 0.15
-height = 0.4
+radius = 0.1928711
+height = 0.49453124
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_detect"]
 height = 1.0
 radius = 2.0
 
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_be312"]
-
 [node name="Player" type="CharacterBody3D" unique_id=1789865643 groups=["player"]]
 script = ExtResource("1_85mps")
 
 [node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=1355854014]
-transform = Transform3D(0.01, 0, 0, 0, 0.01, 0, 0, 0, 0.01, 0, 0.20837402, 0)
+transform = Transform3D(0.015, 0, 0, 0, 0.015, 0, 0, 0, 0.015, 0, 0.20837402, 0)
 offset = Vector2(0, 7)
 pixel_size = 0.02
 billboard = 1
 shaded = true
 alpha_cut = 1
-texture_filter = 0
+texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_85mps")
 animation = &"walk_side"
 frame_progress = 0.366843
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=58152080]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15273438, 0)
 shape = SubResource("CapsuleShape3D_we7e7")
 
 [node name="DetectionArea" type="Area3D" parent="." unique_id=1844021337]
@@ -154,33 +151,3 @@ billboard = 1
 shaded = true
 texture_filter = 0
 texture = ExtResource("3_pll4t")
-
-[node name="PlayerGUI" type="Control" parent="." unique_id=867255773 node_paths=PackedStringArray("minimap_rect")]
-visible = false
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-script = ExtResource("4_hsehg")
-minimap_rect = NodePath("MarginContainer/MinimapRect")
-
-[node name="MarginContainer" type="MarginContainer" parent="PlayerGUI" unique_id=139353158]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = 16
-theme_override_constants/margin_top = 16
-theme_override_constants/margin_right = 16
-theme_override_constants/margin_bottom = 16
-
-[node name="MinimapRect" type="TextureRect" parent="PlayerGUI/MarginContainer" unique_id=945806039]
-custom_minimum_size = Vector2(256, 256)
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 8
-texture = SubResource("PlaceholderTexture2D_be312")
