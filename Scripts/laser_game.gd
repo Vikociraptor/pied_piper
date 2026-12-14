@@ -7,6 +7,9 @@ const gridSize = 0.5
 # The layout character for each facing, in the warthog's Direction order: north, east, south, west.
 const ARROWS = ["^", ">", "v", "<"]
 
+# One cell forward for each facing, in the same order.
+const STEPS = [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT]
+
 @export var warthog: PackedScene
 
 @export var tree: PackedScene
@@ -68,8 +71,31 @@ func add_warthog(cell: Vector2i, direction: int) -> void:
 
 	add_child(warthogNode)
 	warthogNode.set_physics_process(false)
-	warthogNode.turned.connect(func(new_direction): set_grid_cell(cell, ARROWS[new_direction]))
+	warthogNode.turned.connect(func(new_direction): set_grid_cell(warthogNodes.find_key(warthogNode), ARROWS[new_direction]))
+	warthogNode.charge_requested.connect(charge.bind(warthogNode))
 	warthogNodes[cell] = warthogNode
+
+# Sends a warthog forward until the next cell is a tree, another warthog or off the grid.
+# The grid moves it straight away, so it already counts as an obstacle where it will stop.
+func charge(warthogNode) -> void:
+	var start = warthogNodes.find_key(warthogNode)
+	var step = STEPS[warthogNode.forward_direction]
+	var end = start
+	while is_empty_cell(end + step):
+		end += step
+	if end == start:
+		return
+
+	set_grid_cell(start, ".")
+	set_grid_cell(end, ARROWS[warthogNode.forward_direction])
+	warthogNodes.erase(start)
+	warthogNodes[end] = warthogNode
+	warthogNode.charge_to(Vector3(end.x, 0, end.y) * gridSize)
+
+func is_empty_cell(cell: Vector2i) -> bool:
+	if cell.y < 0 or cell.y >= grid.size() or cell.x < 0 or cell.x >= grid[cell.y].size():
+		return false
+	return grid[cell.y][cell.x] == "."
 
 func make_box(size: Vector3, color: Color) -> MeshInstance3D:
 	var box = MeshInstance3D.new()
