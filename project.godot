@@ -102,6 +102,13 @@ frequency_4={
 ]
 }
 
+[layer_names]
+
+3d_physics/layer_1="world"
+3d_physics/layer_2="otter_banks"
+3d_physics/layer_3="otters"
+3d_physics/layer_4="water"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"
