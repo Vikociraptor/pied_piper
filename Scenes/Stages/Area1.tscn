@@ -441,6 +441,7 @@ debug_color = Color(1, 0.039215688, 0.11764706, 1)
 
 [node name="Player" parent="." unique_id=1789865643 instance=ExtResource("2_tgkn6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.213, 0, -0.822)
+collision_mask = 1
 
 [node name="Camera3D" type="Camera3D" parent="Player" unique_id=1833111513]
 transform = Transform3D(1, 0, 0, 0, 0.6156615, 0.7880108, 0, -0.7880108, 0.6156615, 0, 3.94, 3.08)
@@ -454,7 +455,7 @@ limit_bottom = 3.6
 [node name="Animals" type="Node3D" parent="." unique_id=464631641]
 
 [node name="Frog" parent="Animals" unique_id=549333791 instance=ExtResource("19_xymv8")]
-transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -2.308447, 0, -1.7165205)
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -2.359623, 0.16821289, -1.7165205)
 
 [node name="Deer2" parent="Animals" unique_id=1535802075 instance=ExtResource("16_lu45k")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.866, 0, -0.6435449)
