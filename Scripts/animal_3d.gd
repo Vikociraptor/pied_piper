@@ -13,7 +13,8 @@ func _enter_tree() -> void:
 	add_to_group("animals")  # how the radio finds every animal
 
 func _ready() -> void:
-	sprite.play("idle")
+	if journal_entry and journal_entry.sprite_frames:
+		sprite.sprite_frames = journal_entry.sprite_frames
 	sprite.frame = randi() % sprite.sprite_frames.get_frame_count("idle")
 	sprite.speed_scale = randf_range(0.8, 1.2)
 

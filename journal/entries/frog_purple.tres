@@ -1,22 +1,13 @@
 [gd_resource type="Resource" script_class="JournalEntry" format=3 uid="uid://4hekamfwtgwy"]
 
-[ext_resource type="Texture2D" uid="uid://ck5i06derbbpd" path="res://assets/temp/Animals/Chicken/Chicken.png" id="1_7ls3a"]
-[ext_resource type="Resource" uid="uid://2tq4pfu0cocg" path="res://Scenes/Items/Metals/caesium.tres" id="2_bhtfb"]
+[ext_resource type="Texture2D" uid="uid://cdxf4or8r4v76" path="res://assets/animals/frogs/unicorn/idle/UNICORN_Idle_0002.png" id="1_bhtfb"]
 [ext_resource type="Script" uid="uid://qbxvaqpko5b5" path="res://journal/journal_entry.gd" id="3_e2xse"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_icon"]
-atlas = ExtResource("1_7ls3a")
-region = Rect2(0, 0, 32, 32)
+[ext_resource type="SpriteFrames" uid="uid://bfh20efhtkbbl" path="res://SpriteFrames/frog_unicorn_frames.tres" id="4_e2xse"]
 
 [resource]
 script = ExtResource("3_e2xse")
-id = &"frog_purple"
-common_title = "Lilac Water-holding Frog"
-scientific_title = "Caesiana occidentalis"
-icon = SubResource("AtlasTexture_icon")
+id = &"frog_unicorn"
+icon = ExtResource("1_bhtfb")
+sprite_frames = ExtResource("4_e2xse")
 animal_type = "Frog"
-description = "A large species of frog that can reach up to 11 cm in body length. It has a lilac-pink or lilac-blue back, with darker purple and grey specks. The sides are cream-coloured. The belly is white.
-
-Eggs are laid as large clusters under the surface of the water in flooded claypans and temporary pools."
-metal = ExtResource("2_bhtfb")
 metadata/_custom_type_script = "uid://qbxvaqpko5b5"

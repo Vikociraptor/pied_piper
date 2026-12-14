@@ -2,87 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c0s6e43lvlgwx" path="res://Scripts/frog.gd" id="1_c3muq"]
 [ext_resource type="Resource" uid="uid://0bojbeglpt73" path="res://journal/entries/frog_green.tres" id="2_c3muq"]
-[ext_resource type="Texture2D" uid="uid://hx8xqaltqgkg" path="res://assets/animals/frogs/green/idle/FROG_Idle_0000.png" id="3_6uui8"]
-[ext_resource type="Texture2D" uid="uid://d10jueaohewh0" path="res://assets/animals/frogs/green/explosion/FROG_Explosion_0000.png" id="3_p2emm"]
-[ext_resource type="Texture2D" uid="uid://cohkgltfkgx52" path="res://assets/animals/frogs/green/explosion/FROG_Explosion_0001.png" id="4_se602"]
-[ext_resource type="Texture2D" uid="uid://bdurhikmeueih" path="res://assets/animals/frogs/green/idle/FROG_Idle_0001.png" id="4_xhno2"]
-[ext_resource type="Texture2D" uid="uid://7kyqttimm307" path="res://assets/animals/frogs/green/idle/FROG_Idle_0002.png" id="5_2cuc7"]
-[ext_resource type="Texture2D" uid="uid://brfbx0lckruav" path="res://assets/animals/frogs/green/explosion/FROG_Explosion_0002.png" id="5_qac8k"]
-[ext_resource type="Texture2D" uid="uid://b1d0oe76uorhi" path="res://assets/animals/frogs/green/idle/FROG_Idle_0003.png" id="6_hiu2p"]
-[ext_resource type="Texture2D" uid="uid://d24w2nwarbjdy" path="res://assets/animals/frogs/green/explosion/FROG_Explosion_0003.png" id="6_xukt3"]
-[ext_resource type="Texture2D" uid="uid://djl1drhck20mv" path="res://assets/animals/frogs/green/explosion/FROG_Explosion_0004.png" id="7_gg472"]
-[ext_resource type="Texture2D" uid="uid://y5aa66xoy8ok" path="res://assets/animals/frogs/green/explosion/FROG_Explosion_0005.png" id="8_mhce6"]
-[ext_resource type="Texture2D" uid="uid://cwi5t5eu7yd0d" path="res://assets/animals/frogs/green/explosion/FROG_Explosion_0006.png" id="9_ig3eu"]
-[ext_resource type="Texture2D" uid="uid://dra7ptg6fob7v" path="res://assets/animals/frogs/green/explosion/FROG_Explosion_0007.png" id="10_j7myp"]
-[ext_resource type="Texture2D" uid="uid://cxnh2hihxcwo0" path="res://assets/animals/frogs/green/explosion/FROG_Explosion_0008.png" id="11_2rex7"]
-[ext_resource type="Texture2D" uid="uid://c3vxeojc1ptck" path="res://assets/animals/frogs/green/explosion/FROG_Explosion_0009.png" id="12_na5en"]
-[ext_resource type="Texture2D" uid="uid://mlsctvgobbf4" path="res://assets/animals/frogs/green/explosion/FROG_Explosion_0010.png" id="13_otyiy"]
-[ext_resource type="Texture2D" uid="uid://k8le364ptask" path="res://assets/animals/frogs/green/explosion/FROG_Explosion_0011.png" id="14_6wrrd"]
-[ext_resource type="Texture2D" uid="uid://dl1oq0xul3taf" path="res://assets/animals/frogs/green/explosion/FROG_Explosion_0012.png" id="15_4mlga"]
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_we7e7"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("3_p2emm")
-}, {
-"duration": 1.0,
-"texture": ExtResource("4_se602")
-}, {
-"duration": 1.0,
-"texture": ExtResource("5_qac8k")
-}, {
-"duration": 1.0,
-"texture": ExtResource("6_xukt3")
-}, {
-"duration": 1.0,
-"texture": ExtResource("7_gg472")
-}, {
-"duration": 1.0,
-"texture": ExtResource("8_mhce6")
-}, {
-"duration": 1.0,
-"texture": ExtResource("9_ig3eu")
-}, {
-"duration": 1.0,
-"texture": ExtResource("10_j7myp")
-}, {
-"duration": 1.0,
-"texture": ExtResource("11_2rex7")
-}, {
-"duration": 1.0,
-"texture": ExtResource("12_na5en")
-}, {
-"duration": 1.0,
-"texture": ExtResource("13_otyiy")
-}, {
-"duration": 1.0,
-"texture": ExtResource("14_6wrrd")
-}, {
-"duration": 1.0,
-"texture": ExtResource("15_4mlga")
-}],
-"loop": 0,
-"name": &"explosion",
-"speed": 8.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("3_6uui8")
-}, {
-"duration": 1.0,
-"texture": ExtResource("4_xhno2")
-}, {
-"duration": 1.0,
-"texture": ExtResource("5_2cuc7")
-}, {
-"duration": 1.0,
-"texture": ExtResource("6_hiu2p")
-}],
-"loop": 1,
-"name": &"idle",
-"speed": 3.0
-}]
+[ext_resource type="SpriteFrames" uid="uid://b7aj80ku6x4ko" path="res://SpriteFrames/frog_green_frames.tres" id="3_ur4fd"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_oprdu"]
 radius = 0.10595703
@@ -99,7 +19,7 @@ billboard = 1
 shaded = true
 alpha_cut = 1
 texture_filter = 0
-sprite_frames = SubResource("SpriteFrames_we7e7")
+sprite_frames = ExtResource("3_ur4fd")
 animation = &"idle"
 frame = 1
 frame_progress = 0.11447238

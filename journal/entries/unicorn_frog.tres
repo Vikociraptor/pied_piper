@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="JournalEntry" format=3 uid="uid://b6yg1tk0no3uf"]
+
+[ext_resource type="Texture2D" uid="uid://cdxf4or8r4v76" path="res://assets/animals/frogs/unicorn/idle/UNICORN_Idle_0002.png" id="1_oi1w7"]
+[ext_resource type="Resource" uid="uid://bq2fx6tfrqd2a" path="res://Scenes/Items/Metals/copper.tres" id="2_pw4eh"]
+[ext_resource type="Script" uid="uid://qbxvaqpko5b5" path="res://journal/journal_entry.gd" id="3_nrijp"]
+[ext_resource type="SpriteFrames" uid="uid://bfh20efhtkbbl" path="res://SpriteFrames/frog_unicorn_frames.tres" id="4_pw4eh"]
+
+[resource]
+script = ExtResource("3_nrijp")
+id = &"frog_unicorn"
+icon = ExtResource("1_oi1w7")
+sprite_frames = ExtResource("4_pw4eh")
+animal_type = "Frog"
+metal = ExtResource("2_pw4eh")
+metadata/_custom_type_script = "uid://qbxvaqpko5b5"
