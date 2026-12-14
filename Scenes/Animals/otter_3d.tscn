@@ -29,6 +29,8 @@ animations = [{
 size = Vector3(0.46722412, 0.36450195, 0.4492798)
 
 [node name="Otter" type="CharacterBody3D" unique_id=2131251483]
+collision_layer = 4
+collision_mask = 7
 script = ExtResource("1_qii24")
 
 [node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=1218818731]
