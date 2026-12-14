@@ -1,29 +1,34 @@
 extends Animal3D
 
+## Emitted after the warthog turns, with its new forward direction.
+signal turned(new_direction: Direction)
+
 enum Direction { NORTH, EAST, SOUTH, WEST }
 
 @export var forward_direction := Direction.NORTH
-## How far one step moves, in metres.
+## Size of the warthog's square footprint, in metres.
 @export var move_amount := 1.0
-## How quickly the warthog slides to its target. Higher is snappier.
-@export var lerp_speed := 10.0
+## How long one 90 degree turn takes, in seconds.
+@export var turn_time := 0.15
 
 # The radio calls _play_frequency_action every physics frame while it's held,
-# so only the first frame of each hit counts as a step.
+# so only the first frame of each hit counts as a turn.
 var _last_hit_frame := -2
 
-## Where the warthog is heading on the ground. Only x and z are used.
-var _target_position: Vector3
+## The yaw the warthog is turning towards. Never wrapped, so each turn
+## animates the short way round.
+var _target_yaw: float
+
+var _turn_tween: Tween
 
 func _ready() -> void:
 	super()
-	_target_position = global_position
 	var box := BoxShape3D.new()
-	box.size = Vector3(move_amount * 0.9, 0.4, move_amount * 1.8)
+	box.size = Vector3(move_amount * 0.9, 0.4, move_amount * 0.9)
 	$CollisionShape3D.shape = box
-	if forward_direction == Direction.EAST or forward_direction == Direction.WEST:
-		$CollisionShape3D.rotation.y = PI / 2
-	sprite.flip_h = forward_direction == Direction.EAST
+	_target_yaw = _yaw_for(forward_direction)
+	rotation.y = _target_yaw
+	_update_sprite()
 
 func _play_frequency_action(freq: float) -> void:
 	var frame := Engine.get_physics_frames()
@@ -32,37 +37,32 @@ func _play_frequency_action(freq: float) -> void:
 	if not new_hit:
 		return
 
-	var step := Vector3.ZERO
 	match freq:
 		1.0:
-			step = _step(forward_direction)
+			_turn(1)   # clockwise
 		2.0:
-			step = -_step(forward_direction)
-	if step != Vector3.ZERO and not _is_blocked(step):
-		_target_position += step
+			_turn(-1)  # anticlockwise
 
-func _physics_process(delta: float) -> void:
-	# Frame-rate independent ease towards the target; y is left to gravity.
-	var weight := 1.0 - exp(-lerp_speed * delta)
-	global_position.x = lerpf(global_position.x, _target_position.x, weight)
-	global_position.z = lerpf(global_position.z, _target_position.z, weight)
-	super(delta)
+## Turns 90 degrees: 1 is clockwise seen from above, -1 is anticlockwise.
+func _turn(steps: int) -> void:
+	forward_direction = posmod(forward_direction + steps, 4) as Direction
+	# Positive yaw is anticlockwise seen from above, so clockwise subtracts.
+	_target_yaw -= steps * PI / 2
+	if _turn_tween:
+		_turn_tween.kill()
+	_turn_tween = create_tween()
+	_turn_tween.tween_property(self, "rotation:y", _target_yaw, turn_time) \
+			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	_update_sprite()
+	turned.emit(forward_direction)
 
-func _is_blocked(step: Vector3) -> bool:
-	# Check from where the warthog is heading, so steps taken mid-slide chain correctly.
-	var origin := Vector3(_target_position.x, global_position.y, _target_position.z) + Vector3.UP * 0.2
-	var query := PhysicsRayQueryParameters3D.create(origin, origin + step * 1.5, collision_mask, [get_rid()])
-	return not get_world_3d().direct_space_state.intersect_ray(query).is_empty()
+## The billboarded sprite ignores the body's rotation, so it only flips.
+func _update_sprite() -> void:
+	if forward_direction == Direction.EAST:
+		sprite.flip_h = true
+	elif forward_direction == Direction.WEST:
+		sprite.flip_h = false
 
-## One step in world space. North is -Z (away from the camera).
-func _step(dir: Direction) -> Vector3:
-	match dir:
-		Direction.NORTH:
-			return Vector3(0, 0, -move_amount)
-		Direction.SOUTH:
-			return Vector3(0, 0, move_amount)
-		Direction.EAST:
-			return Vector3(move_amount, 0, 0)
-		Direction.WEST:
-			return Vector3(-move_amount, 0, 0)
-	return Vector3.ZERO
+## Yaw that points the body's forward (-Z) at dir. North is -Z, away from the camera.
+func _yaw_for(dir: Direction) -> float:
+	return -dir * PI / 2

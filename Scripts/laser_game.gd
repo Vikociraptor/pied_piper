@@ -4,30 +4,31 @@ extends Node3D
 
 const gridSize = 0.5
 
+# The layout character for each facing, in the warthog's Direction order: north, east, south, west.
+const ARROWS = ["^", ">", "v", "<"]
+
 @export var warthog: PackedScene
 
 @export var tree: PackedScene
 
 @export var camera: Camera3D
 
-# "." is an empty cell. A capital letter is a warthog's head and the same lowercase letter its body.
-# "*" is a tree.
+# "." is an empty cell and "*" is a tree.
+# A warthog takes one cell, written as the way it faces: "^" north, ">" east, "v" south, "<" west.
 @export var layout: PackedStringArray = [
-	"Aa..b",
-	"*...B",
+	">...v",
+	"*....",
 	".**..",
-	"C..Dd",
-	"c.*..",
+	"^...<",
+	"..*..",
 ]
 
 var grid = [] # characters, read as grid[y][x]
 
-var blocks = {} # each block's cells, keyed by its character
-
-var blockNodes = {} # each block's node, keyed by its character
+var warthogNodes = {} # each warthog's node, keyed by its cell
 
 func _ready() -> void:
-	# Read the strings into the grid, collecting the cells of each block.
+	# Read the strings into the grid, placing a tree or warthog in each filled cell.
 	for y in layout.size():
 		var row = []
 		for x in layout[y].length():
@@ -37,88 +38,51 @@ func _ready() -> void:
 				var treeNode = tree.instantiate()
 				treeNode.position = Vector3(x, 0, y) * gridSize
 				add_child(treeNode)
+			elif c in ARROWS:
+				add_warthog(Vector2i(x, y), ARROWS.find(c))
 			elif c != ".":
-				if not blocks.has(c.to_lower()):
-					blocks[c.to_lower()] = []
-				if c == c.to_upper():
-					blocks[c.to_lower()].push_front(Vector2i(x, y))
-				else:
-					blocks[c.to_lower()].append(Vector2i(x, y))
+				push_error("Invalid character '%s' in layout at (%d, %d)" % [c, x, y])
 		grid.append(row)
-
-	for c in blocks:
-		var head = blocks[c][0]
-		var body = blocks[c][-1]
-		if not is_valid_character(c) or blocks[c].size() != 2 or grid[head.y][head.x] != c.to_upper() or grid[body.y][body.x] != c or not is_straight_line(blocks[c]):
-			push_error("Invalid warthog '%s' in layout" % c)
-			grid = []
-			return
-
-	for c in blocks:
-		var head = blocks[c][0]
-		var body = blocks[c][-1]
-		var center = Vector2(head + body) / 2.0 * gridSize
-
-		var warthogNode = warthog.instantiate()
-		warthogNode.forward_direction = [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT].find(head - body)
-		warthogNode.move_amount = gridSize
-		warthogNode.position = Vector3(center.x, 0, center.y)
-		warthogNode.get_node("AnimatedSprite3D").visible = false
-
-		var footprint = Vector2((head - body).abs() + Vector2i.ONE) * gridSize * 0.9
-		var rect = MeshInstance3D.new()
-		rect.mesh = BoxMesh.new()
-		rect.mesh.size = Vector3(footprint.x, 0.2, footprint.y)
-		rect.mesh.material = StandardMaterial3D.new()
-		rect.mesh.material.albedo_color = Color(0.78, 0.55, 0.35)
-		rect.position.y = 0.1
-		warthogNode.add_child(rect)
-		add_child(warthogNode)
-		warthogNode.set_physics_process(false)
-		blockNodes[c] = warthogNode
 
 	# Inside a minigame window there's no camera, the window positions the grid instead.
 	if camera:
 		camera.position.x = get_bounds().get_center().x
 		camera.position.z = get_bounds().get_center().y
 
+func add_warthog(cell: Vector2i, direction: int) -> void:
+	var warthogNode = warthog.instantiate()
+	warthogNode.forward_direction = direction
+	warthogNode.move_amount = gridSize
+	warthogNode.position = Vector3(cell.x, 0, cell.y) * gridSize
+	warthogNode.get_node("AnimatedSprite3D").visible = false
+
+	# A square for the body and a small block on its front edge to show which way it faces.
+	# Both are children of the warthog, so they turn with it.
+	var color = Color(0.78, 0.55, 0.35)
+	var body = make_box(Vector3(0.9, 0.2, 0.9) * gridSize, color)
+	body.position.y = 0.1
+	warthogNode.add_child(body)
+	var nose = make_box(Vector3(0.3, 0.3, 0.2) * gridSize, color.darkened(0.4))
+	nose.position = Vector3(0, 0.15, -0.45 * gridSize)
+	warthogNode.add_child(nose)
+
+	add_child(warthogNode)
+	warthogNode.set_physics_process(false)
+	warthogNode.turned.connect(func(new_direction): set_grid_cell(cell, ARROWS[new_direction]))
+	warthogNodes[cell] = warthogNode
+
+func make_box(size: Vector3, color: Color) -> MeshInstance3D:
+	var box = MeshInstance3D.new()
+	box.mesh = BoxMesh.new()
+	box.mesh.size = size
+	box.mesh.material = StandardMaterial3D.new()
+	box.mesh.material.albedo_color = color
+	return box
+
 # The area the grid's cells cover in local metres, on the X and Z axes.
 func get_bounds() -> Rect2:
 	var cells = Vector2(layout[0].length(), layout.size())
 	return Rect2(Vector2.ONE * (-gridSize / 2.0), cells * gridSize)
-
-func is_valid_character(c: String) -> bool:
-	return c.to_lower() != c.to_upper()
-
-# True when the cells form one unbroken line, 1 wide or 1 long.
-func is_straight_line(cells: Array) -> bool:
-	var direction = (cells[-1] - cells[0]).sign()
-	if direction.x != 0 and direction.y != 0:
-		return false
-	for i in cells.size():
-		if cells[i] != cells[0] + direction * i:
-			return false
-	return true
-
-# Moves block c so that its start or end, whichever faces the way it's moving, lands on targetCell.
-func move(c: String, targetCell: Vector2i) -> void:
-	var cells = blocks[c]
-	var direction = (cells[-1] - cells[0]).sign()
-
-	var offset = targetCell - cells[0]
-	if offset.sign() == direction:
-		offset = targetCell - cells[-1]
-
-	for cell in cells:
-		set_grid_cell(cell, ".")
-	for i in cells.size():
-		cells[i] += offset
-	for cell in cells:
-		set_grid_cell(cell, c)
-	set_grid_cell(cells[0], c.to_upper())
-
-	var center = Vector2(cells[0] + cells[-1]) / 2.0 * gridSize
-	blockNodes[c].position = Vector3(center.x, 0, center.y)
 
 func set_grid_cell(cell: Vector2i, value: String) -> void:
 	grid[cell.y][cell.x] = value
