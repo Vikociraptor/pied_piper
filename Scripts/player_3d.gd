@@ -29,6 +29,12 @@ signal mag_equipped(bool)
 @onready var circle: CollisionShape3D = $DetectionArea/CircleRadius
 
 var _highlighted: Array[Animal3D] = []
+
+const WATER_LAYER := 4
+## Bridge areas of the stopped otters the player is standing on.
+var _bridges: Array = []
+## Where the player goes back to after stepping off a bridge into the water.
+var _last_safe_position: Vector3
 var _hand_x: float
 
 func _ready() -> void:
@@ -36,6 +42,7 @@ func _ready() -> void:
 	(circle.shape as CylinderShape3D).radius = frequencyDistance
 	_hand_x = onhand_sprite.position.x
 	equip(equipped)
+	_last_safe_position = global_position
 
 func _physics_process(delta: float) -> void:
 	var input := Input.get_vector("left", "right", "up", "down")
@@ -53,6 +60,7 @@ func _physics_process(delta: float) -> void:
 		velocity += get_gravity() * delta
 
 	move_and_slide()
+	_update_bridges()
 
 	if _is_using_radio():
 		_play_frequency()
@@ -190,3 +198,34 @@ func _update_highlights() -> void:
 		if animal not in _highlighted:
 			animal.set_highlighted(true)
 	_highlighted = in_range
+
+# --- Otter bridges --------------------------------------------------------
+
+## Called by a stopped otter's bridge area. Water stops blocking the player
+## while they're on at least one.
+func enter_bridge(area: Area3D) -> void:
+	if area not in _bridges:
+		_bridges.append(area)
+	set_collision_mask_value(WATER_LAYER, false)
+
+func exit_bridge(area: Area3D) -> void:
+	_bridges.erase(area)
+
+func _update_bridges() -> void:
+	# A reset can take otters away from under the player.
+	_bridges = _bridges.filter(func(area): return is_instance_valid(area) and area.is_inside_tree())
+	if not _bridges.is_empty():
+		return
+	if not get_collision_mask_value(WATER_LAYER):
+		if _is_over_water():
+			# Stepped off the bridge: back to the bank.
+			global_position = _last_safe_position
+			velocity = Vector3.ZERO
+		set_collision_mask_value(WATER_LAYER, true)
+	_last_safe_position = global_position
+
+func _is_over_water() -> bool:
+	var query := PhysicsPointQueryParameters3D.new()
+	query.position = global_position + Vector3.UP * 0.5
+	query.collision_mask = 1 << (WATER_LAYER - 1)
+	return not get_world_3d().direct_space_state.intersect_point(query, 1).is_empty()

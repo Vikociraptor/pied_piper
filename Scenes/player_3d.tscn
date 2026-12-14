@@ -124,6 +124,7 @@ radius = 2.0
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_be312"]
 
 [node name="Player" type="CharacterBody3D" unique_id=1789865643 groups=["player"]]
+collision_mask = 9
 script = ExtResource("1_85mps")
 
 [node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=1355854014]
