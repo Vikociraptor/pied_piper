@@ -52,7 +52,7 @@ size = Vector2(80, 60)
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_tgkn6"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_be312"]
-size = Vector3(11.372208, 1.1639404, 0.19747925)
+size = Vector3(5.819893, 1.1639404, 0.19747925)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_we7e7"]
 size = Vector3(11.509338, 0.5805664, 0.39831543)
@@ -68,6 +68,9 @@ size = Vector3(1.2762451, 1, 2.3588867)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_tpg87"]
 size = Vector3(0.83203125, 1, 2.2148438)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hukyg"]
+size = Vector3(4.6711426, 1, 1.0206299)
 
 [node name="Area1" type="Node3D" unique_id=806282560]
 script = ExtResource("1_21e4e")
@@ -95,7 +98,7 @@ height = 1.3
 mirrored = true
 
 [node name="Rock2Backdrop" parent="Backdrop" unique_id=1161282889 instance=ExtResource("9_a5nbn")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0954661, 0, -3.0093777)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8262277, 0, -3.0093777)
 offset = Vector2(-21, 296)
 flip_h = true
 pixel_size = 0.0025337837
@@ -148,7 +151,7 @@ height = 2.5500000000000003
 mirrored = true
 
 [node name="Tree3Backdrop" parent="Backdrop" unique_id=1750118624 instance=ExtResource("6_dnkpv")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04597751, 0, -2.9640102)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.24237004, 0, -2.9640102)
 pixel_size = 0.0035472973
 height = 3.15
 
@@ -391,7 +394,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.715)
 mesh = SubResource("PlaneMesh_be312")
 
 [node name="LowerFloor" type="MeshInstance3D" parent="Ground" unique_id=1462093115]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0069122314, -1.5, 0)
 mesh = SubResource("PlaneMesh_lower")
 
 [node name="GroundCollision" type="StaticBody3D" parent="Ground" unique_id=258987729]
@@ -402,7 +405,7 @@ shape = SubResource("WorldBoundaryShape3D_tgkn6")
 [node name="GrassBounds" type="StaticBody3D" parent="Ground" unique_id=628116202]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Ground/GrassBounds" unique_id=1225655705]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.03450775, 0.3925171, -3.3339753)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8106651, 0.3925171, -3.3339753)
 shape = SubResource("BoxShape3D_be312")
 debug_color = Color(1, 0.039215688, 0.11764706, 1)
 
@@ -431,6 +434,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8966846, 0, 0.7558594)
 shape = SubResource("BoxShape3D_tpg87")
 debug_color = Color(1, 0.039215688, 0.11764706, 1)
 
+[node name="CollisionShape3D7" type="CollisionShape3D" parent="Ground/GrassBounds" unique_id=2122956614]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.163166, 0, -3.7989612)
+shape = SubResource("BoxShape3D_hukyg")
+debug_color = Color(1, 0.039215688, 0.11764706, 1)
+
 [node name="Player" parent="." unique_id=1789865643 instance=ExtResource("2_tgkn6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.213, 0, -0.822)
 
@@ -446,7 +454,7 @@ limit_bottom = 3.6
 [node name="Animals" type="Node3D" parent="." unique_id=464631641]
 
 [node name="Frog" parent="Animals" unique_id=549333791 instance=ExtResource("19_xymv8")]
-transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 1.316, 0, -2.608)
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -2.308447, 0, -1.7165205)
 
 [node name="Deer2" parent="Animals" unique_id=1535802075 instance=ExtResource("16_lu45k")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.866, 0, -0.6435449)
@@ -478,6 +486,18 @@ spawn_drection = "side"
 [node name="Spawn" parent="Doors/Door_R" index="1" unique_id=1211171277]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.74967384, 0, 0)
 
+[node name="Door_T" parent="Doors" unique_id=1421092135 instance=ExtResource("25_lanmr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.49819756, 0, -3.820459)
+destination_area_tag = "area_0"
+destination_door_tag = "B"
+spawn_drection = "front"
+
+[node name="CollisionShape3D" parent="Doors/Door_T" index="0" unique_id=1539964627]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.013353348, 0, -0.13623047)
+
+[node name="Spawn" parent="Doors/Door_T" index="1" unique_id=1211171277]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06555748, 0, 0.7)
+
 [node name="Deer" parent="." unique_id=2131251483 instance=ExtResource("16_lu45k")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5547482, 0, -2.251)
 
@@ -486,3 +506,4 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.358, 0, -0.273)
 
 [editable path="Ground/GroundViewport/Area1Ground"]
 [editable path="Doors/Door_R"]
+[editable path="Doors/Door_T"]

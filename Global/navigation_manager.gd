@@ -1,5 +1,6 @@
 extends Node
 
+const area_0 = preload("res://Scenes/Stages/Area0.tscn")
 const area_1 = preload("res://Scenes/Stages/Area1.tscn")
 const area_2 = preload("res://Scenes/Stages/Area2.tscn")
 
@@ -16,6 +17,8 @@ func go_to_area(area_tag, destination_tag):
 	var scene_to_load
 	
 	match area_tag:
+		"area_0":
+			scene_to_load = area_0
 		"area_1":
 			scene_to_load = area_1
 		"area_2":

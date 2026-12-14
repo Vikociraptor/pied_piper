@@ -20,7 +20,6 @@
 [ext_resource type="Script" uid="uid://po8e11euy8gr" path="res://Scripts/minimap_cam.gd" id="14_6h01f"]
 [ext_resource type="PackedScene" uid="uid://1lbaq2tt1bpn" path="res://Scenes/Animals/frog.tscn" id="14_625nr"]
 [ext_resource type="Texture2D" uid="uid://d2wq4a26u54j2" path="res://assets/environment/tree1/tree1_3.png" id="15_5vujy"]
-[ext_resource type="PackedScene" path="res://Scenes/Animals/deer_3d.tscn" id="17_k6t4u"]
 [ext_resource type="PackedScene" uid="uid://chgrkuwpkhkbf" path="res://Scenes/hud.tscn" id="19_ogwgt"]
 [ext_resource type="PackedScene" uid="uid://wf17m8ytb8sp" path="res://Scenes/journal.tscn" id="20_08jre"]
 [ext_resource type="Script" uid="uid://qy8y41ne4heh" path="res://Scripts/follow_camera.gd" id="20_followcam"]
@@ -433,7 +432,7 @@ debug_color = Color(1, 0.039215688, 0.11764706, 1)
 [node name="Player" parent="." unique_id=1789865643 instance=ExtResource("13_ngj4n")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.213, 0, -0.822)
 
-[node name="Camera3D" type="Camera3D" parent="Player" unique_id=1833111513]
+[node name="Camera3D" type="Camera3D" parent="Player" unique_id=859293231]
 transform = Transform3D(1, 0, 0, 0, 0.6156615, 0.7880108, 0, -0.7880108, 0.6156615, 0, 3.94, 3.08)
 fov = 40.0
 script = ExtResource("20_followcam")

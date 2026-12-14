@@ -26,8 +26,9 @@ MusicManager="*res://Global/music_manager.gd"
 
 window/size/viewport_width=1280
 window/size/viewport_height=800
-window/stretch/mode="canvas_items"
+window/stretch/mode="viewport"
 window/stretch/aspect="expand"
+window/quality/msaa_3d=3
 
 [global_group]
 

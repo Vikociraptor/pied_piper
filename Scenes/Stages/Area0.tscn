@@ -1,0 +1,291 @@
+[gd_scene format=3 uid="uid://dxsv0udvefbi2"]
+
+[ext_resource type="Script" uid="uid://bwonakqrl0sdg" path="res://Scenes/Stages/areas.gd" id="1_870gq"]
+[ext_resource type="PackedScene" uid="uid://cnsp0a860hovn" path="res://Scenes/Backdrop/rock1_backdrop.tscn" id="2_we2ib"]
+[ext_resource type="Texture2D" uid="uid://otcjyq670nm4" path="res://assets/environment/rock1/rock1_2.png" id="3_ghf0j"]
+[ext_resource type="PackedScene" uid="uid://duqk0288cdcra" path="res://Scenes/Backdrop/rock2_backdrop.tscn" id="4_yhues"]
+[ext_resource type="PackedScene" uid="uid://cv2jx02wpgj84" path="res://Scenes/Backdrop/tree1_backdrop.tscn" id="6_n11ub"]
+[ext_resource type="Texture2D" uid="uid://2o0dy31gbedp" path="res://assets/environment/tree1/tree1_4.png" id="7_6an4e"]
+[ext_resource type="Texture2D" uid="uid://baok02argisl4" path="res://assets/environment/tree1/tree1_2.png" id="8_t42bo"]
+[ext_resource type="PackedScene" uid="uid://ciliceu8dlr74" path="res://Scenes/Backdrop/tree2_backdrop.tscn" id="9_ok10b"]
+[ext_resource type="Texture2D" uid="uid://csmp7cdol8mfc" path="res://assets/environment/tree2/tree2_2.png" id="11_47e1y"]
+[ext_resource type="PackedScene" uid="uid://goidfr6yc78w" path="res://Scenes/Backdrop/tree3_backdrop.tscn" id="12_hj8s8"]
+[ext_resource type="Texture2D" uid="uid://51y8y1qcvs3e" path="res://assets/environment/tree3/tree3_2.png" id="13_am7u5"]
+[ext_resource type="PackedScene" uid="uid://c0xjd7p561tg0" path="res://Scenes/Backdrop/tree4_backdrop.tscn" id="14_luped"]
+[ext_resource type="Texture2D" uid="uid://ddkl52r2u15cr" path="res://assets/environment/tree_exit/tree_exit_2.png" id="15_uou4l"]
+[ext_resource type="PackedScene" uid="uid://cx2jqcb15633x" path="res://Scenes/Ground/Area0Ground.tscn" id="17_870gq"]
+[ext_resource type="PackedScene" uid="uid://b4gqawrpmgwf5" path="res://Scenes/player_3d.tscn" id="18_fkdhc"]
+[ext_resource type="Script" uid="uid://qy8y41ne4heh" path="res://Scripts/follow_camera.gd" id="19_n24v4"]
+[ext_resource type="Script" uid="uid://po8e11euy8gr" path="res://Scripts/minimap_cam.gd" id="22_2ksrr"]
+[ext_resource type="PackedScene" uid="uid://chgrkuwpkhkbf" path="res://Scenes/hud.tscn" id="23_5m6hw"]
+[ext_resource type="PackedScene" uid="uid://wf17m8ytb8sp" path="res://Scenes/journal.tscn" id="24_i8urp"]
+[ext_resource type="PackedScene" uid="uid://c5tldn8yqlfj7" path="res://Scenes/fade.tscn" id="25_nvhrf"]
+[ext_resource type="PackedScene" uid="uid://skmcqo6tr6rc" path="res://Scenes/Stages/door.tscn" id="26_cnfaw"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_7ypiu"]
+viewport_path = NodePath("Ground/GroundViewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_we7e7"]
+resource_local_to_scene = true
+transparency = 4
+albedo_texture = SubResource("ViewportTexture_7ypiu")
+texture_filter = 1
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_be312"]
+resource_local_to_scene = true
+material = SubResource("StandardMaterial3D_we7e7")
+size = Vector2(12.514, 6.625)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lower"]
+albedo_color = Color(0.10980392, 0.11372549, 0.12156863, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_lower"]
+material = SubResource("StandardMaterial3D_lower")
+size = Vector2(80, 60)
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_tgkn6"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_be312"]
+size = Vector3(11.372208, 1.1639404, 0.19747925)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_we7e7"]
+size = Vector3(2.2328033, 0.5805664, 0.9960327)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0v6pm"]
+size = Vector3(1.0896912, 0.6196289, 2.9698048)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bvlth"]
+size = Vector3(0.99785614, 0.6738281, 2.9105263)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cfbnv"]
+size = Vector3(0.4335327, 1, 1.5441895)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tpg87"]
+size = Vector3(0.33984375, 1, 1.4458008)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hukyg"]
+size = Vector3(2.90625, 1, 0.86376953)
+
+[node name="Area1" type="Node3D" unique_id=806282560]
+script = ExtResource("1_870gq")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2099573496]
+transform = Transform3D(1, 0, 0, 0, 0.70132214, 0.7128445, 0, -0.7128445, 0.70132214, 2.984829, 11.053999, 14.704748)
+light_color = Color(0.94509804, 0.93333334, 0.7529412, 1)
+
+[node name="PlaneEnvironment" type="Node3D" parent="." unique_id=36400747]
+
+[node name="Foreground" type="Node3D" parent="." unique_id=291010246]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 1.024292)
+
+[node name="Rock1Backdrop" parent="Foreground" unique_id=813328360 instance=ExtResource("2_we2ib")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6371229, 0, 0.6608887)
+
+[node name="Rock1Backdrop2" parent="Foreground" unique_id=681285782 instance=ExtResource("2_we2ib")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4982977, 0, 0.74108887)
+offset = Vector2(4.5, 180)
+flip_h = true
+pixel_size = 0.0026388888
+texture = ExtResource("3_ghf0j")
+variant = 1
+height = 0.95
+mirrored = true
+
+[node name="Tree4Backdrop" parent="Foreground" unique_id=1983206834 instance=ExtResource("14_luped")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7342777, 0, 2.3146973)
+pixel_size = 0.0020833334
+texture = ExtResource("15_uou4l")
+variant = 1
+height = 1.85
+
+[node name="Tree3Backdrop" parent="Foreground" unique_id=998049987 instance=ExtResource("12_hj8s8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0516357, 0, 2.4421387)
+pixel_size = 0.0022522523
+texture = ExtResource("13_am7u5")
+variant = 1
+
+[node name="Tree3Backdrop2" parent="Foreground" unique_id=232365794 instance=ExtResource("12_hj8s8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6682215, 0, 2.2406006)
+offset = Vector2(-7, 444)
+flip_h = true
+pixel_size = 0.0024211712
+texture = ExtResource("13_am7u5")
+variant = 1
+height = 2.15
+mirrored = true
+
+[node name="Tree2Backdrop" parent="Foreground" unique_id=1270682419 instance=ExtResource("9_ok10b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0067797, 0, 1.2351074)
+offset = Vector2(10, 444)
+flip_h = true
+pixel_size = 0.0021396396
+texture = ExtResource("11_47e1y")
+variant = 1
+height = 1.9
+mirrored = true
+
+[node name="Tree2Backdrop2" parent="Foreground" unique_id=1820709757 instance=ExtResource("9_ok10b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1956062, 0, 1.2662354)
+offset = Vector2(10, 444)
+flip_h = true
+pixel_size = 0.0023085587
+height = 2.0500000000000003
+mirrored = true
+
+[node name="Tree1Backdrop" parent="Foreground" unique_id=617085260 instance=ExtResource("6_n11ub")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8121462, 0, 2.2305908)
+offset = Vector2(-63, 444)
+flip_h = true
+pixel_size = 0.0016328829
+texture = ExtResource("8_t42bo")
+variant = 1
+height = 1.4500000000000002
+mirrored = true
+keep_on_ground = true
+
+[node name="Tree1Backdrop2" parent="Foreground" unique_id=559283990 instance=ExtResource("6_n11ub")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5123291, 0, 2.3718262)
+pixel_size = 0.0023085587
+texture = ExtResource("7_6an4e")
+variant = 3
+height = 2.0500000000000003
+keep_on_ground = true
+
+[node name="Rock2Backdrop" parent="Foreground" unique_id=123420468 instance=ExtResource("4_yhues")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5977354, 0, 2.1461182)
+offset = Vector2(-21, 296)
+flip_h = true
+pixel_size = 0.0016047297
+height = 0.95
+mirrored = true
+
+[node name="Rock2Backdrop2" parent="Foreground" unique_id=933373256 instance=ExtResource("4_yhues")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4473076, 0, 2.3209229)
+pixel_size = 0.0015202702
+height = 0.9
+
+[node name="Rock1Backdrop3" parent="Foreground" unique_id=770800218 instance=ExtResource("2_we2ib")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6158371, 0, 2.1726074)
+offset = Vector2(4.5, 180)
+flip_h = true
+pixel_size = 0.0026388888
+texture = ExtResource("3_ghf0j")
+variant = 1
+height = 0.95
+mirrored = true
+
+[node name="Tree1Backdrop3" parent="Foreground" unique_id=621749235 instance=ExtResource("6_n11ub")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1915946, 0, 2.0583496)
+offset = Vector2(-63, 444)
+flip_h = true
+pixel_size = 0.0021396396
+texture = ExtResource("8_t42bo")
+variant = 1
+height = 1.9
+mirrored = true
+keep_on_ground = true
+
+[node name="Ground" type="Node3D" parent="." unique_id=501671451]
+
+[node name="GroundViewport" type="SubViewport" parent="Ground" unique_id=1024667461]
+disable_3d = true
+transparent_bg = true
+size = Vector2i(2650, 1500)
+render_target_update_mode = 4
+
+[node name="Area0Ground" parent="Ground/GroundViewport" unique_id=1293699018 instance=ExtResource("17_870gq")]
+position = Vector2(700, 300)
+
+[node name="Base" parent="Ground/GroundViewport/Area0Ground" index="0" unique_id=803417255]
+visible = false
+
+[node name="GroundPlane" type="MeshInstance3D" parent="Ground" unique_id=1345826790]
+mesh = SubResource("PlaneMesh_be312")
+
+[node name="LowerFloor" type="MeshInstance3D" parent="Ground" unique_id=1462093115]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, 0)
+mesh = SubResource("PlaneMesh_lower")
+
+[node name="GroundCollision" type="StaticBody3D" parent="Ground" unique_id=258987729]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground/GroundCollision" unique_id=305994933]
+shape = SubResource("WorldBoundaryShape3D_tgkn6")
+
+[node name="GrassBounds" type="StaticBody3D" parent="Ground" unique_id=628116202]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground/GrassBounds" unique_id=1225655705]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.035, 0, -1.3065062)
+shape = SubResource("BoxShape3D_be312")
+debug_color = Color(1, 0.039215688, 0.11764706, 1)
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Ground/GrassBounds" unique_id=1294052939]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9454267, 0, 3.095463)
+shape = SubResource("BoxShape3D_we7e7")
+debug_color = Color(1, 0.039215688, 0.11764706, 1)
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="Ground/GrassBounds" unique_id=1118843866]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.638, 0, -0.10061437)
+shape = SubResource("BoxShape3D_0v6pm")
+debug_color = Color(1, 0.039215688, 0.11764706, 1)
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="Ground/GrassBounds" unique_id=1282147473]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3954196, 0, -0.041535378)
+shape = SubResource("BoxShape3D_bvlth")
+debug_color = Color(1, 0.039215688, 0.11764706, 1)
+
+[node name="CollisionShape3D5" type="CollisionShape3D" parent="Ground/GrassBounds" unique_id=1387253762]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.930894, 0, 1.9657879)
+shape = SubResource("BoxShape3D_cfbnv")
+debug_color = Color(1, 0.039215688, 0.11764706, 1)
+
+[node name="CollisionShape3D6" type="CollisionShape3D" parent="Ground/GrassBounds" unique_id=846974722]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0984302, 0, 1.9016109)
+shape = SubResource("BoxShape3D_tpg87")
+debug_color = Color(1, 0.039215688, 0.11764706, 1)
+
+[node name="CollisionShape3D7" type="CollisionShape3D" parent="Ground/GrassBounds" unique_id=1546429770]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3742523, 0, 3.0352907)
+shape = SubResource("BoxShape3D_hukyg")
+debug_color = Color(1, 0.039215688, 0.11764706, 1)
+
+[node name="Player" parent="." unique_id=1789865643 instance=ExtResource("18_fkdhc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45880824, 0, 0.12685251)
+
+[node name="Camera3D" type="Camera3D" parent="Player" unique_id=1833111513]
+transform = Transform3D(1, 0, 0, 0, 0.6156615, 0.7880108, 0, -0.7880108, 0.6156615, 0, 3.94, 3.08)
+fov = 40.0
+script = ExtResource("19_n24v4")
+limit_left = -2.0
+limit_right = 2.0
+limit_top = 3.15
+limit_bottom = 3.6
+
+[node name="MinimapViewport" type="SubViewport" parent="." unique_id=102035662]
+size = Vector2i(256, 245)
+
+[node name="MinimapCam" type="Camera3D" parent="MinimapViewport" unique_id=607116172]
+transform = Transform3D(1, 0, 0, 0, 0.25881907, 0.9659258, 0, -0.9659258, 0.25881907, 0, 20, 0)
+projection = 1
+current = true
+size = 6.0
+script = ExtResource("22_2ksrr")
+
+[node name="HUD" parent="." unique_id=1429439751 instance=ExtResource("23_5m6hw")]
+
+[node name="JournalUI" parent="." unique_id=539618528 instance=ExtResource("24_i8urp")]
+
+[node name="Fade" parent="." unique_id=915814430 instance=ExtResource("25_nvhrf")]
+
+[node name="Doors" type="Node" parent="." unique_id=900645168]
+
+[node name="Door_B" parent="Doors" unique_id=55030686 instance=ExtResource("26_cnfaw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.48459387, 0, 2.978125)
+destination_area_tag = "area_1"
+destination_door_tag = "T"
+spawn_drection = "back"
+
+[node name="Spawn" parent="Doors/Door_B" index="1" unique_id=1211171277]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.008665085, 0, -0.8)
+
+[editable path="Ground/GroundViewport/Area0Ground"]
+[editable path="Doors/Door_B"]
