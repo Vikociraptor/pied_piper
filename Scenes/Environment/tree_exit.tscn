@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cjaxqg7vw75vg"]
+
+[ext_resource type="PackedScene" uid="uid://c0xjd7p561tg0" path="res://Scenes/Backdrop/tree4_backdrop.tscn" id="1_prop"]
+
+[node name="TreeExit" unique_id=779863350 instance=ExtResource("1_prop")]
+base_spans = Array[Vector2]([Vector2(397, 492), Vector2(847, 1011)])

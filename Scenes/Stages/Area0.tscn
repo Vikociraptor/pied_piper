@@ -20,6 +20,7 @@
 [ext_resource type="Script" uid="uid://po8e11euy8gr" path="res://Scripts/minimap_cam.gd" id="22_2ksrr"]
 [ext_resource type="PackedScene" uid="uid://chgrkuwpkhkbf" path="res://Scenes/hud.tscn" id="23_5m6hw"]
 [ext_resource type="Resource" uid="uid://b6yg1tk0no3uf" path="res://journal/entries/unicorn_frog.tres" id="23_7a7f5"]
+[ext_resource type="PackedScene" path="res://Scenes/Environment/rock1.tscn" id="24_2amli"]
 [ext_resource type="PackedScene" uid="uid://wf17m8ytb8sp" path="res://Scenes/journal.tscn" id="24_i8urp"]
 [ext_resource type="PackedScene" uid="uid://c5tldn8yqlfj7" path="res://Scenes/fade.tscn" id="25_nvhrf"]
 [ext_resource type="PackedScene" uid="uid://skmcqo6tr6rc" path="res://Scenes/Stages/door.tscn" id="26_cnfaw"]
@@ -291,9 +292,22 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.008665085, 0, -0.8)
 
 [node name="Animals" type="Node" parent="." unique_id=345791784]
 
-[node name="Frog" parent="Animals" unique_id=549333791 instance=ExtResource("20_t8v75")]
+[node name="Frog" parent="Animals" unique_id=1677714713 instance=ExtResource("20_t8v75")]
 transform = Transform3D(1, 0, 0, 0, 0.9880532, 0.15411307, 0, -0.15411307, 0.9880532, 5.388897, 0.00035767257, -2.7269287)
 journal_entry = ExtResource("23_7a7f5")
+
+[node name="Frog2" parent="Animals" unique_id=549333791 instance=ExtResource("20_t8v75")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.146, 0, -0.5318584)
+
+[node name="Rock1" parent="." unique_id=557815631 instance=ExtResource("24_2amli")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7527561, 0, -0.15063477)
+offset = Vector2(4.5, 180)
+flip_h = true
+pixel_size = 0.0013888889
+texture = ExtResource("3_ghf0j")
+variant = 1
+height = 0.5
+mirrored = true
 
 [editable path="Ground/GroundViewport/Area0Ground"]
 [editable path="Doors/Door_B"]

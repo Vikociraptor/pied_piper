@@ -20,7 +20,8 @@
 [ext_resource type="Texture2D" uid="uid://ddkl52r2u15cr" path="res://assets/environment/tree_exit/tree_exit_2.png" id="14_oprdu"]
 [ext_resource type="Texture2D" uid="uid://d2wq4a26u54j2" path="res://assets/environment/tree1/tree1_3.png" id="15_1fxbi"]
 [ext_resource type="PackedScene" uid="uid://0vo84uhc2veq" path="res://Scenes/Animals/deer_3d.tscn" id="16_lu45k"]
-[ext_resource type="PackedScene" uid="uid://1lbaq2tt1bpn" path="res://Scenes/Animals/frog.tscn" id="19_xymv8"]
+[ext_resource type="PackedScene" path="res://Scenes/Environment/rock1.tscn" id="18_21e4e"]
+[ext_resource type="PackedScene" path="res://Scenes/Environment/tree1.tscn" id="19_oprdu"]
 [ext_resource type="Script" uid="uid://qy8y41ne4heh" path="res://Scripts/follow_camera.gd" id="20_followcam"]
 [ext_resource type="PackedScene" uid="uid://chgrkuwpkhkbf" path="res://Scenes/hud.tscn" id="22_ckngx"]
 [ext_resource type="PackedScene" uid="uid://wf17m8ytb8sp" path="res://Scenes/journal.tscn" id="23_tceb1"]
@@ -288,7 +289,7 @@ height = 0.8500000000000001
 mirrored = true
 
 [node name="Tree1Backdrop4" parent="Foreground" unique_id=1603879260 instance=ExtResource("1_hgihh")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8218384, 0, 0.55578613)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.32658, 0, 0.55578613)
 offset = Vector2(-63, 444)
 flip_h = true
 pixel_size = 0.0021396396
@@ -299,7 +300,7 @@ mirrored = true
 keep_on_ground = true
 
 [node name="Tree2Backdrop4" parent="Foreground" unique_id=1492611948 instance=ExtResource("4_q5cuw")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.9156284, 0, 1.5170898)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.228506, 0, 1.5170898)
 pixel_size = 0.0024774775
 texture = ExtResource("4_3rmxd")
 variant = 2
@@ -438,6 +439,56 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.163166, 0, -3.7989612)
 shape = SubResource("BoxShape3D_hukyg")
 debug_color = Color(1, 0.039215688, 0.11764706, 1)
 
+[node name="Environment" type="Node3D" parent="Ground" unique_id=470218874]
+
+[node name="Rock1" parent="Ground" unique_id=417499226 instance=ExtResource("18_21e4e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.1892815, 0, -0.96972656)
+pixel_size = 0.0018055555
+texture = ExtResource("11_ia3vg")
+variant = 1
+height = 0.65
+
+[node name="Tree1" parent="Ground" unique_id=1402894528 instance=ExtResource("19_oprdu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.003955, 0, -2.0579834)
+pixel_size = 0.0022522523
+keep_on_ground = true
+
+[node name="Tree2" parent="Ground" unique_id=2058524741 instance=ExtResource("19_oprdu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0694656, 0, -2.16687)
+offset = Vector2(-63, 444)
+flip_h = true
+pixel_size = 0.0023648648
+texture = ExtResource("7_vu3go")
+variant = 1
+height = 2.1
+mirrored = true
+keep_on_ground = true
+
+[node name="Rock2Backdrop" parent="Ground" unique_id=579873194 instance=ExtResource("9_a5nbn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5736113, 0, -2.302246)
+offset = Vector2(-21, 296)
+flip_h = true
+pixel_size = 0.0014358108
+texture = ExtResource("10_ia3vg")
+variant = 1
+height = 0.85
+mirrored = true
+
+[node name="Tree2Backdrop" parent="Ground" unique_id=2015449412 instance=ExtResource("4_q5cuw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9829693, 0, -1.3762207)
+pixel_size = 0.002027027
+height = 1.8
+
+[node name="Rock2" parent="Ground" unique_id=2143884494 instance=ExtResource("18_21e4e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.90446, 0, 0.20141602)
+offset = Vector2(4.5, 180)
+flip_h = true
+pixel_size = 0.0018055555
+texture = ExtResource("11_ia3vg")
+variant = 1
+height = 0.65
+mirrored = true
+
 [node name="Player" parent="." unique_id=1789865643 instance=ExtResource("2_tgkn6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.213, 0, -0.822)
 collision_mask = 1
@@ -453,16 +504,25 @@ limit_bottom = 3.6
 
 [node name="Animals" type="Node3D" parent="." unique_id=464631641]
 
-[node name="Frog" parent="Animals" unique_id=549333791 instance=ExtResource("19_xymv8")]
-transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -2.359623, 0.16821289, -1.7165205)
-
 [node name="Deer" parent="Animals" unique_id=2131251483 instance=ExtResource("16_lu45k")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.786698, 0.17603058, -0.4534912)
 forward_direction = 2
 
 [node name="Deer2" parent="Animals" unique_id=1535802075 instance=ExtResource("16_lu45k")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.207759, 0, -0.6948423)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.3481493, 0, -0.6948423)
 lerp_speed = 5.0
+
+[node name="Deer3" parent="Animals" unique_id=1383123270 instance=ExtResource("16_lu45k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9200602, 0.17783058, -0.03491211)
+forward_direction = 1
+
+[node name="Deer4" parent="Animals" unique_id=1319701478 instance=ExtResource("16_lu45k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6903677, 0.17783058, 0.3828125)
+forward_direction = 1
+
+[node name="Deer5" parent="Animals" unique_id=60325806 instance=ExtResource("16_lu45k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.73010826, 0.17783058, 0.18640137)
+forward_direction = 3
 
 [node name="MinimapViewport" type="SubViewport" parent="." unique_id=102035662]
 size = Vector2i(256, 245)

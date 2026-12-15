@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://duqk0288cdcra" path="res://Scenes/Backdrop/rock2_backdrop.tscn" id="1_prop"]
+
+[node name="Rock2" instance=ExtResource("1_prop")]
+base_spans = Array[Vector2]([Vector2(94, 586)])
+base_depth = 350.0
