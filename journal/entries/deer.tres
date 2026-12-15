@@ -1,17 +1,16 @@
 [gd_resource type="Resource" script_class="JournalEntry" format=3 uid="uid://5nl7prugo8s1"]
 
-[ext_resource type="Texture2D" uid="uid://cmiqlkwgpm6jp" path="res://assets/temp/Animals/Sheep/Sheep.png" id="1_sweop"]
+[ext_resource type="Texture2D" uid="uid://bo5dlkt5gapll" path="res://assets/animals/deer/DEER_Walk_Side/DEER_Walk_Side_0000.png" id="1_sweop"]
 [ext_resource type="Script" uid="uid://qbxvaqpko5b5" path="res://journal/journal_entry.gd" id="2_i3f4m"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_icon"]
-atlas = ExtResource("1_sweop")
-region = Rect2(0, 0, 32, 32)
 
 [resource]
 script = ExtResource("2_i3f4m")
 id = &"deer"
 common_title = "Deer"
-scientific_title = "Cervus elaphus"
-icon = SubResource("AtlasTexture_icon")
+scientific_title = "Cervus elongphus"
+icon = ExtResource("1_sweop")
 animal_type = "Deer"
+description = "A friendly but super long grass grazer. They are very cute, but tend to get in the way. It seems like their favourite spots to hang are on the paths you need to take. 
+
+I wonder if its possible to move them out of the way?"
 metadata/_custom_type_script = "uid://qbxvaqpko5b5"

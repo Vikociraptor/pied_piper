@@ -459,19 +459,10 @@ transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -2.359623, 0.16821289, -1.716
 [node name="Deer" parent="Animals" unique_id=2131251483 instance=ExtResource("16_lu45k")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.786698, 0.17603058, -0.4534912)
 forward_direction = 2
-move_amount = 0.5
-lerp_speed = 2.0
 
 [node name="Deer2" parent="Animals" unique_id=1535802075 instance=ExtResource("16_lu45k")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.207759, 0, -0.6948423)
-move_amount = 0.5
 lerp_speed = 5.0
-
-[node name="Deer3" parent="Animals" unique_id=294218848 instance=ExtResource("16_lu45k")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5866289, 0.17795265, -1.7679443)
-forward_direction = 1
-move_amount = 0.5
-lerp_speed = 2.0
 
 [node name="MinimapViewport" type="SubViewport" parent="." unique_id=102035662]
 size = Vector2i(256, 245)
