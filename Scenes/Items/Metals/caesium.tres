@@ -4,7 +4,5 @@
 
 [resource]
 script = ExtResource("1_eqnrk")
-id = &"caesium"
-display_name = "Caesium"
 color = Color(0.54509807, 0.47843137, 0.7176471, 1)
 metadata/_custom_type_script = "uid://cnpu60sbcag4t"

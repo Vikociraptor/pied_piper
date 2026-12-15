@@ -4,9 +4,12 @@ enum Direction { NORTH, EAST, SOUTH, WEST }
 
 @export var forward_direction := Direction.NORTH
 ## How far one step moves, in metres.
-@export var move_amount := 1.0
+@export var move_amount := 0.5
 ## How quickly the deer slides to its target. Higher is snappier.
-@export var lerp_speed := 10.0
+@export var lerp_speed := 2.0
+
+## How close to the target, in metres, counts as arrived (back to idle).
+const ARRIVED_DISTANCE := 0.02
 
 # The radio calls _play_frequency_action every physics frame while it's held,
 # so only the first frame of each hit counts as a step.
@@ -15,21 +18,41 @@ var _last_hit_frame := -2
 ## Where the deer is heading on the ground. Only x and z are used.
 var _target_position: Vector3
 
+## Set when the deer is part of an unblock_me puzzle. The grid then decides
+## where it can step instead of the deer's own blocked check.
+var grid: GridManager
+## This deer's letter in the puzzle layout.
+var grid_id := ""
+
 func _ready() -> void:
 	super()
 	_target_position = global_position
-	var box := BoxShape3D.new()
-	box.size = Vector3(move_amount * 0.9, 0.4, move_amount * 1.8)
-	$CollisionShape3D.shape = box
-	if forward_direction == Direction.EAST or forward_direction == Direction.WEST:
-		$CollisionShape3D.rotation.y = PI / 2
-	sprite.flip_h = forward_direction == Direction.EAST
+	_face(forward_direction, false)
+
+func _face(dir: Direction, moving := false) -> void:
+	var anim := "walk_" if moving else "idle_"
+	match dir:
+		Direction.NORTH: anim += "up"
+		Direction.SOUTH: anim += "down"
+		_: anim += "side"
+	sprite.play(anim)
+	sprite.flip_h = dir == Direction.EAST
+	var sideways := dir == Direction.EAST or dir == Direction.WEST
+	$CollisionShape3D.rotation.y = PI / 2 if sideways else 0.0
 
 func _play_frequency_action(freq: float) -> void:
 	var frame := Engine.get_physics_frames()
 	var new_hit := frame > _last_hit_frame + 1
 	_last_hit_frame = frame
 	if not new_hit:
+		return
+
+	if grid:
+		match freq:
+			1.0:
+				grid.request_step(grid_id, 1)
+			2.0:
+				grid.request_step(grid_id, -1)
 		return
 
 	var step := Vector3.ZERO
@@ -47,6 +70,14 @@ func _physics_process(delta: float) -> void:
 	global_position.x = lerpf(global_position.x, _target_position.x, weight)
 	global_position.z = lerpf(global_position.z, _target_position.z, weight)
 	super(delta)
+	# Walk while still sliding towards the target, idle once there.
+	var to_target := Vector2(_target_position.x - global_position.x, _target_position.z - global_position.z)
+	_face(forward_direction, to_target.length() > ARRIVED_DISTANCE)
+
+## Slide to a point on the ground, used by the puzzle grid.
+func slide_to(point: Vector3) -> void:
+	_target_position.x = point.x
+	_target_position.z = point.z
 
 func _is_blocked(step: Vector3) -> bool:
 	# Check from where the deer is heading, so steps taken mid-slide chain correctly.

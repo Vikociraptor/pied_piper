@@ -1,19 +1,17 @@
 [gd_resource type="Resource" script_class="JournalEntry" format=3 uid="uid://0bojbeglpt73"]
 
-[ext_resource type="Texture2D" uid="uid://ck5i06derbbpd" path="res://assets/temp/Animals/Chicken/Chicken.png" id="1_fbdsk"]
+[ext_resource type="Texture2D" uid="uid://bdurhikmeueih" path="res://assets/animals/frogs/green/idle/FROG_Idle_0001.png" id="1_fbdsk"]
 [ext_resource type="Resource" uid="uid://bq2fx6tfrqd2a" path="res://Scenes/Items/Metals/copper.tres" id="2_75xh1"]
 [ext_resource type="Script" uid="uid://qbxvaqpko5b5" path="res://journal/journal_entry.gd" id="3_p7qh6"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_icon"]
-atlas = ExtResource("1_fbdsk")
-region = Rect2(0, 0, 32, 32)
+[ext_resource type="SpriteFrames" uid="uid://b7aj80ku6x4ko" path="res://SpriteFrames/frog_green_frames.tres" id="4_75xh1"]
 
 [resource]
 script = ExtResource("3_p7qh6")
 id = &"frog_green"
 common_title = "Common Green Froglet"
 scientific_title = "Coppohyla coppis"
-icon = SubResource("AtlasTexture_icon")
+icon = ExtResource("1_fbdsk")
+sprite_frames = ExtResource("4_75xh1")
 animal_type = "Frog"
 description = "A common large species of frog reaching up to 6.5 cm in body length. It has a bright green back. 
 

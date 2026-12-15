@@ -20,7 +20,7 @@
 [ext_resource type="Texture2D" uid="uid://1sgwlfpacpvw" path="res://assets/player/MC_Walk_Right/MC_Walk_Right_0001.png" id="17_f8f8n"]
 [ext_resource type="Texture2D" uid="uid://bamj2345ntyjt" path="res://assets/player/MC_Walk_Right/MC_Walk_Right_0002.png" id="18_n8x1k"]
 [ext_resource type="Texture2D" uid="uid://tgjabrmyeuq5" path="res://assets/player/MC_Walk_Right/MC_Walk_Right_0003.png" id="19_xlxlg"]
-[ext_resource type="PackedScene" path="res://Scenes/footsteps.tscn" id="20_steps"]
+[ext_resource type="PackedScene" uid="uid://bjgqugur25jos" path="res://Scenes/footsteps.tscn" id="20_steps"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5wipf"]
 atlas = ExtResource("4_15t83")
@@ -126,32 +126,32 @@ collision_mask = 9
 script = ExtResource("1_85mps")
 
 [node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=1355854014]
-transform = Transform3D(0.015, 0, 0, 0, 0.015, 0, 0, 0, 0.015, 0, 0.20837402, 0)
+transform = Transform3D(0.015, 0, 0, 0, 0.015, 0, 0, 0, 0.015, 0, 0.29438686, 0)
 offset = Vector2(0, 7)
 pixel_size = 0.02
 billboard = 1
 shaded = true
 alpha_cut = 1
-texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_85mps")
 animation = &"walk_side"
 frame_progress = 0.366843
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=58152080]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15273438, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23874722, 0)
 shape = SubResource("CapsuleShape3D_we7e7")
 
 [node name="DetectionArea" type="Area3D" parent="." unique_id=1844021337]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23209813, 0)
 
 [node name="CircleRadius" type="CollisionShape3D" parent="DetectionArea" unique_id=905512746]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("CylinderShape3D_detect")
 
 [node name="OnHandSprite" type="Sprite3D" parent="." unique_id=1557478752]
-transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0.091685176, 0.1089834, 0.07770538)
+transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0.091685176, 0.18407401, 0.07770538)
 billboard = 1
 shaded = true
 texture_filter = 0
 texture = ExtResource("3_pll4t")
 
-[node name="Footsteps" parent="." instance=ExtResource("20_steps")]
+[node name="Footsteps" parent="." unique_id=866504801 instance=ExtResource("20_steps")]

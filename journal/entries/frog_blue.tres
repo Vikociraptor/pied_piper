@@ -1,19 +1,17 @@
 [gd_resource type="Resource" script_class="JournalEntry" format=3 uid="uid://bll8i2be8sq4f"]
 
-[ext_resource type="Texture2D" uid="uid://ck5i06derbbpd" path="res://assets/temp/Animals/Chicken/Chicken.png" id="1_kh12c"]
+[ext_resource type="Texture2D" uid="uid://c4q64xke7a2t8" path="res://assets/animals/frogs/blue/idle/FROG_Idle_0001.png" id="1_55w6i"]
 [ext_resource type="Resource" uid="uid://27a0xmusfqhq" path="res://Scenes/Items/Metals/selenium.tres" id="2_55w6i"]
 [ext_resource type="Script" uid="uid://qbxvaqpko5b5" path="res://journal/journal_entry.gd" id="3_4568h"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_icon"]
-atlas = ExtResource("1_kh12c")
-region = Rect2(0, 0, 32, 32)
+[ext_resource type="SpriteFrames" uid="uid://ceb8iukkeyiy8" path="res://SpriteFrames/frog_blue_frames.tres" id="4_4568h"]
 
 [resource]
 script = ExtResource("3_4568h")
 id = &"frog_blue"
 common_title = "Blotched Blue Boulder Frog"
 scientific_title = "Crinia subinselenifera"
-icon = SubResource("AtlasTexture_icon")
+icon = ExtResource("1_55w6i")
+sprite_frames = ExtResource("4_4568h")
 animal_type = "Frog"
 description = "A small species of frog reaching up to 2.5 cm in body length. It has a blue-grey back, with or without darker patches or longitudinal stripes. 
 

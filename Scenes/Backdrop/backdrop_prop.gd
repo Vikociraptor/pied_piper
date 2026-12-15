@@ -29,6 +29,17 @@ extends Sprite3D
 		base_x = value
 		_apply()
 
+## The solid parts at the base, so the player and animals can't walk through.
+@export var base_spans: Array[Vector2] = []:
+	set(value):
+		base_spans = value
+		_apply()
+## How far back from the bottom of the drawing the solid base reaches, in pixels.
+@export var base_depth := 0.0:
+	set(value):
+		base_depth = maxf(value, 0.0)
+		_apply()
+
 ## Keep the prop standing at its parent's height while you move it in the editor.
 @export var keep_on_ground := true:
 	set(value):
@@ -64,6 +75,32 @@ func _apply() -> void:
 	flip_h = mirrored
 	var shift := size.x / 2.0 - base_x
 	offset = Vector2(-shift if mirrored else shift, size.y / 2.0)
+	_build_base()
+
+## How tall the solid base is, in metres. Taller than the player's step, so it blocks.
+const BASE_HEIGHT := 0.6
+
+var _base_body: StaticBody3D
+
+func _build_base() -> void:
+	if _base_body:
+		_base_body.queue_free()
+		_base_body = null
+	if base_spans.is_empty():
+		return
+	_base_body = StaticBody3D.new()
+	_base_body.name = "Base"
+	add_child(_base_body, false, Node.INTERNAL_MODE_FRONT)
+	for span in base_spans:
+		var width := absf(span.y - span.x) * pixel_size
+		var depth := (base_depth * pixel_size) if base_depth > 0.0 else width
+		var centre_x := ((span.x + span.y) / 2.0 - base_x) * pixel_size
+		var box := BoxShape3D.new()
+		box.size = Vector3(width, BASE_HEIGHT, depth)
+		var shape := CollisionShape3D.new()
+		shape.shape = box
+		shape.position = Vector3(-centre_x if mirrored else centre_x, BASE_HEIGHT / 2.0, -depth / 2.0)
+		_base_body.add_child(shape)
 
 func _randomize() -> void:
 	var undo = Engine.get_singleton("EditorInterface").get_editor_undo_redo()

@@ -1,0 +1,83 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://bfh20efhtkbbl"]
+
+[ext_resource type="Texture2D" uid="uid://cdtetbrlrdyr2" path="res://assets/animals/frogs/unicorn/explosion/UNICORN_Explosion_0000.png" id="1_rtpwm"]
+[ext_resource type="Texture2D" uid="uid://myjmxmvv5pan" path="res://assets/animals/frogs/unicorn/explosion/UNICORN_Explosion_0001.png" id="2_3hyou"]
+[ext_resource type="Texture2D" uid="uid://dyn3qorghppf4" path="res://assets/animals/frogs/unicorn/explosion/UNICORN_Explosion_0002.png" id="3_r3tn6"]
+[ext_resource type="Texture2D" uid="uid://b6gto2cf0ttgy" path="res://assets/animals/frogs/unicorn/explosion/UNICORN_Explosion_0003.png" id="4_0fu05"]
+[ext_resource type="Texture2D" uid="uid://iy4fffjvau60" path="res://assets/animals/frogs/unicorn/explosion/UNICORN_Explosion_0004.png" id="5_1ncix"]
+[ext_resource type="Texture2D" uid="uid://dm53w72mf6547" path="res://assets/animals/frogs/unicorn/explosion/UNICORN_Explosion_0005.png" id="6_myadj"]
+[ext_resource type="Texture2D" uid="uid://csm0pajoyyjtr" path="res://assets/animals/frogs/unicorn/explosion/UNICORN_Explosion_0006.png" id="7_vq5ek"]
+[ext_resource type="Texture2D" uid="uid://d1io7fr2i34ih" path="res://assets/animals/frogs/unicorn/explosion/UNICORN_Explosion_0007.png" id="8_rk63a"]
+[ext_resource type="Texture2D" uid="uid://dfhjtg4c0d5c0" path="res://assets/animals/frogs/unicorn/explosion/UNICORN_Explosion_0008.png" id="9_l5eky"]
+[ext_resource type="Texture2D" uid="uid://dpyn08dxsfj4f" path="res://assets/animals/frogs/unicorn/explosion/UNICORN_Explosion_0009.png" id="10_0m3yr"]
+[ext_resource type="Texture2D" uid="uid://g4pdtwa7dgp" path="res://assets/animals/frogs/unicorn/explosion/UNICORN_Explosion_0010.png" id="11_on12s"]
+[ext_resource type="Texture2D" uid="uid://cad76jftkkk0m" path="res://assets/animals/frogs/unicorn/explosion/UNICORN_Explosion_0011.png" id="12_ga3i7"]
+[ext_resource type="Texture2D" uid="uid://c3wr3nh1867kj" path="res://assets/animals/frogs/unicorn/explosion/UNICORN_Explosion_0012.png" id="13_qjspq"]
+[ext_resource type="Texture2D" uid="uid://5457cm6r1ppk" path="res://assets/animals/frogs/unicorn/idle/UNICORN_Idle_0000.png" id="14_2fgpg"]
+[ext_resource type="Texture2D" uid="uid://b6l0hu3gjiawf" path="res://assets/animals/frogs/unicorn/idle/UNICORN_Idle_0001.png" id="15_lgjw5"]
+[ext_resource type="Texture2D" uid="uid://cdxf4or8r4v76" path="res://assets/animals/frogs/unicorn/idle/UNICORN_Idle_0002.png" id="16_01t4w"]
+[ext_resource type="Texture2D" uid="uid://dyhl5mmf0rgin" path="res://assets/animals/frogs/unicorn/idle/UNICORN_Idle_0003.png" id="17_jd351"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_rtpwm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_3hyou")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_r3tn6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_0fu05")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_1ncix")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_myadj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_vq5ek")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_rk63a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_l5eky")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_0m3yr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_on12s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_ga3i7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_qjspq")
+}],
+"loop": 0,
+"name": &"explosion",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("14_2fgpg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_lgjw5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_01t4w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_jd351")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 3.0
+}]

@@ -91,9 +91,12 @@ func equip(item: Item) -> void:
 	onhand_sprite.texture = radio_texture if item == Item.RADIO else magnifying_glass_texture
 	equipped_changed.emit(item)
 
+## Frequencies the radio can play; each has a "frequency_N" input action.
+const FREQUENCIES := [0, 1, 2, 3, 4]
+
 ## True while the radio is in hand and the shoot button is held.
 func _is_using_radio() -> bool:
-	return equipped == Item.RADIO and (Input.is_action_pressed("frequency_1") or Input.is_action_pressed("frequency_2") or Input.is_action_pressed("frequency_3") or Input.is_action_pressed("frequency_4"))
+	return equipped == Item.RADIO and FREQUENCIES.any(func(f): return Input.is_action_pressed("frequency_%d" % f))
 
 ## True while the magnifying glass is in hand and the shoot button is held.
 func _is_using_mag_glass() -> bool:
@@ -159,14 +162,10 @@ func _check_cone() -> Array[Node3D]:
 # --- Radio ----------------------------------------------------------------
 
 func _play_frequency() -> void:
-	if Input.is_action_just_pressed("frequency_1"):
-		selectedFrequency = 1
-	if Input.is_action_just_pressed("frequency_2"):
-		selectedFrequency = 2
-	if Input.is_action_just_pressed("frequency_3"):
-		selectedFrequency = 3
-	if Input.is_action_just_pressed("frequency_4"):
-		selectedFrequency = 4
+	# Keys 1-5 play frequencies 0-4.
+	for f in FREQUENCIES:
+		if Input.is_action_just_pressed("frequency_%d" % f):
+			selectedFrequency = f
 
 	# print(selectedFrequency)
 
