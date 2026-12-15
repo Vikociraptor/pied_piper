@@ -20,7 +20,7 @@
 [ext_resource type="Texture2D" uid="uid://1sgwlfpacpvw" path="res://assets/player/MC_Walk_Right/MC_Walk_Right_0001.png" id="17_f8f8n"]
 [ext_resource type="Texture2D" uid="uid://bamj2345ntyjt" path="res://assets/player/MC_Walk_Right/MC_Walk_Right_0002.png" id="18_n8x1k"]
 [ext_resource type="Texture2D" uid="uid://tgjabrmyeuq5" path="res://assets/player/MC_Walk_Right/MC_Walk_Right_0003.png" id="19_xlxlg"]
-[ext_resource type="PackedScene" path="res://Scenes/footsteps.tscn" id="20_steps"]
+[ext_resource type="PackedScene" uid="uid://bjgqugur25jos" path="res://Scenes/footsteps.tscn" id="20_steps"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5wipf"]
 atlas = ExtResource("4_15t83")
@@ -132,7 +132,6 @@ pixel_size = 0.02
 billboard = 1
 shaded = true
 alpha_cut = 1
-texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_85mps")
 animation = &"walk_side"
 frame_progress = 0.366843
@@ -154,4 +153,4 @@ shaded = true
 texture_filter = 0
 texture = ExtResource("3_pll4t")
 
-[node name="Footsteps" parent="." instance=ExtResource("20_steps")]
+[node name="Footsteps" parent="." unique_id=866504801 instance=ExtResource("20_steps")]

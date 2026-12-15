@@ -18,7 +18,6 @@ transform = Transform3D(0.02, 0, 0, 0, 0.02, 0, 0, 0, 0.02, 0, 0.13964233, 0)
 billboard = 1
 shaded = true
 alpha_cut = 1
-texture_filter = 0
 sprite_frames = ExtResource("3_ur4fd")
 animation = &"idle"
 frame = 1
