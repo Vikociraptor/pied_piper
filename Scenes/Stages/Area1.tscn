@@ -20,7 +20,6 @@
 [ext_resource type="Texture2D" uid="uid://ddkl52r2u15cr" path="res://assets/environment/tree_exit/tree_exit_2.png" id="14_oprdu"]
 [ext_resource type="Texture2D" uid="uid://d2wq4a26u54j2" path="res://assets/environment/tree1/tree1_3.png" id="15_1fxbi"]
 [ext_resource type="PackedScene" uid="uid://0vo84uhc2veq" path="res://Scenes/Animals/deer_3d.tscn" id="16_lu45k"]
-[ext_resource type="PackedScene" uid="uid://twh2a7txtbdw" path="res://Scenes/Animals/otter_3d.tscn" id="17_juyyi"]
 [ext_resource type="PackedScene" uid="uid://1lbaq2tt1bpn" path="res://Scenes/Animals/frog.tscn" id="19_xymv8"]
 [ext_resource type="Script" uid="uid://qy8y41ne4heh" path="res://Scripts/follow_camera.gd" id="20_followcam"]
 [ext_resource type="PackedScene" uid="uid://chgrkuwpkhkbf" path="res://Scenes/hud.tscn" id="22_ckngx"]
@@ -457,8 +456,22 @@ limit_bottom = 3.6
 [node name="Frog" parent="Animals" unique_id=549333791 instance=ExtResource("19_xymv8")]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -2.359623, 0.16821289, -1.7165205)
 
+[node name="Deer" parent="Animals" unique_id=2131251483 instance=ExtResource("16_lu45k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.786698, 0.17603058, -0.4534912)
+forward_direction = 2
+move_amount = 0.5
+lerp_speed = 2.0
+
 [node name="Deer2" parent="Animals" unique_id=1535802075 instance=ExtResource("16_lu45k")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.866, 0, -0.6435449)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.207759, 0, -0.6948423)
+move_amount = 0.5
+lerp_speed = 5.0
+
+[node name="Deer3" parent="Animals" unique_id=294218848 instance=ExtResource("16_lu45k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5866289, 0.17795265, -1.7679443)
+forward_direction = 1
+move_amount = 0.5
+lerp_speed = 2.0
 
 [node name="MinimapViewport" type="SubViewport" parent="." unique_id=102035662]
 size = Vector2i(256, 245)
@@ -498,12 +511,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.013353348, 0, -0.13623047)
 
 [node name="Spawn" parent="Doors/Door_T" index="1" unique_id=1211171277]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06555748, 0, 0.7)
-
-[node name="Deer" parent="." unique_id=2131251483 instance=ExtResource("16_lu45k")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5547482, 0, -2.251)
-
-[node name="Otter" parent="." unique_id=2037086157 instance=ExtResource("17_juyyi")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.358, 0, -0.273)
 
 [editable path="Ground/GroundViewport/Area1Ground"]
 [editable path="Doors/Door_R"]

@@ -17,8 +17,11 @@ func _enter_tree() -> void:
 func _ready() -> void:
 	if journal_entry and journal_entry.sprite_frames:
 		sprite.sprite_frames = journal_entry.sprite_frames
-	sprite.play("idle")
-	sprite.frame = randi() % sprite.sprite_frames.get_frame_count("idle")
+	if sprite.sprite_frames.has_animation("idle"):
+		sprite.play("idle")
+	else:
+		sprite.play(sprite.animation)
+	sprite.frame = randi() % sprite.sprite_frames.get_frame_count(sprite.animation)
 	sprite.speed_scale = randf_range(0.8, 1.2)
 
 	_outline = ShaderMaterial.new()

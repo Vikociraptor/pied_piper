@@ -1,39 +1,106 @@
 [gd_scene format=3 uid="uid://0vo84uhc2veq"]
 
-[ext_resource type="Texture2D" uid="uid://cmiqlkwgpm6jp" path="res://assets/temp/Animals/Sheep/Sheep.png" id="1_sheep"]
 [ext_resource type="Script" uid="uid://diu0m1p3oqcag" path="res://Scripts/deer.gd" id="2_deer"]
+[ext_resource type="Texture2D" uid="uid://cnkc4bbkqif3j" path="res://assets/animals/deer/DEER_Idle_Down/DEER_Idle_Down_0000.png" id="3_0op8k"]
 [ext_resource type="Resource" uid="uid://5nl7prugo8s1" path="res://journal/entries/deer.tres" id="3_entry"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_idle0"]
-atlas = ExtResource("1_sheep")
-region = Rect2(0, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_idle1"]
-atlas = ExtResource("1_sheep")
-region = Rect2(32, 0, 32, 32)
+[ext_resource type="Texture2D" uid="uid://cxkowgk6m5om3" path="res://assets/animals/deer/DEER_Idle_Down/DEER_Idle_Down_0001.png" id="4_g36ug"]
+[ext_resource type="Texture2D" uid="uid://dkjgb6vayeco0" path="res://assets/animals/deer/DEER_Idle_Side/DEER_Idle_Side_0000.png" id="5_ltbm5"]
+[ext_resource type="Texture2D" uid="uid://cdakvb68f620y" path="res://assets/animals/deer/DEER_Idle_Side/DEER_Idle_Side_0001.png" id="6_3vtdq"]
+[ext_resource type="Texture2D" uid="uid://cht4ya1cu3sk1" path="res://assets/animals/deer/DEER_Idle_Up/DEER_Idle_Up_0000.png" id="7_jp0q0"]
+[ext_resource type="Texture2D" uid="uid://dtyfk3mbn32uq" path="res://assets/animals/deer/DEER_Idle_Up/DEER_Idle_Up_0001.png" id="8_shgsu"]
+[ext_resource type="Texture2D" uid="uid://cqy5dfdnxyp4v" path="res://assets/animals/deer/DEER_Walk_Down/DEER_Walk_Down_0000.png" id="9_wjwnx"]
+[ext_resource type="Texture2D" uid="uid://k6o8a2i7porx" path="res://assets/animals/deer/DEER_Walk_Down/DEER_Walk_Down_0001.png" id="10_qmrph"]
+[ext_resource type="Texture2D" uid="uid://bo5dlkt5gapll" path="res://assets/animals/deer/DEER_Walk_Side/DEER_Walk_Side_0000.png" id="11_tngsp"]
+[ext_resource type="Texture2D" uid="uid://4x02476xysig" path="res://assets/animals/deer/DEER_Walk_Side/DEER_Walk_Side_0001.png" id="12_vw2yl"]
+[ext_resource type="Texture2D" uid="uid://crs7b0jojl50h" path="res://assets/animals/deer/DEER_Walk_Side/DEER_Walk_Side_0002.png" id="13_xkw6b"]
+[ext_resource type="Texture2D" uid="uid://bd4a5204vsp48" path="res://assets/animals/deer/DEER_Walk_Side/DEER_Walk_Side_0003.png" id="14_qdsxx"]
+[ext_resource type="Texture2D" uid="uid://bgfmbrnv0p1hq" path="res://assets/animals/deer/DEER_Walk_Up/DEER_Walk_Up_0000.png" id="15_g7hj5"]
+[ext_resource type="Texture2D" uid="uid://cyo4nuce68q28" path="res://assets/animals/deer/DEER_Walk_Up/DEER_Walk_Up_0001.png" id="16_2ax62"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_deer"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_idle0")
+"texture": ExtResource("3_0op8k")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_idle1")
+"texture": ExtResource("4_g36ug")
 }],
 "loop": 1,
-"name": &"idle",
+"name": &"idle_down",
 "speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_ltbm5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_3vtdq")
+}],
+"loop": 1,
+"name": &"idle_side",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_jp0q0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_shgsu")
+}],
+"loop": 1,
+"name": &"idle_up",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_wjwnx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_qmrph")
+}],
+"loop": 1,
+"name": &"walk_down",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_tngsp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_vw2yl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_xkw6b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_qdsxx")
+}],
+"loop": 1,
+"name": &"walk_side",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("15_g7hj5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_2ax62")
+}],
+"loop": 1,
+"name": &"walk_up",
+"speed": 4.0
 }]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_0d1bw"]
-size = Vector3(0.46722412, 0.36450195, 0.4492798)
+size = Vector3(0.3, 0.84065247, 0.8)
 
 [node name="Deer" type="CharacterBody3D" unique_id=2131251483]
 script = ExtResource("2_deer")
 journal_entry = ExtResource("3_entry")
 
 [node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=1218818731]
+transform = Transform3D(0.015, 0, 0, 0, 0.015, 0, 0, 0, 0.015, 0, 0.24396941, 0)
 offset = Vector2(0, 6)
 modulate = Color(0.78, 0.55, 0.35, 1)
 pixel_size = 0.02
@@ -42,8 +109,8 @@ shaded = true
 alpha_cut = 1
 texture_filter = 0
 sprite_frames = SubResource("SpriteFrames_deer")
-animation = &"idle"
+animation = &"walk_up"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1328607270]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.027679443, 0.144458, 0.024505615)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23893279, 0)
 shape = SubResource("BoxShape3D_0d1bw")
