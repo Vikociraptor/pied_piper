@@ -297,7 +297,7 @@ transform = Transform3D(1, 0, 0, 0, 0.9880532, 0.15411307, 0, -0.15411307, 0.988
 journal_entry = ExtResource("23_7a7f5")
 
 [node name="Frog2" parent="Animals" unique_id=549333791 instance=ExtResource("20_t8v75")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.146, 0, -0.5318584)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2505981, 0, -0.536375)
 
 [node name="Rock1" parent="." unique_id=557815631 instance=ExtResource("24_2amli")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7527561, 0, -0.15063477)
