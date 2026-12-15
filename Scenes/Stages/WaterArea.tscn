@@ -16,7 +16,6 @@
 [ext_resource type="Resource" uid="uid://2tq4pfu0cocg" path="res://Scenes/Items/Metals/caesium.tres" id="14_res"]
 [ext_resource type="PackedScene" uid="uid://b4gqawrpmgwf5" path="res://Scenes/player_3d.tscn" id="15_res"]
 [ext_resource type="Script" uid="uid://qy8y41ne4heh" path="res://Scripts/follow_camera.gd" id="16_res"]
-[ext_resource type="Script" uid="uid://po8e11euy8gr" path="res://Scripts/minimap_cam.gd" id="17_res"]
 [ext_resource type="PackedScene" uid="uid://chgrkuwpkhkbf" path="res://Scenes/hud.tscn" id="18_res"]
 [ext_resource type="PackedScene" uid="uid://wf17m8ytb8sp" path="res://Scenes/journal.tscn" id="19_res"]
 
@@ -1369,16 +1368,6 @@ limit_left = -4.0
 limit_right = 4.0
 limit_top = -13.0
 limit_bottom = 18.0
-
-[node name="MinimapViewport" type="SubViewport" parent="."]
-size = Vector2i(256, 245)
-
-[node name="MinimapCam" type="Camera3D" parent="MinimapViewport"]
-transform = Transform3D(1, 0, 0, 0, 0.25881907, 0.9659258, 0, -0.9659258, 0.25881907, 0, 20, 0)
-projection = 1
-current = true
-size = 6.0
-script = ExtResource("17_res")
 
 [node name="HUD" parent="." node_paths=PackedStringArray("player") instance=ExtResource("18_res")]
 player = NodePath("../Player")

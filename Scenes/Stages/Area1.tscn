@@ -16,7 +16,6 @@
 [ext_resource type="Texture2D" uid="uid://dnabmoyqxa53o" path="res://assets/environment/rock2/rock2_2.png" id="10_ia3vg"]
 [ext_resource type="Texture2D" uid="uid://otcjyq670nm4" path="res://assets/environment/rock1/rock1_2.png" id="11_ia3vg"]
 [ext_resource type="PackedScene" uid="uid://c0xjd7p561tg0" path="res://Scenes/Backdrop/tree4_backdrop.tscn" id="13_21e4e"]
-[ext_resource type="Script" uid="uid://po8e11euy8gr" path="res://Scripts/minimap_cam.gd" id="13_a5nbn"]
 [ext_resource type="Texture2D" uid="uid://ddkl52r2u15cr" path="res://assets/environment/tree_exit/tree_exit_2.png" id="14_oprdu"]
 [ext_resource type="Texture2D" uid="uid://d2wq4a26u54j2" path="res://assets/environment/tree1/tree1_3.png" id="15_1fxbi"]
 [ext_resource type="PackedScene" uid="uid://0vo84uhc2veq" path="res://Scenes/Animals/deer_3d.tscn" id="16_lu45k"]
@@ -523,16 +522,6 @@ forward_direction = 1
 [node name="Deer5" parent="Animals" unique_id=60325806 instance=ExtResource("16_lu45k")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.73010826, 0.17783058, 0.18640137)
 forward_direction = 3
-
-[node name="MinimapViewport" type="SubViewport" parent="." unique_id=102035662]
-size = Vector2i(256, 245)
-
-[node name="MinimapCam" type="Camera3D" parent="MinimapViewport" unique_id=607116172]
-transform = Transform3D(1, 0, 0, 0, 0.25881907, 0.9659258, 0, -0.9659258, 0.25881907, 0, 20, 0)
-projection = 1
-current = true
-size = 6.0
-script = ExtResource("13_a5nbn")
 
 [node name="HUD" parent="." unique_id=1429439751 instance=ExtResource("22_ckngx")]
 

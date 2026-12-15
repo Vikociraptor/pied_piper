@@ -17,7 +17,6 @@
 [ext_resource type="PackedScene" uid="uid://c0xjd7p561tg0" path="res://Scenes/Backdrop/tree4_backdrop.tscn" id="13_0d1bw"]
 [ext_resource type="PackedScene" uid="uid://b4gqawrpmgwf5" path="res://Scenes/player_3d.tscn" id="13_ngj4n"]
 [ext_resource type="Texture2D" uid="uid://ddkl52r2u15cr" path="res://assets/environment/tree_exit/tree_exit_2.png" id="14_2seov"]
-[ext_resource type="Script" uid="uid://po8e11euy8gr" path="res://Scripts/minimap_cam.gd" id="14_6h01f"]
 [ext_resource type="PackedScene" uid="uid://1lbaq2tt1bpn" path="res://Scenes/Animals/frog.tscn" id="14_625nr"]
 [ext_resource type="Texture2D" uid="uid://d2wq4a26u54j2" path="res://assets/environment/tree1/tree1_3.png" id="15_5vujy"]
 [ext_resource type="PackedScene" uid="uid://chgrkuwpkhkbf" path="res://Scenes/hud.tscn" id="19_ogwgt"]
@@ -445,16 +444,6 @@ limit_bottom = 3.6
 
 [node name="Frog" parent="Animals" unique_id=549333791 instance=ExtResource("14_625nr")]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 1.316, 0, -2.608)
-
-[node name="MinimapViewport" type="SubViewport" parent="." unique_id=102035662]
-size = Vector2i(256, 245)
-
-[node name="MinimapCam" type="Camera3D" parent="MinimapViewport" unique_id=607116172]
-transform = Transform3D(1, 0, 0, 0, 0.25881907, 0.9659258, 0, -0.9659258, 0.25881907, 0, 20, 0)
-projection = 1
-current = true
-size = 6.0
-script = ExtResource("14_6h01f")
 
 [node name="HUD" parent="." unique_id=1429439751 instance=ExtResource("19_ogwgt")]
 
