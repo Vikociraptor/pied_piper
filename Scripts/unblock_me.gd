@@ -13,11 +13,15 @@ const gridSize = 0.5
 # "." is an empty cell. A capital letter is a deer's head and the same lowercase letter its body.
 # "*" is a tree.
 @export var layout: PackedStringArray = [
-	"Aa..b",
-	"*...B",
-	".**..",
-	"C..Dd",
-	"c.*..",
+	".......",
+	"....Aa.",
+	"....bBc",
+	".....DC",
+	".....d.",
+	"....E..",
+	"....e..",
+	".......",
+	"......."
 ]
 
 var grid = [] # characters, read as grid[y][x]
@@ -25,6 +29,8 @@ var grid = [] # characters, read as grid[y][x]
 var blocks = {} # each block's cells, keyed by its character
 
 var blockNodes = {} # each block's node, keyed by its character
+
+var pendingSteps = {} # radio steps asked for this frame: +1 forwards, -1 backwards, keyed by character
 
 func _ready() -> void:
 	# Read the strings into the grid, collecting the cells of each block.
@@ -63,18 +69,10 @@ func _ready() -> void:
 		deerNode.forward_direction = [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT].find(head - body)
 		deerNode.move_amount = gridSize
 		deerNode.position = Vector3(center.x, 0, center.y)
-		deerNode.get_node("AnimatedSprite3D").visible = false
-
-		var footprint = Vector2((head - body).abs() + Vector2i.ONE) * gridSize * 0.9
-		var rect = MeshInstance3D.new()
-		rect.mesh = BoxMesh.new()
-		rect.mesh.size = Vector3(footprint.x, 0.2, footprint.y)
-		rect.mesh.material = StandardMaterial3D.new()
-		rect.mesh.material.albedo_color = Color(0.78, 0.55, 0.35)
-		rect.position.y = 0.1
-		deerNode.add_child(rect)
+		# The grid, not the deer's own checks, decides where it can step.
+		deerNode.grid = self
+		deerNode.grid_id = c
 		add_child(deerNode)
-		deerNode.set_physics_process(false)
 		blockNodes[c] = deerNode
 
 	# Inside a minigame window there's no camera, the window positions the grid instead.
@@ -118,7 +116,41 @@ func move(c: String, targetCell: Vector2i) -> void:
 	set_grid_cell(cells[0], c.to_upper())
 
 	var center = Vector2(cells[0] + cells[-1]) / 2.0 * gridSize
-	blockNodes[c].position = Vector3(center.x, 0, center.y)
+	blockNodes[c].slide_to(to_global(Vector3(center.x, 0, center.y)))
 
 func set_grid_cell(cell: Vector2i, value: String) -> void:
 	grid[cell.y][cell.x] = value
+
+func is_free(cell: Vector2i) -> bool:
+	return cell.y >= 0 and cell.y < grid.size() and cell.x >= 0 and cell.x < grid[cell.y].size() \
+		and grid[cell.y][cell.x] == "."
+
+# Called by a deer when the radio hits it. Every deer hit in the same frame is
+# moved together once the frame's requests are in, see resolve_steps().
+func request_step(c: String, dir: int) -> void:
+	if pendingSteps.is_empty():
+		resolve_steps.call_deferred()
+	pendingSteps[c] = dir
+
+# Moves every deer that can step one cell. Keeps going round until nothing else
+# can move, so a deer can follow straight into the cell another just left.
+func resolve_steps() -> void:
+	var moved = true
+	while moved:
+		moved = false
+		for c in pendingSteps.keys():
+			if try_step(c, pendingSteps[c]):
+				pendingSteps.erase(c)
+				moved = true
+	pendingSteps.clear()
+
+# Steps deer c one cell forwards (dir 1) or backwards (dir -1) if that cell is free.
+func try_step(c: String, dir: int) -> bool:
+	var cells = blocks[c]
+	var forward = cells[0] - cells[-1] # from the body to the head
+	var lead = cells[0] if dir > 0 else cells[-1]
+	var target = lead + forward * dir
+	if not is_free(target):
+		return false
+	move(c, target)
+	return true

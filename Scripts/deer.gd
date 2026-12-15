@@ -18,6 +18,12 @@ var _last_hit_frame := -2
 ## Where the deer is heading on the ground. Only x and z are used.
 var _target_position: Vector3
 
+## Set when the deer is part of an unblock_me puzzle. The grid then decides
+## where it can step instead of the deer's own blocked check.
+var grid: GridManager
+## This deer's letter in the puzzle layout.
+var grid_id := ""
+
 func _ready() -> void:
 	super()
 	_target_position = global_position
@@ -41,6 +47,14 @@ func _play_frequency_action(freq: float) -> void:
 	if not new_hit:
 		return
 
+	if grid:
+		match freq:
+			1.0:
+				grid.request_step(grid_id, 1)
+			2.0:
+				grid.request_step(grid_id, -1)
+		return
+
 	var step := Vector3.ZERO
 	match freq:
 		1.0:
@@ -59,6 +73,11 @@ func _physics_process(delta: float) -> void:
 	# Walk while still sliding towards the target, idle once there.
 	var to_target := Vector2(_target_position.x - global_position.x, _target_position.z - global_position.z)
 	_face(forward_direction, to_target.length() > ARRIVED_DISTANCE)
+
+## Slide to a point on the ground, used by the puzzle grid.
+func slide_to(point: Vector3) -> void:
+	_target_position.x = point.x
+	_target_position.z = point.z
 
 func _is_blocked(step: Vector3) -> bool:
 	# Check from where the deer is heading, so steps taken mid-slide chain correctly.

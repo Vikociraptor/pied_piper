@@ -1,23 +1,33 @@
 [gd_scene format=3 uid="uid://c6ccpcfccuuly"]
 
+[ext_resource type="Script" uid="uid://bwonakqrl0sdg" path="res://Scenes/Stages/areas.gd" id="1_2yve7"]
 [ext_resource type="PackedScene" uid="uid://ciliceu8dlr74" path="res://Scenes/Backdrop/tree2_backdrop.tscn" id="1_res"]
+[ext_resource type="Texture2D" uid="uid://cujvdada6ao43" path="res://assets/environment/tree2/tree2_3.png" id="2_h68ug"]
 [ext_resource type="PackedScene" uid="uid://cv2jx02wpgj84" path="res://Scenes/Backdrop/tree1_backdrop.tscn" id="2_res"]
 [ext_resource type="PackedScene" uid="uid://goidfr6yc78w" path="res://Scenes/Backdrop/tree3_backdrop.tscn" id="3_res"]
+[ext_resource type="Texture2D" uid="uid://d2wq4a26u54j2" path="res://assets/environment/tree1/tree1_3.png" id="4_2yve7"]
 [ext_resource type="PackedScene" uid="uid://cnsp0a860hovn" path="res://Scenes/Backdrop/rock1_backdrop.tscn" id="4_res"]
 [ext_resource type="PackedScene" uid="uid://duqk0288cdcra" path="res://Scenes/Backdrop/rock2_backdrop.tscn" id="5_res"]
 [ext_resource type="PackedScene" uid="uid://c0xjd7p561tg0" path="res://Scenes/Backdrop/tree4_backdrop.tscn" id="6_res"]
+[ext_resource type="Texture2D" uid="uid://51y8y1qcvs3e" path="res://assets/environment/tree3/tree3_2.png" id="6_wle10"]
 [ext_resource type="PackedScene" uid="uid://b82muhrv6xalg" path="res://Scenes/Ground/WaterAreaGround.tscn" id="7_res"]
 [ext_resource type="Script" uid="uid://cvl2jagih1yso" path="res://Scripts/otter_spawner.gd" id="8_res"]
+[ext_resource type="Texture2D" uid="uid://otcjyq670nm4" path="res://assets/environment/rock1/rock1_2.png" id="8_sqv0w"]
+[ext_resource type="Texture2D" uid="uid://csmp7cdol8mfc" path="res://assets/environment/tree2/tree2_2.png" id="9_ebsyr"]
 [ext_resource type="Script" uid="uid://ds3kvlbc72cdc" path="res://Scripts/otter_sink.gd" id="9_res"]
 [ext_resource type="PackedScene" uid="uid://hbdikj6c81mw" path="res://Scenes/Environment/river_rock_3d.tscn" id="10_res"]
+[ext_resource type="Texture2D" uid="uid://dnabmoyqxa53o" path="res://assets/environment/rock2/rock2_2.png" id="11_2y27v"]
 [ext_resource type="PackedScene" uid="uid://b48iutvjqsygl" path="res://Scenes/Items/metal_pickup.tscn" id="11_res"]
 [ext_resource type="Resource" uid="uid://27a0xmusfqhq" path="res://Scenes/Items/Metals/selenium.tres" id="12_res"]
+[ext_resource type="Texture2D" uid="uid://2o0dy31gbedp" path="res://assets/environment/tree1/tree1_4.png" id="12_t8f54"]
+[ext_resource type="Texture2D" uid="uid://baok02argisl4" path="res://assets/environment/tree1/tree1_2.png" id="13_matpk"]
 [ext_resource type="Resource" uid="uid://bq2fx6tfrqd2a" path="res://Scenes/Items/Metals/copper.tres" id="13_res"]
 [ext_resource type="Resource" uid="uid://2tq4pfu0cocg" path="res://Scenes/Items/Metals/caesium.tres" id="14_res"]
 [ext_resource type="PackedScene" uid="uid://b4gqawrpmgwf5" path="res://Scenes/player_3d.tscn" id="15_res"]
 [ext_resource type="Script" uid="uid://qy8y41ne4heh" path="res://Scripts/follow_camera.gd" id="16_res"]
 [ext_resource type="PackedScene" uid="uid://chgrkuwpkhkbf" path="res://Scenes/hud.tscn" id="18_res"]
 [ext_resource type="PackedScene" uid="uid://wf17m8ytb8sp" path="res://Scenes/journal.tscn" id="19_res"]
+[ext_resource type="PackedScene" uid="uid://skmcqo6tr6rc" path="res://Scenes/Stages/door.tscn" id="27_mhr4o"]
 
 [sub_resource type="ViewportTexture" id="sub_1"]
 viewport_path = NodePath("Ground/GroundViewport")
@@ -154,7 +164,6 @@ size = Vector3(5, 1, 1)
 size = Vector3(3, 1, 1)
 
 [sub_resource type="BoxShape3D" id="sub_44"]
-size = Vector3(1, 1, 1)
 
 [sub_resource type="BoxShape3D" id="sub_45"]
 size = Vector3(7, 1, 1)
@@ -196,7 +205,6 @@ size = Vector3(10, 1, 3)
 size = Vector3(10, 1, 3)
 
 [sub_resource type="BoxShape3D" id="sub_58"]
-size = Vector3(1, 1, 1)
 
 [sub_resource type="BoxShape3D" id="sub_59"]
 size = Vector3(1, 1, 2)
@@ -268,1099 +276,1258 @@ size = Vector3(1.2, 1, 1)
 [sub_resource type="BoxShape3D" id="sub_81"]
 size = Vector3(1.2, 1, 1)
 
-[node name="WaterArea" type="Node3D"]
+[node name="WaterArea" type="Node3D" unique_id=915297616]
+script = ExtResource("1_2yve7")
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1322451027]
 transform = Transform3D(1, 0, 0, 0, 0.70132214, 0.7128445, 0, -0.7128445, 0.70132214, 2.984829, 11.053999, 14.704748)
 light_color = Color(0.94509804, 0.93333334, 0.7529412, 1)
 
-[node name="Backdrop" type="Node3D" parent="."]
+[node name="Backdrop" type="Node3D" parent="." unique_id=862728834]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4, 0)
 
-[node name="Foreground" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 0)
-
-[node name="Tree21" parent="Backdrop" instance=ExtResource("1_res")]
+[node name="Tree21" parent="Backdrop" unique_id=671382957 instance=ExtResource("1_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.529, 0, -16.464)
+offset = Vector2(10, 444)
+flip_h = true
+pixel_size = 0.0030585586
+texture = ExtResource("2_h68ug")
 variant = 2
 height = 2.716
 mirrored = true
 
-[node name="Tree11" parent="Backdrop" instance=ExtResource("2_res")]
+[node name="Tree11" parent="Backdrop" unique_id=559310715 instance=ExtResource("2_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.318, 0, -16.515)
+offset = Vector2(-63, 444)
+flip_h = true
+pixel_size = 0.002777027
+texture = ExtResource("4_2yve7")
 variant = 2
 height = 2.466
 mirrored = true
+keep_on_ground = true
 
-[node name="Tree22" parent="Backdrop" instance=ExtResource("1_res")]
+[node name="Tree22" parent="Backdrop" unique_id=1094624468 instance=ExtResource("1_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.581, 0, -16.443)
+pixel_size = 0.0032184685
+texture = ExtResource("2_h68ug")
 variant = 2
 height = 2.858
-mirrored = false
 
-[node name="Tree31" parent="Backdrop" instance=ExtResource("3_res")]
+[node name="Tree31" parent="Backdrop" unique_id=1766532895 instance=ExtResource("3_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.238, 0, -16.779)
+offset = Vector2(-7, 444)
+flip_h = true
+pixel_size = 0.0027263514
+texture = ExtResource("6_wle10")
 variant = 1
 height = 2.421
 mirrored = true
 
-[node name="Rock11" parent="Backdrop" instance=ExtResource("4_res")]
+[node name="Rock11" parent="Backdrop" unique_id=2000515198 instance=ExtResource("4_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.66, 0, -15.624)
+offset = Vector2(4.5, 180)
+flip_h = true
+pixel_size = 0.0032861112
+texture = ExtResource("8_sqv0w")
 variant = 1
 height = 1.183
 mirrored = true
 
-[node name="Rock12" parent="Backdrop" instance=ExtResource("4_res")]
+[node name="Rock12" parent="Backdrop" unique_id=153497201 instance=ExtResource("4_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.655, 0, -15.492)
+offset = Vector2(4.5, 180)
+flip_h = true
+pixel_size = 0.0032222222
+texture = ExtResource("8_sqv0w")
 variant = 1
 height = 1.16
 mirrored = true
 
-[node name="Tree23" parent="Backdrop" instance=ExtResource("1_res")]
+[node name="Tree23" parent="Backdrop" unique_id=1545534304 instance=ExtResource("1_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, 0, -15.674)
+offset = Vector2(10, 444)
+flip_h = true
+pixel_size = 0.0029988738
+texture = ExtResource("2_h68ug")
 variant = 2
 height = 2.663
 mirrored = true
 
-[node name="Tree24" parent="Backdrop" instance=ExtResource("1_res")]
+[node name="Tree24" parent="Backdrop" unique_id=2141970851 instance=ExtResource("1_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.756, 0, -14.422)
+offset = Vector2(10, 444)
+flip_h = true
+pixel_size = 0.0029684685
+texture = ExtResource("9_ebsyr")
 variant = 1
 height = 2.636
 mirrored = true
 
-[node name="Rock21" parent="Backdrop" instance=ExtResource("5_res")]
+[node name="Rock21" parent="Backdrop" unique_id=1121789646 instance=ExtResource("5_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.314, 0, -13.361)
+pixel_size = 0.0017685811
+texture = ExtResource("11_2y27v")
 variant = 1
 height = 1.047
-mirrored = false
 
-[node name="Tree12" parent="Backdrop" instance=ExtResource("2_res")]
+[node name="Tree12" parent="Backdrop" unique_id=621171023 instance=ExtResource("2_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.215, 0, -12.444)
+pixel_size = 0.0028682433
+texture = ExtResource("12_t8f54")
 variant = 3
 height = 2.547
-mirrored = false
+keep_on_ground = true
 
-[node name="Rock13" parent="Backdrop" instance=ExtResource("4_res")]
+[node name="Rock13" parent="Backdrop" unique_id=1665572985 instance=ExtResource("4_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.561, 0, -12.454)
+offset = Vector2(4.5, 180)
+flip_h = true
+pixel_size = 0.0030138888
+texture = ExtResource("8_sqv0w")
 variant = 1
 height = 1.085
 mirrored = true
 
-[node name="Rock22" parent="Backdrop" instance=ExtResource("5_res")]
+[node name="Rock22" parent="Backdrop" unique_id=1073644144 instance=ExtResource("5_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.675, 0, -10.418)
+offset = Vector2(-21, 296)
+flip_h = true
+pixel_size = 0.0019408783
+texture = ExtResource("11_2y27v")
 variant = 1
 height = 1.149
 mirrored = true
 
-[node name="Rock23" parent="Backdrop" instance=ExtResource("5_res")]
+[node name="Rock23" parent="Backdrop" unique_id=1490832937 instance=ExtResource("5_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.552, 0, -10.301)
-variant = 0
+offset = Vector2(-21, 296)
+flip_h = true
+pixel_size = 0.0018125
 height = 1.073
 mirrored = true
 
-[node name="Tree25" parent="Backdrop" instance=ExtResource("1_res")]
+[node name="Tree25" parent="Backdrop" unique_id=797274440 instance=ExtResource("1_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.423, 0, -8.468)
+offset = Vector2(10, 444)
+flip_h = true
+pixel_size = 0.0033986487
+texture = ExtResource("2_h68ug")
 variant = 2
 height = 3.018
 mirrored = true
 
-[node name="Tree26" parent="Backdrop" instance=ExtResource("1_res")]
+[node name="Tree26" parent="Backdrop" unique_id=263794160 instance=ExtResource("1_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.228, 0, -8.735)
+offset = Vector2(10, 444)
+flip_h = true
+pixel_size = 0.0028907657
+texture = ExtResource("2_h68ug")
 variant = 2
 height = 2.567
 mirrored = true
 
-[node name="Rock21" parent="Foreground" instance=ExtResource("5_res")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.242, 0, -6.214)
-variant = 0
-height = 0.968
-mirrored = true
-
-[node name="Rock22" parent="Foreground" instance=ExtResource("5_res")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.75, 0, -6.678)
-variant = 0
-height = 0.923
-mirrored = true
-
-[node name="Tree31" parent="Foreground" instance=ExtResource("3_res")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.417, 0, -5.265)
-variant = 0
-height = 2.34
-mirrored = false
-
-[node name="Rock11" parent="Foreground" instance=ExtResource("4_res")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.586, 0, -4.613)
-variant = 1
-height = 0.945
-mirrored = true
-
-[node name="Tree21" parent="Foreground" instance=ExtResource("1_res")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.378, 0, -3.324)
-variant = 1
-height = 1.951
-mirrored = false
-
-[node name="Tree32" parent="Backdrop" instance=ExtResource("3_res")]
+[node name="Tree32" parent="Backdrop" unique_id=7912048 instance=ExtResource("3_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.674, 0, -3.282)
+pixel_size = 0.0032252253
+texture = ExtResource("6_wle10")
 variant = 1
 height = 2.864
-mirrored = false
 
-[node name="Tree33" parent="Backdrop" instance=ExtResource("3_res")]
+[node name="Tree33" parent="Backdrop" unique_id=2085648509 instance=ExtResource("3_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.416, 0, -2.204)
+offset = Vector2(-7, 444)
+flip_h = true
+pixel_size = 0.002962838
+texture = ExtResource("6_wle10")
 variant = 1
 height = 2.631
 mirrored = true
 
-[node name="Tree27" parent="Backdrop" instance=ExtResource("1_res")]
+[node name="Tree27" parent="Backdrop" unique_id=1056693386 instance=ExtResource("1_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.498, 0, -2.431)
+offset = Vector2(10, 444)
+flip_h = true
+pixel_size = 0.0034087838
+texture = ExtResource("9_ebsyr")
 variant = 1
 height = 3.027
 mirrored = true
 
-[node name="Tree22" parent="Foreground" instance=ExtResource("1_res")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.404, 0, -0.535)
-variant = 1
-height = 2.143
-mirrored = true
-
-[node name="Tree34" parent="Backdrop" instance=ExtResource("3_res")]
+[node name="Tree34" parent="Backdrop" unique_id=329363451 instance=ExtResource("3_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.251, 0, -0.272)
-variant = 0
+offset = Vector2(-7, 444)
+flip_h = true
+pixel_size = 0.003429054
 height = 3.045
 mirrored = true
 
-[node name="Tree35" parent="Backdrop" instance=ExtResource("3_res")]
+[node name="Tree35" parent="Backdrop" unique_id=1178819982 instance=ExtResource("3_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.498, 0, -0.298)
+pixel_size = 0.0027533784
+texture = ExtResource("6_wle10")
 variant = 1
 height = 2.445
-mirrored = false
 
-[node name="Tree32" parent="Foreground" instance=ExtResource("3_res")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.755, 0, -0.301)
-variant = 1
-height = 2.196
-mirrored = false
-
-[node name="Tree28" parent="Backdrop" instance=ExtResource("1_res")]
+[node name="Tree28" parent="Backdrop" unique_id=1860115245 instance=ExtResource("1_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.633, 0, 1.565)
+pixel_size = 0.003152027
+texture = ExtResource("9_ebsyr")
 variant = 1
 height = 2.799
-mirrored = false
 
-[node name="Tree29" parent="Backdrop" instance=ExtResource("1_res")]
+[node name="Tree29" parent="Backdrop" unique_id=245305541 instance=ExtResource("1_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.557, 0, 1.314)
-variant = 0
+pixel_size = 0.0028896397
 height = 2.566
-mirrored = false
 
-[node name="Rock24" parent="Backdrop" instance=ExtResource("5_res")]
+[node name="Rock24" parent="Backdrop" unique_id=1391438809 instance=ExtResource("5_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.79, 0, 1.269)
-variant = 0
+offset = Vector2(-21, 296)
+flip_h = true
+pixel_size = 0.0023361486
 height = 1.383
 mirrored = true
 
-[node name="Tree210" parent="Backdrop" instance=ExtResource("1_res")]
+[node name="Tree210" parent="Backdrop" unique_id=618120705 instance=ExtResource("1_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.371, 0, 2.307)
+pixel_size = 0.0031283784
+texture = ExtResource("2_h68ug")
 variant = 2
 height = 2.778
-mirrored = false
 
-[node name="Tree11" parent="Foreground" instance=ExtResource("2_res")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.736, 0, 2.433)
-variant = 0
-height = 2.275
-mirrored = true
-
-[node name="Tree36" parent="Backdrop" instance=ExtResource("3_res")]
+[node name="Tree36" parent="Backdrop" unique_id=895227835 instance=ExtResource("3_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.678, 0, 3.767)
-variant = 0
+pixel_size = 0.0034774775
 height = 3.088
-mirrored = false
 
-[node name="Tree33" parent="Foreground" instance=ExtResource("3_res")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.26, 0, 4.788)
-variant = 1
-height = 2.486
-mirrored = true
-
-[node name="Tree12" parent="Foreground" instance=ExtResource("2_res")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.635, 0, 5.752)
-variant = 0
-height = 2.157
-mirrored = true
-
-[node name="Tree37" parent="Backdrop" instance=ExtResource("3_res")]
+[node name="Tree37" parent="Backdrop" unique_id=1270843458 instance=ExtResource("3_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.716, 0, 5.289)
+pixel_size = 0.0031114866
+texture = ExtResource("6_wle10")
 variant = 1
 height = 2.763
-mirrored = false
 
-[node name="Tree211" parent="Backdrop" instance=ExtResource("1_res")]
+[node name="Tree211" parent="Backdrop" unique_id=642975937 instance=ExtResource("1_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.252, 0, 5.333)
+pixel_size = 0.0033581082
+texture = ExtResource("2_h68ug")
 variant = 2
 height = 2.982
-mirrored = false
 
-[node name="Tree38" parent="Backdrop" instance=ExtResource("3_res")]
+[node name="Tree38" parent="Backdrop" unique_id=1923184032 instance=ExtResource("3_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.536, 0, 5.387)
-variant = 0
+pixel_size = 0.002867117
 height = 2.546
-mirrored = false
 
-[node name="Rock14" parent="Backdrop" instance=ExtResource("4_res")]
+[node name="Rock14" parent="Backdrop" unique_id=577337076 instance=ExtResource("4_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.502, 0, 6.563)
+pixel_size = 0.00335
+texture = ExtResource("8_sqv0w")
 variant = 1
 height = 1.206
-mirrored = false
 
-[node name="Tree212" parent="Backdrop" instance=ExtResource("1_res")]
+[node name="Tree212" parent="Backdrop" unique_id=884284100 instance=ExtResource("1_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.256, 0, 6.3)
+offset = Vector2(10, 444)
+flip_h = true
+pixel_size = 0.0030292792
+texture = ExtResource("9_ebsyr")
 variant = 1
 height = 2.69
 mirrored = true
 
-[node name="Tree23" parent="Foreground" instance=ExtResource("1_res")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.54, 0, 7.689)
-variant = 0
-height = 2.215
-mirrored = true
-
-[node name="Rock15" parent="Backdrop" instance=ExtResource("4_res")]
+[node name="Rock15" parent="Backdrop" unique_id=682997474 instance=ExtResource("4_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.722, 0, 7.668)
-variant = 0
+pixel_size = 0.00295
 height = 1.062
-mirrored = false
 
-[node name="Tree13" parent="Backdrop" instance=ExtResource("2_res")]
+[node name="Tree13" parent="Backdrop" unique_id=629621891 instance=ExtResource("2_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.393, 0, 7.413)
-variant = 0
+pixel_size = 0.0030968469
 height = 2.75
-mirrored = false
+keep_on_ground = true
 
-[node name="Tree39" parent="Backdrop" instance=ExtResource("3_res")]
+[node name="Tree39" parent="Backdrop" unique_id=229533152 instance=ExtResource("3_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.786, 0, 9.58)
-variant = 0
+pixel_size = 0.0028288288
 height = 2.512
-mirrored = false
 
-[node name="Tree14" parent="Backdrop" instance=ExtResource("2_res")]
+[node name="Tree14" parent="Backdrop" unique_id=1692685735 instance=ExtResource("2_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.67, 0, 9.526)
+pixel_size = 0.0028862613
+texture = ExtResource("4_2yve7")
 variant = 2
 height = 2.563
-mirrored = false
+keep_on_ground = true
 
-[node name="Tree15" parent="Backdrop" instance=ExtResource("2_res")]
+[node name="Tree15" parent="Backdrop" unique_id=1209620155 instance=ExtResource("2_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.39, 0, 9.389)
+pixel_size = 0.0033164416
+texture = ExtResource("13_matpk")
 variant = 1
 height = 2.945
-mirrored = false
+keep_on_ground = true
 
-[node name="Rock25" parent="Backdrop" instance=ExtResource("5_res")]
+[node name="Rock25" parent="Backdrop" unique_id=1039433837 instance=ExtResource("5_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.636, 0, 9.356)
-variant = 0
+offset = Vector2(-21, 296)
+flip_h = true
+pixel_size = 0.0020557432
 height = 1.217
 mirrored = true
 
-[node name="Tree24" parent="Foreground" instance=ExtResource("1_res")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.258, 0, 9.542)
-variant = 2
-height = 1.969
-mirrored = false
-
-[node name="Tree13" parent="Foreground" instance=ExtResource("2_res")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.7, 0, 9.682)
-variant = 3
-height = 1.922
-mirrored = true
-
-[node name="Rock23" parent="Foreground" instance=ExtResource("5_res")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.244, 0, 11.257)
-variant = 0
-height = 0.823
-mirrored = true
-
-[node name="Rock16" parent="Backdrop" instance=ExtResource("4_res")]
+[node name="Rock16" parent="Backdrop" unique_id=955838142 instance=ExtResource("4_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.542, 0, 11.561)
-variant = 0
+offset = Vector2(4.5, 180)
+flip_h = true
+pixel_size = 0.0037166667
 height = 1.338
 mirrored = true
 
-[node name="Tree310" parent="Backdrop" instance=ExtResource("3_res")]
+[node name="Tree310" parent="Backdrop" unique_id=1277101391 instance=ExtResource("3_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.416, 0, 11.422)
-variant = 0
+offset = Vector2(-7, 444)
+flip_h = true
+pixel_size = 0.0028333333
 height = 2.516
 mirrored = true
 
-[node name="Tree34" parent="Foreground" instance=ExtResource("3_res")]
+[node name="Tree41" parent="Backdrop" unique_id=567455496 instance=ExtResource("6_res")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, -16.7)
+offset = Vector2(63.5, 444)
+flip_h = true
+pixel_size = 0.002927928
+height = 2.6
+mirrored = true
+
+[node name="Foreground" type="Node3D" parent="." unique_id=2068412969]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 0)
+
+[node name="Rock21" parent="Foreground" unique_id=1156216273 instance=ExtResource("5_res")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.242, 0, -6.214)
+offset = Vector2(-21, 296)
+flip_h = true
+pixel_size = 0.0016351352
+height = 0.968
+mirrored = true
+
+[node name="Rock22" parent="Foreground" unique_id=746446380 instance=ExtResource("5_res")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.75, 0, -6.678)
+offset = Vector2(-21, 296)
+flip_h = true
+pixel_size = 0.0015591217
+height = 0.923
+mirrored = true
+
+[node name="Tree31" parent="Foreground" unique_id=1032753783 instance=ExtResource("3_res")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.417, 0, -5.265)
+pixel_size = 0.002635135
+height = 2.34
+
+[node name="Rock11" parent="Foreground" unique_id=1103953140 instance=ExtResource("4_res")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.586, 0, -4.613)
+offset = Vector2(4.5, 180)
+flip_h = true
+pixel_size = 0.002625
+texture = ExtResource("8_sqv0w")
+variant = 1
+height = 0.945
+mirrored = true
+
+[node name="Tree21" parent="Foreground" unique_id=1315369570 instance=ExtResource("1_res")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.378, 0, -3.324)
+pixel_size = 0.0021970721
+texture = ExtResource("9_ebsyr")
+variant = 1
+height = 1.951
+
+[node name="Tree22" parent="Foreground" unique_id=678055580 instance=ExtResource("1_res")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.404, 0, -0.535)
+offset = Vector2(10, 444)
+flip_h = true
+pixel_size = 0.0024132882
+texture = ExtResource("9_ebsyr")
+variant = 1
+height = 2.143
+mirrored = true
+
+[node name="Tree32" parent="Foreground" unique_id=785200933 instance=ExtResource("3_res")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.755, 0, -0.301)
+pixel_size = 0.002472973
+texture = ExtResource("6_wle10")
+variant = 1
+height = 2.196
+
+[node name="Tree11" parent="Foreground" unique_id=959028500 instance=ExtResource("2_res")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.736, 0, 2.433)
+offset = Vector2(-63, 444)
+flip_h = true
+pixel_size = 0.0025619369
+height = 2.275
+mirrored = true
+keep_on_ground = true
+
+[node name="Tree33" parent="Foreground" unique_id=219222663 instance=ExtResource("3_res")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.26, 0, 4.788)
+offset = Vector2(-7, 444)
+flip_h = true
+pixel_size = 0.0027995496
+texture = ExtResource("6_wle10")
+variant = 1
+height = 2.486
+mirrored = true
+
+[node name="Tree12" parent="Foreground" unique_id=451746122 instance=ExtResource("2_res")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.635, 0, 5.752)
+offset = Vector2(-63, 444)
+flip_h = true
+pixel_size = 0.0024290541
+height = 2.157
+mirrored = true
+keep_on_ground = true
+
+[node name="Tree23" parent="Foreground" unique_id=1118342264 instance=ExtResource("1_res")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.54, 0, 7.689)
+offset = Vector2(10, 444)
+flip_h = true
+pixel_size = 0.0024943694
+height = 2.215
+mirrored = true
+
+[node name="Tree24" parent="Foreground" unique_id=826972741 instance=ExtResource("1_res")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.258, 0, 9.542)
+pixel_size = 0.0022173424
+texture = ExtResource("2_h68ug")
+variant = 2
+height = 1.969
+
+[node name="Tree13" parent="Foreground" unique_id=212217622 instance=ExtResource("2_res")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.7, 0, 9.682)
+offset = Vector2(-63, 444)
+flip_h = true
+pixel_size = 0.0021644144
+texture = ExtResource("12_t8f54")
+variant = 3
+height = 1.922
+mirrored = true
+keep_on_ground = true
+
+[node name="Rock23" parent="Foreground" unique_id=369794863 instance=ExtResource("5_res")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.244, 0, 11.257)
+offset = Vector2(-21, 296)
+flip_h = true
+pixel_size = 0.0013902027
+height = 0.823
+mirrored = true
+
+[node name="Tree34" parent="Foreground" unique_id=1230312297 instance=ExtResource("3_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.725, 0, 11.745)
+pixel_size = 0.002545045
+texture = ExtResource("6_wle10")
 variant = 1
 height = 2.26
-mirrored = false
 
-[node name="Tree35" parent="Foreground" instance=ExtResource("3_res")]
+[node name="Tree35" parent="Foreground" unique_id=993869668 instance=ExtResource("3_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.311, 0, 13.443)
+pixel_size = 0.0026092343
+texture = ExtResource("6_wle10")
 variant = 1
 height = 2.317
-mirrored = false
 
-[node name="Rock24" parent="Foreground" instance=ExtResource("5_res")]
+[node name="Rock24" parent="Foreground" unique_id=110994689 instance=ExtResource("5_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.443, 0, 13.634)
-variant = 0
+offset = Vector2(-21, 296)
+flip_h = true
+pixel_size = 0.0015050676
 height = 0.891
 mirrored = true
 
-[node name="Tree25" parent="Foreground" instance=ExtResource("1_res")]
+[node name="Tree25" parent="Foreground" unique_id=1086023932 instance=ExtResource("1_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.458, 0, 15.52)
+offset = Vector2(10, 444)
+flip_h = true
+pixel_size = 0.0025731982
+texture = ExtResource("2_h68ug")
 variant = 2
 height = 2.285
 mirrored = true
 
-[node name="Tree26" parent="Foreground" instance=ExtResource("1_res")]
+[node name="Tree26" parent="Foreground" unique_id=1797102750 instance=ExtResource("1_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.269, 0, 15.265)
-variant = 0
+pixel_size = 0.002411036
 height = 2.141
-mirrored = false
 
-[node name="Tree36" parent="Foreground" instance=ExtResource("3_res")]
+[node name="Tree36" parent="Foreground" unique_id=489753822 instance=ExtResource("3_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.595, 0, 16.524)
-variant = 0
+pixel_size = 0.0025236486
 height = 2.241
-mirrored = false
 
-[node name="Tree41" parent="Foreground" instance=ExtResource("6_res")]
+[node name="Tree41" parent="Foreground" unique_id=1493721794 instance=ExtResource("6_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 17.9)
-variant = 0
+pixel_size = 0.0027027028
 height = 2.4
-mirrored = false
 
-[node name="Tree41" parent="Backdrop" instance=ExtResource("6_res")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, -16.7)
-variant = 0
-height = 2.6
-mirrored = true
+[node name="Ground" type="Node3D" parent="." unique_id=1087187110]
 
-[node name="Ground" type="Node3D" parent="."]
-
-[node name="GroundViewport" type="SubViewport" parent="Ground"]
+[node name="GroundViewport" type="SubViewport" parent="Ground" unique_id=653087589]
 disable_3d = true
 transparent_bg = true
 size = Vector2i(2250, 2550)
 render_target_update_mode = 4
 
-[node name="WaterAreaGround" parent="Ground/GroundViewport" instance=ExtResource("7_res")]
+[node name="WaterAreaGround" parent="Ground/GroundViewport" unique_id=1149629891 instance=ExtResource("7_res")]
 scale = Vector2(0.5, 0.5)
 
-[node name="GroundPlane" type="MeshInstance3D" parent="Ground"]
+[node name="GroundPlane" type="MeshInstance3D" parent="Ground" unique_id=2076298270]
 mesh = SubResource("sub_3")
 
-[node name="LowerFloor" type="MeshInstance3D" parent="Ground"]
+[node name="LowerFloor" type="MeshInstance3D" parent="Ground" unique_id=884914067]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, 0)
 mesh = SubResource("sub_5")
 
-[node name="GroundCollision" type="StaticBody3D" parent="Ground"]
+[node name="GroundCollision" type="StaticBody3D" parent="Ground" unique_id=1693165229]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground/GroundCollision"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground/GroundCollision" unique_id=1128425252]
 shape = SubResource("sub_6")
 
-[node name="ForestBounds" type="StaticBody3D" parent="Ground"]
-collision_layer = 1
+[node name="ForestBounds" type="StaticBody3D" parent="Ground" unique_id=485596958]
 collision_mask = 0
 
-[node name="Forest1" type="CollisionShape3D" parent="Ground/ForestBounds"]
+[node name="Forest1" type="CollisionShape3D" parent="Ground/ForestBounds" unique_id=754740695]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -17.5)
 shape = SubResource("sub_7")
 
-[node name="Forest2" type="CollisionShape3D" parent="Ground/ForestBounds"]
+[node name="Forest2" type="CollisionShape3D" parent="Ground/ForestBounds" unique_id=220207700]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0.5, -16)
 shape = SubResource("sub_8")
 
-[node name="Forest3" type="CollisionShape3D" parent="Ground/ForestBounds"]
+[node name="Forest3" type="CollisionShape3D" parent="Ground/ForestBounds" unique_id=784462862]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 0.5, -16.5)
 shape = SubResource("sub_9")
 
-[node name="Forest4" type="CollisionShape3D" parent="Ground/ForestBounds"]
+[node name="Forest4" type="CollisionShape3D" parent="Ground/ForestBounds" unique_id=1446989333]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0.5, -15.5)
 shape = SubResource("sub_10")
 
-[node name="Forest5" type="CollisionShape3D" parent="Ground/ForestBounds"]
+[node name="Forest5" type="CollisionShape3D" parent="Ground/ForestBounds" unique_id=1705048072]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 0.5, -14.5)
 shape = SubResource("sub_11")
 
-[node name="Forest6" type="CollisionShape3D" parent="Ground/ForestBounds"]
+[node name="Forest6" type="CollisionShape3D" parent="Ground/ForestBounds" unique_id=207085193]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.5, -14.5)
 shape = SubResource("sub_12")
 
-[node name="Forest7" type="CollisionShape3D" parent="Ground/ForestBounds"]
+[node name="Forest7" type="CollisionShape3D" parent="Ground/ForestBounds" unique_id=1401133321]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.5, 0.5, -13.5)
 shape = SubResource("sub_13")
 
-[node name="Forest8" type="CollisionShape3D" parent="Ground/ForestBounds"]
+[node name="Forest8" type="CollisionShape3D" parent="Ground/ForestBounds" unique_id=622375036]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.5, 0.5, -13.5)
 shape = SubResource("sub_14")
 
-[node name="Forest9" type="CollisionShape3D" parent="Ground/ForestBounds"]
+[node name="Forest9" type="CollisionShape3D" parent="Ground/ForestBounds" unique_id=8728304]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0.5, -5)
 shape = SubResource("sub_15")
 
-[node name="Forest10" type="CollisionShape3D" parent="Ground/ForestBounds"]
+[node name="Forest10" type="CollisionShape3D" parent="Ground/ForestBounds" unique_id=625354260]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0.5, -3)
 shape = SubResource("sub_16")
 
-[node name="Forest11" type="CollisionShape3D" parent="Ground/ForestBounds"]
+[node name="Forest11" type="CollisionShape3D" parent="Ground/ForestBounds" unique_id=643080322]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 0.5, -1.5)
 shape = SubResource("sub_17")
 
-[node name="Forest12" type="CollisionShape3D" parent="Ground/ForestBounds"]
+[node name="Forest12" type="CollisionShape3D" parent="Ground/ForestBounds" unique_id=854020916]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 0.5, 0.5)
 shape = SubResource("sub_18")
 
-[node name="Forest13" type="CollisionShape3D" parent="Ground/ForestBounds"]
+[node name="Forest13" type="CollisionShape3D" parent="Ground/ForestBounds" unique_id=1269878174]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0.5, -3.5)
 shape = SubResource("sub_19")
 
-[node name="Forest14" type="CollisionShape3D" parent="Ground/ForestBounds"]
+[node name="Forest14" type="CollisionShape3D" parent="Ground/ForestBounds" unique_id=1873072993]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 0.5, -3.5)
 shape = SubResource("sub_20")
 
-[node name="Forest15" type="CollisionShape3D" parent="Ground/ForestBounds"]
+[node name="Forest15" type="CollisionShape3D" parent="Ground/ForestBounds" unique_id=1627971761]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0.5, -3)
 shape = SubResource("sub_21")
 
-[node name="Forest16" type="CollisionShape3D" parent="Ground/ForestBounds"]
+[node name="Forest16" type="CollisionShape3D" parent="Ground/ForestBounds" unique_id=685644117]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0.5, -3)
 shape = SubResource("sub_22")
 
-[node name="Forest17" type="CollisionShape3D" parent="Ground/ForestBounds"]
+[node name="Forest17" type="CollisionShape3D" parent="Ground/ForestBounds" unique_id=2130315078]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.5, 0.5)
 shape = SubResource("sub_23")
 
-[node name="Forest18" type="CollisionShape3D" parent="Ground/ForestBounds"]
+[node name="Forest18" type="CollisionShape3D" parent="Ground/ForestBounds" unique_id=1301571220]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.5, 0.5)
 shape = SubResource("sub_24")
 
-[node name="Forest19" type="CollisionShape3D" parent="Ground/ForestBounds"]
+[node name="Forest19" type="CollisionShape3D" parent="Ground/ForestBounds" unique_id=885505186]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 0.5, 10.5)
 shape = SubResource("sub_25")
 
-[node name="Forest20" type="CollisionShape3D" parent="Ground/ForestBounds"]
+[node name="Forest20" type="CollisionShape3D" parent="Ground/ForestBounds" unique_id=333172595]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.5, 4.5)
 shape = SubResource("sub_26")
 
-[node name="Forest21" type="CollisionShape3D" parent="Ground/ForestBounds"]
+[node name="Forest21" type="CollisionShape3D" parent="Ground/ForestBounds" unique_id=1697429271]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 0.5, 5.5)
 shape = SubResource("sub_27")
 
-[node name="Forest22" type="CollisionShape3D" parent="Ground/ForestBounds"]
+[node name="Forest22" type="CollisionShape3D" parent="Ground/ForestBounds" unique_id=789258879]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 0.5, 12)
 shape = SubResource("sub_28")
 
-[node name="Forest23" type="CollisionShape3D" parent="Ground/ForestBounds"]
+[node name="Forest23" type="CollisionShape3D" parent="Ground/ForestBounds" unique_id=817090022]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.5, 8.5)
 shape = SubResource("sub_29")
 
-[node name="Forest24" type="CollisionShape3D" parent="Ground/ForestBounds"]
+[node name="Forest24" type="CollisionShape3D" parent="Ground/ForestBounds" unique_id=1145374080]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5, 0.5, 12.5)
 shape = SubResource("sub_30")
 
-[node name="Forest25" type="CollisionShape3D" parent="Ground/ForestBounds"]
+[node name="Forest25" type="CollisionShape3D" parent="Ground/ForestBounds" unique_id=438134129]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.5, 9.5)
 shape = SubResource("sub_31")
 
-[node name="Forest26" type="CollisionShape3D" parent="Ground/ForestBounds"]
+[node name="Forest26" type="CollisionShape3D" parent="Ground/ForestBounds" unique_id=610722068]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0.5, 14)
 shape = SubResource("sub_32")
 
-[node name="Forest27" type="CollisionShape3D" parent="Ground/ForestBounds"]
+[node name="Forest27" type="CollisionShape3D" parent="Ground/ForestBounds" unique_id=23416084]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.5, 14.5)
 shape = SubResource("sub_33")
 
-[node name="Forest28" type="CollisionShape3D" parent="Ground/ForestBounds"]
+[node name="Forest28" type="CollisionShape3D" parent="Ground/ForestBounds" unique_id=1961842030]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.5, 14.5)
 shape = SubResource("sub_34")
 
-[node name="Forest29" type="CollisionShape3D" parent="Ground/ForestBounds"]
+[node name="Forest29" type="CollisionShape3D" parent="Ground/ForestBounds" unique_id=2065990880]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0.5, 16)
 shape = SubResource("sub_35")
 
-[node name="Forest30" type="CollisionShape3D" parent="Ground/ForestBounds"]
+[node name="Forest30" type="CollisionShape3D" parent="Ground/ForestBounds" unique_id=603886616]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0.5, 16)
 shape = SubResource("sub_36")
 
-[node name="Forest31" type="CollisionShape3D" parent="Ground/ForestBounds"]
+[node name="Forest31" type="CollisionShape3D" parent="Ground/ForestBounds" unique_id=1373348011]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0.5, 16.5)
 shape = SubResource("sub_37")
 
-[node name="Forest32" type="CollisionShape3D" parent="Ground/ForestBounds"]
+[node name="Forest32" type="CollisionShape3D" parent="Ground/ForestBounds" unique_id=2039629359]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0.5, 16.5)
 shape = SubResource("sub_38")
 
-[node name="Forest33" type="CollisionShape3D" parent="Ground/ForestBounds"]
+[node name="Forest33" type="CollisionShape3D" parent="Ground/ForestBounds" unique_id=21895140]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0.5, 17)
 shape = SubResource("sub_39")
 
-[node name="Forest34" type="CollisionShape3D" parent="Ground/ForestBounds"]
+[node name="Forest34" type="CollisionShape3D" parent="Ground/ForestBounds" unique_id=1788683193]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0.5, 17)
 shape = SubResource("sub_40")
 
-[node name="Forest35" type="CollisionShape3D" parent="Ground/ForestBounds"]
+[node name="Forest35" type="CollisionShape3D" parent="Ground/ForestBounds" unique_id=1296762774]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 17.5)
 shape = SubResource("sub_41")
 
-[node name="Hedges" type="StaticBody3D" parent="Ground"]
-collision_layer = 1
+[node name="Hedges" type="StaticBody3D" parent="Ground" unique_id=1081747362]
 collision_mask = 0
 
-[node name="Hedge1" type="CollisionShape3D" parent="Ground/Hedges"]
+[node name="Hedge1" type="CollisionShape3D" parent="Ground/Hedges" unique_id=1731728811]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0.5, -2.5)
 shape = SubResource("sub_42")
 
-[node name="Hedge2" type="CollisionShape3D" parent="Ground/Hedges"]
+[node name="Hedge2" type="CollisionShape3D" parent="Ground/Hedges" unique_id=1485590340]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0.5, -2.5)
 shape = SubResource("sub_43")
 
-[node name="Hedge3" type="CollisionShape3D" parent="Ground/Hedges"]
+[node name="Hedge3" type="CollisionShape3D" parent="Ground/Hedges" unique_id=1395230870]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0.5, 1.5)
 shape = SubResource("sub_44")
 
-[node name="Hedge4" type="CollisionShape3D" parent="Ground/Hedges"]
+[node name="Hedge4" type="CollisionShape3D" parent="Ground/Hedges" unique_id=737391869]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0.5, 1.5)
 shape = SubResource("sub_45")
 
-[node name="Hedge5" type="CollisionShape3D" parent="Ground/Hedges"]
+[node name="Hedge5" type="CollisionShape3D" parent="Ground/Hedges" unique_id=2059939105]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.5, 5.5)
 shape = SubResource("sub_46")
 
-[node name="Hedge6" type="CollisionShape3D" parent="Ground/Hedges"]
+[node name="Hedge6" type="CollisionShape3D" parent="Ground/Hedges" unique_id=844346785]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.5, 5.5)
 shape = SubResource("sub_47")
 
-[node name="Hedge7" type="CollisionShape3D" parent="Ground/Hedges"]
+[node name="Hedge7" type="CollisionShape3D" parent="Ground/Hedges" unique_id=799018647]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.5, 9.5)
 shape = SubResource("sub_48")
 
-[node name="Hedge8" type="CollisionShape3D" parent="Ground/Hedges"]
+[node name="Hedge8" type="CollisionShape3D" parent="Ground/Hedges" unique_id=1827997890]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.5, 9.5)
 shape = SubResource("sub_49")
 
-[node name="OtterBanks" type="StaticBody3D" parent="Ground"]
+[node name="OtterBanks" type="StaticBody3D" parent="Ground" unique_id=976948573]
 collision_layer = 2
 collision_mask = 0
 
-[node name="Bank1" type="CollisionShape3D" parent="Ground/OtterBanks"]
+[node name="Bank1" type="CollisionShape3D" parent="Ground/OtterBanks" unique_id=57474582]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0.5, 4)
 shape = SubResource("sub_50")
 
-[node name="Bank2" type="CollisionShape3D" parent="Ground/OtterBanks"]
+[node name="Bank2" type="CollisionShape3D" parent="Ground/OtterBanks" unique_id=1173627563]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.5, -9.5)
 shape = SubResource("sub_51")
 
-[node name="Bank3" type="CollisionShape3D" parent="Ground/OtterBanks"]
+[node name="Bank3" type="CollisionShape3D" parent="Ground/OtterBanks" unique_id=2054245496]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -13.5)
 shape = SubResource("sub_52")
 
-[node name="Bank4" type="CollisionShape3D" parent="Ground/OtterBanks"]
+[node name="Bank4" type="CollisionShape3D" parent="Ground/OtterBanks" unique_id=1809642194]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -3)
 shape = SubResource("sub_53")
 
-[node name="Bank5" type="CollisionShape3D" parent="Ground/OtterBanks"]
+[node name="Bank5" type="CollisionShape3D" parent="Ground/OtterBanks" unique_id=712515400]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0.5)
 shape = SubResource("sub_54")
 
-[node name="Bank6" type="CollisionShape3D" parent="Ground/OtterBanks"]
+[node name="Bank6" type="CollisionShape3D" parent="Ground/OtterBanks" unique_id=998972087]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 5.5)
 shape = SubResource("sub_55")
 
-[node name="Bank7" type="CollisionShape3D" parent="Ground/OtterBanks"]
+[node name="Bank7" type="CollisionShape3D" parent="Ground/OtterBanks" unique_id=253837413]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 8.5)
 shape = SubResource("sub_56")
 
-[node name="Bank8" type="CollisionShape3D" parent="Ground/OtterBanks"]
+[node name="Bank8" type="CollisionShape3D" parent="Ground/OtterBanks" unique_id=6150504]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 12.5)
 shape = SubResource("sub_57")
 
-[node name="Bank9" type="CollisionShape3D" parent="Ground/OtterBanks"]
+[node name="Bank9" type="CollisionShape3D" parent="Ground/OtterBanks" unique_id=1259286878]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0.5, -12.5)
 shape = SubResource("sub_58")
 
-[node name="Bank10" type="CollisionShape3D" parent="Ground/OtterBanks"]
+[node name="Bank10" type="CollisionShape3D" parent="Ground/OtterBanks" unique_id=874466142]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0.5, -7)
 shape = SubResource("sub_59")
 
-[node name="Bank11" type="CollisionShape3D" parent="Ground/OtterBanks"]
+[node name="Bank11" type="CollisionShape3D" parent="Ground/OtterBanks" unique_id=960479963]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0.5, -6.5)
 shape = SubResource("sub_60")
 
-[node name="Bank12" type="CollisionShape3D" parent="Ground/OtterBanks"]
+[node name="Bank12" type="CollisionShape3D" parent="Ground/OtterBanks" unique_id=1976716412]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.5, -10.5)
 shape = SubResource("sub_61")
 
-[node name="Bank13" type="CollisionShape3D" parent="Ground/OtterBanks"]
+[node name="Bank13" type="CollisionShape3D" parent="Ground/OtterBanks" unique_id=19067886]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0.5, -12.5)
 shape = SubResource("sub_62")
 
-[node name="Bank14" type="CollisionShape3D" parent="Ground/OtterBanks"]
+[node name="Bank14" type="CollisionShape3D" parent="Ground/OtterBanks" unique_id=1240161742]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0.5, -7.5)
 shape = SubResource("sub_63")
 
-[node name="Bank15" type="CollisionShape3D" parent="Ground/OtterBanks"]
+[node name="Bank15" type="CollisionShape3D" parent="Ground/OtterBanks" unique_id=1086284693]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.5, -10)
 shape = SubResource("sub_64")
 
-[node name="Bank16" type="CollisionShape3D" parent="Ground/OtterBanks"]
+[node name="Bank16" type="CollisionShape3D" parent="Ground/OtterBanks" unique_id=311080234]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.5, 8)
 shape = SubResource("sub_65")
 
-[node name="Bank17" type="CollisionShape3D" parent="Ground/OtterBanks"]
+[node name="Bank17" type="CollisionShape3D" parent="Ground/OtterBanks" unique_id=1532243297]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0.5, 8)
 shape = SubResource("sub_66")
 
-[node name="Water" type="StaticBody3D" parent="Ground"]
+[node name="Water" type="StaticBody3D" parent="Ground" unique_id=83587232]
 collision_layer = 8
 collision_mask = 0
 
-[node name="Water1" type="CollisionShape3D" parent="Ground/Water"]
+[node name="Water1" type="CollisionShape3D" parent="Ground/Water" unique_id=1835284243]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -1.5)
 shape = SubResource("sub_67")
 
-[node name="Water2" type="CollisionShape3D" parent="Ground/Water"]
+[node name="Water2" type="CollisionShape3D" parent="Ground/Water" unique_id=1865180123]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 2.5)
 shape = SubResource("sub_68")
 
-[node name="Water3" type="CollisionShape3D" parent="Ground/Water"]
+[node name="Water3" type="CollisionShape3D" parent="Ground/Water" unique_id=468751452]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 6.5)
 shape = SubResource("sub_69")
 
-[node name="Water4" type="CollisionShape3D" parent="Ground/Water"]
+[node name="Water4" type="CollisionShape3D" parent="Ground/Water" unique_id=826082518]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 10.5)
 shape = SubResource("sub_70")
 
-[node name="Water5" type="CollisionShape3D" parent="Ground/Water"]
+[node name="Water5" type="CollisionShape3D" parent="Ground/Water" unique_id=526020961]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.5, -10)
 shape = SubResource("sub_71")
 
-[node name="Water6" type="CollisionShape3D" parent="Ground/Water"]
+[node name="Water6" type="CollisionShape3D" parent="Ground/Water" unique_id=1838554321]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -12.5)
 shape = SubResource("sub_72")
 
-[node name="Water7" type="CollisionShape3D" parent="Ground/Water"]
+[node name="Water7" type="CollisionShape3D" parent="Ground/Water" unique_id=989470038]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -7.5)
 shape = SubResource("sub_73")
 
-[node name="Water8" type="CollisionShape3D" parent="Ground/Water"]
+[node name="Water8" type="CollisionShape3D" parent="Ground/Water" unique_id=1450217752]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.5, -8.5)
 shape = SubResource("sub_74")
 
-[node name="Water9" type="CollisionShape3D" parent="Ground/Water"]
+[node name="Water9" type="CollisionShape3D" parent="Ground/Water" unique_id=89805669]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.5, -10.5)
 shape = SubResource("sub_75")
 
-[node name="Water10" type="CollisionShape3D" parent="Ground/Water"]
+[node name="Water10" type="CollisionShape3D" parent="Ground/Water" unique_id=1839962780]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.5, 8)
 shape = SubResource("sub_76")
 
-[node name="Hedges" type="Node3D" parent="."]
+[node name="Hedges" type="Node3D" parent="." unique_id=1765845083]
 
-[node name="Rock11" parent="Hedges" instance=ExtResource("4_res")]
+[node name="Rock11" parent="Hedges" unique_id=2127585069 instance=ExtResource("4_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.371, 0, -2.568)
-variant = 0
+pixel_size = 0.0015861111
 height = 0.571
-mirrored = false
 
-[node name="Rock12" parent="Hedges" instance=ExtResource("4_res")]
+[node name="Rock12" parent="Hedges" unique_id=1216335804 instance=ExtResource("4_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.471, 0, -2.514)
+pixel_size = 0.0015944444
+texture = ExtResource("8_sqv0w")
 variant = 1
 height = 0.574
-mirrored = false
 
-[node name="Rock21" parent="Hedges" instance=ExtResource("5_res")]
+[node name="Rock21" parent="Hedges" unique_id=502778537 instance=ExtResource("5_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.54, 0, -2.543)
+pixel_size = 0.0014881757
+texture = ExtResource("11_2y27v")
 variant = 1
 height = 0.881
-mirrored = false
 
-[node name="Rock22" parent="Hedges" instance=ExtResource("5_res")]
+[node name="Rock22" parent="Hedges" unique_id=1453058724 instance=ExtResource("5_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.642, 0, -2.446)
-variant = 0
+offset = Vector2(-21, 296)
+flip_h = true
+pixel_size = 0.001464527
 height = 0.867
 mirrored = true
 
-[node name="Rock23" parent="Hedges" instance=ExtResource("5_res")]
+[node name="Rock23" parent="Hedges" unique_id=2061167284 instance=ExtResource("5_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.634, 0, -2.537)
+offset = Vector2(-21, 296)
+flip_h = true
+pixel_size = 0.001402027
+texture = ExtResource("11_2y27v")
 variant = 1
 height = 0.83
 mirrored = true
 
-[node name="Rock24" parent="Hedges" instance=ExtResource("5_res")]
+[node name="Rock24" parent="Hedges" unique_id=527855800 instance=ExtResource("5_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.479, 0, -2.504)
-variant = 0
+offset = Vector2(-21, 296)
+flip_h = true
+pixel_size = 0.0015962837
 height = 0.945
 mirrored = true
 
-[node name="Rock13" parent="Hedges" instance=ExtResource("4_res")]
+[node name="Rock13" parent="Hedges" unique_id=44777581 instance=ExtResource("4_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.593, 0, -2.418)
-variant = 0
+pixel_size = 0.00145
 height = 0.522
-mirrored = false
 
-[node name="Rock14" parent="Hedges" instance=ExtResource("4_res")]
+[node name="Rock14" parent="Hedges" unique_id=1356552865 instance=ExtResource("4_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.537, 0, -2.509)
-variant = 0
+offset = Vector2(4.5, 180)
+flip_h = true
+pixel_size = 0.001475
 height = 0.531
 mirrored = true
 
-[node name="Rock15" parent="Hedges" instance=ExtResource("4_res")]
+[node name="Rock15" parent="Hedges" unique_id=1077583624 instance=ExtResource("4_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.541, 0, 1.428)
+pixel_size = 0.0015638889
+texture = ExtResource("8_sqv0w")
 variant = 1
 height = 0.563
-mirrored = false
 
-[node name="Rock25" parent="Hedges" instance=ExtResource("5_res")]
+[node name="Rock25" parent="Hedges" unique_id=1371687119 instance=ExtResource("5_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.541, 0, 1.549)
-variant = 0
+pixel_size = 0.0015422298
 height = 0.913
-mirrored = false
 
-[node name="Rock26" parent="Hedges" instance=ExtResource("5_res")]
+[node name="Rock26" parent="Hedges" unique_id=1081113019 instance=ExtResource("5_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.578, 0, 1.423)
+offset = Vector2(-21, 296)
+flip_h = true
+pixel_size = 0.0015692568
+texture = ExtResource("11_2y27v")
 variant = 1
 height = 0.929
 mirrored = true
 
-[node name="Rock27" parent="Hedges" instance=ExtResource("5_res")]
+[node name="Rock27" parent="Hedges" unique_id=479310719 instance=ExtResource("5_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.568, 0, 1.54)
+pixel_size = 0.001331081
+texture = ExtResource("11_2y27v")
 variant = 1
 height = 0.788
-mirrored = false
 
-[node name="Rock16" parent="Hedges" instance=ExtResource("4_res")]
+[node name="Rock16" parent="Hedges" unique_id=285405320 instance=ExtResource("4_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.425, 0, 1.596)
-variant = 0
+pixel_size = 0.0017694444
 height = 0.637
-mirrored = false
 
-[node name="Rock17" parent="Hedges" instance=ExtResource("4_res")]
+[node name="Rock17" parent="Hedges" unique_id=1348666932 instance=ExtResource("4_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.428, 0, 1.405)
-variant = 0
+pixel_size = 0.0014055555
 height = 0.506
-mirrored = false
 
-[node name="Rock18" parent="Hedges" instance=ExtResource("4_res")]
+[node name="Rock18" parent="Hedges" unique_id=430007780 instance=ExtResource("4_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.376, 0, 1.535)
+offset = Vector2(4.5, 180)
+flip_h = true
+pixel_size = 0.0016194445
+texture = ExtResource("8_sqv0w")
 variant = 1
 height = 0.583
 mirrored = true
 
-[node name="Rock19" parent="Hedges" instance=ExtResource("4_res")]
+[node name="Rock19" parent="Hedges" unique_id=712167781 instance=ExtResource("4_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.451, 0, 1.499)
-variant = 0
+pixel_size = 0.0014444444
 height = 0.52
-mirrored = false
 
-[node name="Rock110" parent="Hedges" instance=ExtResource("4_res")]
+[node name="Rock110" parent="Hedges" unique_id=1596105774 instance=ExtResource("4_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.403, 0, 5.568)
+offset = Vector2(4.5, 180)
+flip_h = true
+pixel_size = 0.0017083334
+texture = ExtResource("8_sqv0w")
 variant = 1
 height = 0.615
 mirrored = true
 
-[node name="Rock111" parent="Hedges" instance=ExtResource("4_res")]
+[node name="Rock111" parent="Hedges" unique_id=1417251337 instance=ExtResource("4_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.407, 0, 5.474)
+offset = Vector2(4.5, 180)
+flip_h = true
+pixel_size = 0.0016611111
+texture = ExtResource("8_sqv0w")
 variant = 1
 height = 0.598
 mirrored = true
 
-[node name="Rock28" parent="Hedges" instance=ExtResource("5_res")]
+[node name="Rock28" parent="Hedges" unique_id=173519741 instance=ExtResource("5_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.402, 0, 5.437)
-variant = 0
+offset = Vector2(-21, 296)
+flip_h = true
+pixel_size = 0.0014881757
 height = 0.881
 mirrored = true
 
-[node name="Rock112" parent="Hedges" instance=ExtResource("4_res")]
+[node name="Rock112" parent="Hedges" unique_id=1644468398 instance=ExtResource("4_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.487, 0, 5.486)
+offset = Vector2(4.5, 180)
+flip_h = true
+pixel_size = 0.001625
+texture = ExtResource("8_sqv0w")
 variant = 1
 height = 0.585
 mirrored = true
 
-[node name="Rock29" parent="Hedges" instance=ExtResource("5_res")]
+[node name="Rock29" parent="Hedges" unique_id=551609075 instance=ExtResource("5_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.627, 0, 5.443)
-variant = 0
+pixel_size = 0.0014898649
 height = 0.882
-mirrored = false
 
-[node name="Rock113" parent="Hedges" instance=ExtResource("4_res")]
+[node name="Rock113" parent="Hedges" unique_id=655457669 instance=ExtResource("4_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.579, 0, 5.466)
-variant = 0
+offset = Vector2(4.5, 180)
+flip_h = true
+pixel_size = 0.0017555555
 height = 0.632
 mirrored = true
 
-[node name="Rock210" parent="Hedges" instance=ExtResource("5_res")]
+[node name="Rock210" parent="Hedges" unique_id=1905289403 instance=ExtResource("5_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.46, 0, 5.423)
+offset = Vector2(-21, 296)
+flip_h = true
+pixel_size = 0.0015067568
+texture = ExtResource("11_2y27v")
 variant = 1
 height = 0.892
 mirrored = true
 
-[node name="Rock211" parent="Hedges" instance=ExtResource("5_res")]
+[node name="Rock211" parent="Hedges" unique_id=1105823367 instance=ExtResource("5_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.441, 0, 5.464)
-variant = 0
+offset = Vector2(-21, 296)
+flip_h = true
+pixel_size = 0.001402027
 height = 0.83
 mirrored = true
 
-[node name="Rock212" parent="Hedges" instance=ExtResource("5_res")]
+[node name="Rock212" parent="Hedges" unique_id=468082450 instance=ExtResource("5_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.643, 0, 9.535)
-variant = 0
+pixel_size = 0.001464527
 height = 0.867
-mirrored = false
 
-[node name="Rock114" parent="Hedges" instance=ExtResource("4_res")]
+[node name="Rock114" parent="Hedges" unique_id=979436548 instance=ExtResource("4_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.533, 0, 9.431)
-variant = 0
+offset = Vector2(4.5, 180)
+flip_h = true
+pixel_size = 0.0016361111
 height = 0.589
 mirrored = true
 
-[node name="Rock213" parent="Hedges" instance=ExtResource("5_res")]
+[node name="Rock213" parent="Hedges" unique_id=1633518738 instance=ExtResource("5_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.386, 0, 9.456)
-variant = 0
+pixel_size = 0.0012736487
 height = 0.754
-mirrored = false
 
-[node name="Rock214" parent="Hedges" instance=ExtResource("5_res")]
+[node name="Rock214" parent="Hedges" unique_id=323341779 instance=ExtResource("5_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.64, 0, 9.53)
-variant = 0
+pixel_size = 0.0015388513
 height = 0.911
-mirrored = false
 
-[node name="Rock115" parent="Hedges" instance=ExtResource("4_res")]
+[node name="Rock115" parent="Hedges" unique_id=2063167221 instance=ExtResource("4_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.514, 0, 9.467)
-variant = 0
+pixel_size = 0.0015027778
 height = 0.541
-mirrored = false
 
-[node name="Rock116" parent="Hedges" instance=ExtResource("4_res")]
+[node name="Rock116" parent="Hedges" unique_id=2026652690 instance=ExtResource("4_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.54, 0, 9.429)
+offset = Vector2(4.5, 180)
+flip_h = true
+pixel_size = 0.0017
+texture = ExtResource("8_sqv0w")
 variant = 1
 height = 0.612
 mirrored = true
 
-[node name="Rock117" parent="Hedges" instance=ExtResource("4_res")]
+[node name="Rock117" parent="Hedges" unique_id=1886490880 instance=ExtResource("4_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.58, 0, 9.504)
+offset = Vector2(4.5, 180)
+flip_h = true
+pixel_size = 0.0017083334
+texture = ExtResource("8_sqv0w")
 variant = 1
 height = 0.615
 mirrored = true
 
-[node name="Rock215" parent="Hedges" instance=ExtResource("5_res")]
+[node name="Rock215" parent="Hedges" unique_id=1259095827 instance=ExtResource("5_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.45, 0, 9.427)
-variant = 0
+pixel_size = 0.0014324324
 height = 0.848
-mirrored = false
 
-[node name="Trees" type="Node3D" parent="."]
+[node name="Trees" type="Node3D" parent="." unique_id=358669881]
 
-[node name="Tree1" type="StaticBody3D" parent="Trees"]
+[node name="Tree1" type="StaticBody3D" parent="Trees" unique_id=552237268]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, -14.5)
 
-[node name="Tree11" parent="Trees/Tree1" instance=ExtResource("2_res")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+[node name="Tree11" parent="Trees/Tree1" unique_id=1339466012 instance=ExtResource("2_res")]
+pixel_size = 0.0027083333
+texture = ExtResource("4_2yve7")
 variant = 2
 height = 2.405
-mirrored = false
+keep_on_ground = true
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/Tree1"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/Tree1" unique_id=1221139580]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("sub_77")
 
-[node name="Tree2" type="StaticBody3D" parent="Trees"]
+[node name="Tree2" type="StaticBody3D" parent="Trees" unique_id=1329785533]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0, -12.5)
 
-[node name="Tree21" parent="Trees/Tree2" instance=ExtResource("1_res")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+[node name="Tree21" parent="Trees/Tree2" unique_id=1096129417 instance=ExtResource("1_res")]
+pixel_size = 0.002947072
+texture = ExtResource("9_ebsyr")
 variant = 1
 height = 2.617
-mirrored = false
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/Tree2"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/Tree2" unique_id=779874528]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("sub_77")
 
-[node name="Tree3" type="StaticBody3D" parent="Trees"]
+[node name="Tree3" type="StaticBody3D" parent="Trees" unique_id=1647995698]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 0, -8.5)
 
-[node name="Tree31" parent="Trees/Tree3" instance=ExtResource("3_res")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+[node name="Tree31" parent="Trees/Tree3" unique_id=947511989 instance=ExtResource("3_res")]
+pixel_size = 0.002490991
+texture = ExtResource("6_wle10")
 variant = 1
 height = 2.212
-mirrored = false
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/Tree3"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/Tree3" unique_id=1716042007]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("sub_77")
 
-[node name="Tree4" type="StaticBody3D" parent="Trees"]
+[node name="Tree4" type="StaticBody3D" parent="Trees" unique_id=87063612]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0, -5.5)
 
-[node name="Tree11" parent="Trees/Tree4" instance=ExtResource("2_res")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+[node name="Tree11" parent="Trees/Tree4" unique_id=673845786 instance=ExtResource("2_res")]
+pixel_size = 0.00271509
+texture = ExtResource("12_t8f54")
 variant = 3
 height = 2.411
-mirrored = false
+keep_on_ground = true
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/Tree4"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/Tree4" unique_id=2100090449]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("sub_77")
 
-[node name="Tree5" type="StaticBody3D" parent="Trees"]
+[node name="Tree5" type="StaticBody3D" parent="Trees" unique_id=1742546835]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0, -0.5)
 
-[node name="Tree11" parent="Trees/Tree5" instance=ExtResource("2_res")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+[node name="Tree11" parent="Trees/Tree5" unique_id=1546649221 instance=ExtResource("2_res")]
+pixel_size = 0.0028952702
+texture = ExtResource("12_t8f54")
 variant = 3
 height = 2.571
-mirrored = false
+keep_on_ground = true
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/Tree5"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/Tree5" unique_id=159629585]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("sub_77")
 
-[node name="Tree6" type="StaticBody3D" parent="Trees"]
+[node name="Tree6" type="StaticBody3D" parent="Trees" unique_id=1296522306]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, 8.5)
 
-[node name="Tree21" parent="Trees/Tree6" instance=ExtResource("1_res")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+[node name="Tree21" parent="Trees/Tree6" unique_id=318507868 instance=ExtResource("1_res")]
+pixel_size = 0.0025923424
+texture = ExtResource("9_ebsyr")
 variant = 1
 height = 2.302
-mirrored = false
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/Tree6"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/Tree6" unique_id=304349795]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("sub_77")
 
-[node name="Tree7" type="StaticBody3D" parent="Trees"]
+[node name="Tree7" type="StaticBody3D" parent="Trees" unique_id=378858406]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0, 13.5)
 
-[node name="Tree21" parent="Trees/Tree7" instance=ExtResource("1_res")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-variant = 0
+[node name="Tree21" parent="Trees/Tree7" unique_id=161020514 instance=ExtResource("1_res")]
+offset = Vector2(10, 444)
+flip_h = true
+pixel_size = 0.0030236486
 height = 2.685
 mirrored = true
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/Tree7"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/Tree7" unique_id=2082951442]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("sub_77")
 
-[node name="Tree8" type="StaticBody3D" parent="Trees"]
+[node name="Tree8" type="StaticBody3D" parent="Trees" unique_id=813134541]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0, 14.5)
 
-[node name="Tree31" parent="Trees/Tree8" instance=ExtResource("3_res")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-variant = 0
+[node name="Tree31" parent="Trees/Tree8" unique_id=889125061 instance=ExtResource("3_res")]
+pixel_size = 0.0025416666
 height = 2.257
-mirrored = false
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/Tree8"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trees/Tree8" unique_id=987846693]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("sub_77")
 
-[node name="Puzzles" type="Node3D" parent="."]
+[node name="Puzzles" type="Node3D" parent="." unique_id=848316918]
 
-[node name="StreamA" type="Node3D" parent="Puzzles"]
+[node name="StreamA" type="Node3D" parent="Puzzles" unique_id=22333159]
 
-[node name="OtterSpawner" type="Marker3D" parent="Puzzles/StreamA"]
+[node name="OtterSpawner" type="Marker3D" parent="Puzzles/StreamA" unique_id=196643897]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.75, 0, 10.5)
 script = ExtResource("8_res")
-forward_direction = 1
 
-[node name="RiverRock1" parent="Puzzles/StreamA" instance=ExtResource("10_res")]
+[node name="RiverRock1" parent="Puzzles/StreamA" unique_id=1922287223 instance=ExtResource("10_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1, 0, 10.5)
 
-[node name="OtterSink" type="Area3D" parent="Puzzles/StreamA"]
+[node name="OtterSink" type="Area3D" parent="Puzzles/StreamA" unique_id=1179946105]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.4, 0, 10.5)
 script = ExtResource("9_res")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Puzzles/StreamA/OtterSink"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Puzzles/StreamA/OtterSink" unique_id=1484820511]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("sub_78")
 
-[node name="StreamB" type="Node3D" parent="Puzzles"]
+[node name="StreamB" type="Node3D" parent="Puzzles" unique_id=26536860]
 
-[node name="OtterSpawner" type="Marker3D" parent="Puzzles/StreamB"]
+[node name="OtterSpawner" type="Marker3D" parent="Puzzles/StreamB" unique_id=1883830829]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.75, 0, 6.5)
 script = ExtResource("8_res")
 forward_direction = 3
 
-[node name="OtterSink" type="Area3D" parent="Puzzles/StreamB"]
+[node name="OtterSink" type="Area3D" parent="Puzzles/StreamB" unique_id=1390594257]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.4, 0, 6.5)
 script = ExtResource("9_res")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Puzzles/StreamB/OtterSink"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Puzzles/StreamB/OtterSink" unique_id=1040299174]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("sub_79")
 
-[node name="StreamC" type="Node3D" parent="Puzzles"]
+[node name="StreamC" type="Node3D" parent="Puzzles" unique_id=2140703241]
 
-[node name="OtterSpawner" type="Marker3D" parent="Puzzles/StreamC"]
+[node name="OtterSpawner" type="Marker3D" parent="Puzzles/StreamC" unique_id=238925125]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.75, 0, 2.5)
 script = ExtResource("8_res")
-forward_direction = 1
 
-[node name="RiverRock1" parent="Puzzles/StreamC" instance=ExtResource("10_res")]
+[node name="RiverRock1" parent="Puzzles/StreamC" unique_id=873927066 instance=ExtResource("10_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, 2)
 
-[node name="OtterSink" type="Area3D" parent="Puzzles/StreamC"]
+[node name="OtterSink" type="Area3D" parent="Puzzles/StreamC" unique_id=1138661924]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.4, 0, 2.5)
 script = ExtResource("9_res")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Puzzles/StreamC/OtterSink"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Puzzles/StreamC/OtterSink" unique_id=619796332]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("sub_80")
 
-[node name="StreamD" type="Node3D" parent="Puzzles"]
+[node name="StreamD" type="Node3D" parent="Puzzles" unique_id=1188672667]
 
-[node name="OtterSpawner" type="Marker3D" parent="Puzzles/StreamD"]
+[node name="OtterSpawner" type="Marker3D" parent="Puzzles/StreamD" unique_id=1423510474]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.75, 0, -1.5)
 script = ExtResource("8_res")
 forward_direction = 3
 
-[node name="RiverRock1" parent="Puzzles/StreamD" instance=ExtResource("10_res")]
+[node name="RiverRock1" parent="Puzzles/StreamD" unique_id=424214312 instance=ExtResource("10_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0, -1.5)
 
-[node name="OtterSink" type="Area3D" parent="Puzzles/StreamD"]
+[node name="OtterSink" type="Area3D" parent="Puzzles/StreamD" unique_id=328387010]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.4, 0, -1.5)
 script = ExtResource("9_res")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Puzzles/StreamD/OtterSink"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Puzzles/StreamD/OtterSink" unique_id=2065715755]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("sub_81")
 
-[node name="Lake" type="Node3D" parent="Puzzles"]
+[node name="Lake" type="Node3D" parent="Puzzles" unique_id=2031433449]
 
-[node name="OtterSpawner" type="Marker3D" parent="Puzzles/Lake"]
+[node name="OtterSpawner" type="Marker3D" parent="Puzzles/Lake" unique_id=1874224401]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.75, 0, -12.5)
 script = ExtResource("8_res")
-forward_direction = 1
 
-[node name="Rewards" type="Node3D" parent="."]
+[node name="Rewards" type="Node3D" parent="." unique_id=259430265]
 
-[node name="Lake" parent="Rewards" instance=ExtResource("11_res")]
+[node name="Lake" parent="Rewards" unique_id=1295676462 instance=ExtResource("11_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -10.5)
 metal = ExtResource("12_res")
 
-[node name="WestNook" parent="Rewards" instance=ExtResource("11_res")]
+[node name="WestNook" parent="Rewards" unique_id=1279411755 instance=ExtResource("11_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, 0, 3.5)
 metal = ExtResource("13_res")
 
-[node name="OutOfReach" parent="Rewards" instance=ExtResource("11_res")]
+[node name="OutOfReach" parent="Rewards" unique_id=2090375991 instance=ExtResource("11_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 0, 7.5)
 metal = ExtResource("14_res")
 
-[node name="Entrance" type="Marker3D" parent="."]
+[node name="Entrance" type="Marker3D" parent="." unique_id=1536537446]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 16.5)
 
-[node name="Exit" type="Marker3D" parent="."]
+[node name="Exit" type="Marker3D" parent="." unique_id=1032049654]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, -16.5)
 
-[node name="Player" parent="." instance=ExtResource("15_res")]
+[node name="Player" parent="." unique_id=202882361 instance=ExtResource("15_res")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 14.5)
 
-[node name="Camera3D" type="Camera3D" parent="Player"]
+[node name="Camera3D" type="Camera3D" parent="Player" unique_id=249550392]
 transform = Transform3D(1, 0, 0, 0, 0.6156615, 0.7880108, 0, -0.7880108, 0.6156615, 0, 3.94, 3.08)
 fov = 40.0
 script = ExtResource("16_res")
@@ -1369,7 +1536,23 @@ limit_right = 4.0
 limit_top = -13.0
 limit_bottom = 18.0
 
-[node name="HUD" parent="." node_paths=PackedStringArray("player") instance=ExtResource("18_res")]
+[node name="HUD" parent="." unique_id=1692305380 node_paths=PackedStringArray("player") instance=ExtResource("18_res")]
 player = NodePath("../Player")
 
-[node name="JournalUI" parent="." instance=ExtResource("19_res")]
+[node name="JournalUI" parent="." unique_id=1518382304 instance=ExtResource("19_res")]
+
+[node name="Doors" type="Node" parent="." unique_id=940610397]
+
+[node name="Door_B" parent="Doors" unique_id=55030686 instance=ExtResource("27_mhr4o")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0014820099, 0, 15.843741)
+destination_area_tag = "area_2"
+destination_door_tag = "T"
+spawn_drection = "back"
+
+[node name="CollisionShape3D" parent="Doors/Door_B" index="0" unique_id=1539964627]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.039333344, 0, 0.111037254)
+
+[node name="Spawn" parent="Doors/Door_B" index="1" unique_id=1211171277]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.007847309, 0, -0.9)
+
+[editable path="Doors/Door_B"]

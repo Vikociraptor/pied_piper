@@ -440,19 +440,19 @@ debug_color = Color(1, 0.039215688, 0.11764706, 1)
 
 [node name="Environment" type="Node3D" parent="Ground" unique_id=470218874]
 
-[node name="Rock1" parent="Ground" unique_id=417499226 instance=ExtResource("18_21e4e")]
+[node name="Rock1" parent="Ground/Environment" unique_id=417499226 instance=ExtResource("18_21e4e")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.1892815, 0, -0.96972656)
 pixel_size = 0.0018055555
 texture = ExtResource("11_ia3vg")
 variant = 1
 height = 0.65
 
-[node name="Tree1" parent="Ground" unique_id=1402894528 instance=ExtResource("19_oprdu")]
+[node name="Tree1" parent="Ground/Environment" unique_id=1402894528 instance=ExtResource("19_oprdu")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.003955, 0, -2.0579834)
 pixel_size = 0.0022522523
 keep_on_ground = true
 
-[node name="Tree2" parent="Ground" unique_id=2058524741 instance=ExtResource("19_oprdu")]
+[node name="Tree2" parent="Ground/Environment" unique_id=2058524741 instance=ExtResource("19_oprdu")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0694656, 0, -2.16687)
 offset = Vector2(-63, 444)
 flip_h = true
@@ -463,7 +463,7 @@ height = 2.1
 mirrored = true
 keep_on_ground = true
 
-[node name="Rock2Backdrop" parent="Ground" unique_id=579873194 instance=ExtResource("9_a5nbn")]
+[node name="Rock2Backdrop" parent="Ground/Environment" unique_id=579873194 instance=ExtResource("9_a5nbn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5736113, 0, -2.302246)
 offset = Vector2(-21, 296)
 flip_h = true
@@ -473,12 +473,12 @@ variant = 1
 height = 0.85
 mirrored = true
 
-[node name="Tree2Backdrop" parent="Ground" unique_id=2015449412 instance=ExtResource("4_q5cuw")]
+[node name="Tree2Backdrop" parent="Ground/Environment" unique_id=2015449412 instance=ExtResource("4_q5cuw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9829693, 0, -1.3762207)
 pixel_size = 0.002027027
 height = 1.8
 
-[node name="Rock2" parent="Ground" unique_id=2143884494 instance=ExtResource("18_21e4e")]
+[node name="Rock2" parent="Ground/Environment" unique_id=2143884494 instance=ExtResource("18_21e4e")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.90446, 0, 0.20141602)
 offset = Vector2(4.5, 180)
 flip_h = true

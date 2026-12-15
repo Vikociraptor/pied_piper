@@ -3,6 +3,7 @@ extends Node
 const area_0 = preload("res://Scenes/Stages/Area0.tscn")
 const area_1 = preload("res://Scenes/Stages/Area1.tscn")
 const area_2 = preload("res://Scenes/Stages/Area2.tscn")
+const area_3 = preload("res://Scenes/Stages/WaterArea.tscn")
 
 signal on_trigger_player_spawn
 
@@ -23,6 +24,8 @@ func go_to_area(area_tag, destination_tag):
 			scene_to_load = area_1
 		"area_2":
 			scene_to_load = area_2
+		"area_3":
+			scene_to_load = area_3
 	
 	if scene_to_load != null:
 		spawn_door_tag = destination_tag
