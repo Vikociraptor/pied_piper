@@ -128,6 +128,10 @@ func _update_animation(input: Vector2) -> void:
 	var state := "walk" if input else "idle"
 	sprite.play(state + "_" + direction)
 
+	# If going down or up, the sprite should be flipped correctly
+	if sprite.flip_h and direction != "side":
+		sprite.flip_h = false;
+
 # --- Aiming -------------------------------------------------------------
 
 ## Where the mouse points on the ground, at the player's height.
