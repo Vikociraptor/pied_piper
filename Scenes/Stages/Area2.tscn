@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://cnsp0a860hovn" path="res://Scenes/Backdrop/rock1_backdrop.tscn" id="1_0fxj2"]
 [ext_resource type="PackedScene" uid="uid://0omuedo888c2" path="res://Scenes/Ground/Area2Ground.tscn" id="1_0m50w"]
 [ext_resource type="Script" uid="uid://bwonakqrl0sdg" path="res://Scenes/Stages/areas.gd" id="1_5vujy"]
+[ext_resource type="Environment" uid="uid://078ub3xda00y" path="res://assets/world_environment_settings/TestEnvironment.tres" id="2_6152j"]
 [ext_resource type="Script" uid="uid://di4ggy7mrehxc" path="res://Scripts/tile_bounds_3d.gd" id="2_bounds"]
 [ext_resource type="Texture2D" uid="uid://otcjyq670nm4" path="res://assets/environment/rock1/rock1_2.png" id="2_iqt1o"]
 [ext_resource type="PackedScene" uid="uid://duqk0288cdcra" path="res://Scenes/Backdrop/rock2_backdrop.tscn" id="3_h1l7h"]
@@ -30,6 +31,7 @@
 [ext_resource type="PackedScene" path="res://Scenes/Environment/rock2.tscn" id="23_jq2l5"]
 [ext_resource type="PackedScene" uid="uid://c5tldn8yqlfj7" path="res://Scenes/fade.tscn" id="24_2seov"]
 [ext_resource type="PackedScene" uid="uid://skmcqo6tr6rc" path="res://Scenes/Stages/door.tscn" id="25_5vujy"]
+[ext_resource type="Shader" uid="uid://b2ig3wvsjvwe8" path="res://shaders/EdgeBlur.gdshader" id="33_jq2l5"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_7ypiu"]
 viewport_path = NodePath("Ground/GroundViewport")
@@ -84,8 +86,16 @@ size = Vector3(0.9941406, 1, 3.764038)
 [sub_resource type="BoxShape3D" id="BoxShape3D_do2r2"]
 size = Vector3(1, 1, 2.3447876)
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qvcq7"]
+shader = ExtResource("33_jq2l5")
+shader_parameter/limit = 0.2
+shader_parameter/blur = 2.0
+
 [node name="Area2" type="Node3D" unique_id=806282560]
 script = ExtResource("1_5vujy")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=96997761]
+environment = ExtResource("2_6152j")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2099573496]
 transform = Transform3D(1, 0, 0, 0, 0.70132214, 0.7128445, 0, -0.7128445, 0.70132214, 2.984829, 11.053999, 14.704748)
@@ -376,8 +386,8 @@ shape = SubResource("BoxShape3D_do2r2")
 
 [node name="Tree1" parent="Ground/Environment" unique_id=569800871 instance=ExtResource("20_6h01f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3534155, 0, -11.023315)
+pixel_size = 0.0016891892
 height = 1.5
-keep_on_ground = true
 
 [node name="TreeExit" parent="Ground/Environment" unique_id=779863350 instance=ExtResource("19_8w351")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4228525, 0, -12.087769)
@@ -395,7 +405,6 @@ texture = ExtResource("6_625nr")
 variant = 3
 height = 1.6
 mirrored = true
-keep_on_ground = true
 
 [node name="Tree3" parent="Ground/Environment" unique_id=1311804456 instance=ExtResource("20_6152j")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4173994, 0, -9.532593)
@@ -444,12 +453,11 @@ texture = ExtResource("15_5vujy")
 variant = 2
 height = 1.4500000000000002
 mirrored = true
-keep_on_ground = true
 
 [node name="Tree6" parent="Ground/Environment" unique_id=1155749864 instance=ExtResource("20_6h01f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8544855, 0, -9.2508545)
+pixel_size = 0.0016891892
 height = 1.5
-keep_on_ground = true
 
 [node name="Rock3" parent="Ground/Environment" unique_id=57107902 instance=ExtResource("23_jq2l5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.456111, 0, 4.098877)
@@ -512,6 +520,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.039333344, 0, 0.3621359)
 
 [node name="Spawn" parent="Doors/Door_T" index="1" unique_id=1211171277]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.045184612, 0, 1.4)
+
+[node name="BlurRect" type="ColorRect" parent="." unique_id=1025246425]
+material = SubResource("ShaderMaterial_qvcq7")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
 
 [editable path="Ground/GroundViewport/Area2Ground"]
 [editable path="Doors/Door_L"]
