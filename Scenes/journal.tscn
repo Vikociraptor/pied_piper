@@ -1,15 +1,32 @@
 [gd_scene format=3 uid="uid://wf17m8ytb8sp"]
 
 [ext_resource type="Script" uid="uid://da7pg33fkxs2t" path="res://journal/journal_ui.gd" id="1_ui"]
+[ext_resource type="Shader" uid="uid://ver2ltwipgkm" path="res://shaders/journal.gdshader" id="2_d4r5f"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ki861"]
+shader = ExtResource("2_d4r5f")
+shader_parameter/blur_lod = 1.0000000475
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_civ5d"]
+shader = ExtResource("2_d4r5f")
+shader_parameter/blur_lod = 1.0000000475
 
 [node name="JournalUI" type="CanvasLayer" unique_id=539618528]
 process_mode = 3
 layer = 2
 script = ExtResource("1_ui")
 
+[node name="BlurFilter" type="ColorRect" parent="." unique_id=1529613055]
+material = SubResource("ShaderMaterial_ki861")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0.003921569)
+
 [node name="Window" type="MarginContainer" parent="." unique_id=1089127154]
 unique_name_in_owner = true
-visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -21,6 +38,7 @@ theme_override_constants/margin_right = 48
 theme_override_constants/margin_bottom = 48
 
 [node name="PanelContainer" type="PanelContainer" parent="Window" unique_id=881184312]
+material = SubResource("ShaderMaterial_civ5d")
 layout_mode = 2
 
 [node name="Margin" type="MarginContainer" parent="Window/PanelContainer" unique_id=566515989]

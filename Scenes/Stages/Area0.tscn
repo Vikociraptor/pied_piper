@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dxsv0udvefbi2"]
 
 [ext_resource type="Script" uid="uid://bwonakqrl0sdg" path="res://Scenes/Stages/areas.gd" id="1_870gq"]
+[ext_resource type="Environment" uid="uid://078ub3xda00y" path="res://assets/world_environment_settings/TestEnvironment.tres" id="2_2amli"]
 [ext_resource type="PackedScene" uid="uid://cnsp0a860hovn" path="res://Scenes/Backdrop/rock1_backdrop.tscn" id="2_we2ib"]
 [ext_resource type="Texture2D" uid="uid://otcjyq670nm4" path="res://assets/environment/rock1/rock1_2.png" id="3_ghf0j"]
 [ext_resource type="PackedScene" uid="uid://duqk0288cdcra" path="res://Scenes/Backdrop/rock2_backdrop.tscn" id="4_yhues"]
@@ -21,6 +22,7 @@
 [ext_resource type="Resource" uid="uid://b6yg1tk0no3uf" path="res://journal/entries/unicorn_frog.tres" id="23_7a7f5"]
 [ext_resource type="PackedScene" path="res://Scenes/Environment/rock1.tscn" id="24_2amli"]
 [ext_resource type="PackedScene" uid="uid://wf17m8ytb8sp" path="res://Scenes/journal.tscn" id="24_i8urp"]
+[ext_resource type="Shader" uid="uid://b2ig3wvsjvwe8" path="res://shaders/EdgeBlur.gdshader" id="25_2y8af"]
 [ext_resource type="PackedScene" uid="uid://c5tldn8yqlfj7" path="res://Scenes/fade.tscn" id="25_nvhrf"]
 [ext_resource type="PackedScene" uid="uid://skmcqo6tr6rc" path="res://Scenes/Stages/door.tscn" id="26_cnfaw"]
 
@@ -68,8 +70,16 @@ size = Vector3(0.33984375, 1, 1.4458008)
 [sub_resource type="BoxShape3D" id="BoxShape3D_hukyg"]
 size = Vector3(2.90625, 1, 0.86376953)
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jh07j"]
+shader = ExtResource("25_2y8af")
+shader_parameter/limit = 0.2
+shader_parameter/blur = 2.0
+
 [node name="Area1" type="Node3D" unique_id=806282560]
 script = ExtResource("1_870gq")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=247325393]
+environment = ExtResource("2_2amli")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2099573496]
 transform = Transform3D(1, 0, 0, 0, 0.70132214, 0.7128445, 0, -0.7128445, 0.70132214, 2.984829, 11.053999, 14.704748)
@@ -293,10 +303,20 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7527561, 0, -0.15063477)
 offset = Vector2(4.5, 180)
 flip_h = true
 pixel_size = 0.0013888889
+alpha_cut = 1
 texture = ExtResource("3_ghf0j")
 variant = 1
 height = 0.5
 mirrored = true
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=399318474]
+material = SubResource("ShaderMaterial_jh07j")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
 
 [editable path="Ground/GroundViewport/Area0Ground"]
 [editable path="Doors/Door_B"]

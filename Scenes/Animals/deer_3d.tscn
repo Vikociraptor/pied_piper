@@ -102,11 +102,10 @@ journal_entry = ExtResource("3_entry")
 [node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=1218818731]
 transform = Transform3D(0.015, 0, 0, 0, 0.015, 0, 0, 0, 0.015, 0, 0.24396941, 0)
 offset = Vector2(0, 6)
-modulate = Color(0.78, 0.55, 0.35, 1)
 pixel_size = 0.02
 billboard = 1
 shaded = true
-alpha_cut = 1
+alpha_cut = 2
 texture_filter = 0
 sprite_frames = SubResource("SpriteFrames_deer")
 animation = &"walk_up"
