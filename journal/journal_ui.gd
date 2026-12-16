@@ -31,6 +31,9 @@ var _detail_entry: JournalEntry
 var _notes_id: StringName = &""
 
 func _ready() -> void:
+	$Window.hide()
+	$BlurFilter.hide()
+	
 	var group := ButtonGroup.new()
 	for tab: Button in tabs.get_children():
 		tab.button_group = group
@@ -58,8 +61,10 @@ func _set_open(open: bool) -> void:
 	window.visible = open
 	get_tree().paused = open
 	if open:
+		$BlurFilter.show()
 		_show_category(category)
 	else:
+		$BlurFilter.hide()
 		notes.release_focus()
 		Journal.save()
 
